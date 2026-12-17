@@ -1,109 +1,40 @@
 <div align="center">
   <img src="assets/ninebotmirror-icon.png" alt="NinebotMirror 图标" width="112" />
   <h1>NinebotMirror</h1>
-  <p><strong>独立的九号仪表跨平台屏幕投屏 App（iOS / Android）：整屏镜像 + BLE 车辆凭证功能 + 自选 HUD 状态栏</strong></p>
+  <p><strong>把手机屏幕投到九号仪表的独立 App（iOS / Android）</strong></p>
 
   <p>
-    <a href="https://github.com/caihm98/ninebot-mirror/actions/workflows/build-ios-mirror.yml">
-      <img src="https://github.com/caihm98/ninebot-mirror/actions/workflows/build-ios-mirror.yml/badge.svg" alt="Build NinebotMirror iOS IPA" />
-    </a>
-    <img src="https://img.shields.io/badge/iOS-16.0%2B-10b981?style=flat-square" alt="iOS 16.0+" />
-    <img src="https://img.shields.io/badge/Swift-SwiftUI-f05138?style=flat-square&logo=swift" alt="SwiftUI" />
-    <img src="https://img.shields.io/badge/ReplayKit-Broadcast%20Upload-0ea5e9?style=flat-square" alt="ReplayKit Broadcast Upload" />
+    <img src="https://img.shields.io/badge/Version-1.0.1-0ea5e9?style=flat-square" alt="Version 1.0.1" />
+    <img src="https://img.shields.io/badge/Platform-iOS%20%7C%20Android-10b981?style=flat-square" alt="iOS and Android" />
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square" alt="License: GPL-3.0" />
     </a>
   </p>
 </div>
 
+> **简短声明**
+> NinebotMirror 是非官方开源投屏工具，与九号公司无任何关联。纯整屏镜像不需要蓝牙凭证，不读取车辆数据，也不向车辆发送指令；BLE 凭证功能是可选的附加功能，仅用于读取车辆状态和唤醒仪表投屏页。请勿用于解除限速、改动动力或控制器参数、刷写固件、绕过安全保护、商业分发，或任何违法违规及违反九号用户协议的行为。软件按“原样”提供，不附带担保，使用产生的车辆损坏、人身伤害、法律纠纷等后果由使用者承担；GPL-3.0 许可不包含专利授权。如不同意，请立即停止使用。
+
 ## 这是什么
 
-NinebotMirror 是一个**独立 iOS / Android App**（Bundle ID `com.zyfzsi.ninebotmirror`，独立凭证存储、独立 App 图标），把手机当前整块屏幕投到九号仪表。当前版本 **1.0.1**：
+NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面投到九号或极核仪表的屏幕上。它和 NinebotDash 是两个独立软件，凭证各自保存。当前版本为 **1.0.1**，提供 iOS 和 Android 版。
 
-- iOS：`NinebotMirror` + 系统广播扩展 `NinebotMirror 投屏`（`PlugIns/NinebotMirrorBroadcast.appex`）
-- Android：`NinebotMirror`（MediaProjection 前台服务 + 悬浮 HUD 合成）
-- 支持目标车型：九号 5 寸（848×480）、九号 4.3 寸（480×272）、九号 7 寸（1024×600）及极核车型
-- 推流协议沿用原项目：九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP
+## 主要功能
 
-它不是 NinebotDash 的主题仪表 App，也不读取 NinebotDash 的凭证/SN；凭证在本 App 里单独填写、单独保存、单独验证。
+- **整屏投屏**：把手机正在显示的导航、音乐或其他页面直接投到仪表。
+- **避开原车小组件**：自动让开顶部状态栏和右上角的速度/功率/电量区域，投屏画面放在左边，不会挡住原车信息。
+- **自选状态栏**：原车小组件下方空出来的位置，可以放 1–3 个常用信息，也可以只放一个。可选真实车速、功率、胎压、胎温、电量、续航、档位、里程等，默认关闭。
+- **蓝牙凭证（可选）**：不保存凭证也能使用纯投屏；保存后可以查看车辆数据、自动开屏、断线重连等。支持扫描附近蓝牙，九号序列号会排在最上面。
+- **横竖屏切换**：支持自动、横屏、竖屏和旋转方向，投屏前可以先预览效果。
+- **更简单的首页**：设置按钮在首页右上角。常用功能留在外面，不常用的高级选项收在设置里。
 
-Android 1.0.1 聚焦核心整屏镜像、BLE 凭证/附近蓝牙扫描、HUD 状态栏（1–3 个信息小组件）、方向切换、避让区、预览与高级设置；iOS 上的自动开屏/上电自动准备等凭证自动化功能在 Android 版中仍处于后续完善阶段。
+## 支持设备
 
-## 核心功能
+- 九号 5 寸、4.3 寸、7 寸仪表，以及极核车型
+- iOS 16 及以上；Android 8 及以上
+- 安装包见 [GitHub Releases v1.0.1](https://github.com/caihm98/ninebot-mirror/releases/tag/v1.0.1)：iOS 为未签名 IPA，Android 为可直接安装的 APK
 
-### 屏幕镜像
-
-- iOS：ReplayKit Broadcast Upload Extension 捕获整块屏幕；Android：MediaProjection 前台服务捕获整块屏幕
-- 目标 IP、车型、帧率、画面适配可配置
-- 程序放在后台会继续运行（iOS 广播扩展 / 音频+BLE 保活；Android 前台服务）
-- iOS 1.0.1 修复了 ReplayKit 方向附件读取：自动模式跟随设备横竖屏，手动横屏不再出现反向需要转手机的现象；Android 自动模式监听系统显示旋转
-- 首页右上角齿轮进入设置；常用项留在「功能设置 / 帧率设置 / 蓝牙凭证功能」，「高级选项」收纳目标仪表、IP、旋转方向、自动化、动态帧率、日志等
-
-### 独立蓝牙凭证
-
-- 填写车辆 SN（或蓝牙广播名）+ 32/64 位十六进制密钥，保存到独立 Keychain
-- 启动/回到首页自动扫描附近 BLE 广播，**九号 14 位序列号置顶**，其次 Ninebot 候选/NUS，再按 RSSI 排序
-- 点「填入」把扫描到的 SN 或广播名放到输入框（只读广播，不连接设备）
-- 凭证在线验证后才解锁凭证专属功能
-
-### 凭证专属功能
-
-| 功能 | 说明 |
-| --- | --- |
-| 准备镜像时自动开屏 | 白名单指令唤醒仪表投屏页 |
-| 车辆上电自动准备镜像 | 检测到车辆上电后自动启动镜像桥接与保活 |
-| 车辆下电/锁车自动结束镜像 | 车辆下电时取消镜像准备并结束广播 |
-| 断连自动重连补开屏 | 非手动断开时定时重连，并补发开屏 |
-| 车速自适应帧率 | 停车/低速与高速巡航切换不同 FPS |
-| 凭证门锁 | 无有效凭证时结束镜像，广播扩展侧二次校验 |
-| 严格 SN 绑定 | 防止连接到的车辆与保存的凭证串台 |
-| 车型预设 | 双轮电动车 / 滑板车 GT3 遥测解析 |
-
-### 避开原车右上角小组件
-
-九号仪表的原生投屏页会叠加顶部状态栏和右上角小组件（速度/功率/电量）。新版在合成阶段默认避让：
-
-- 九号 5 寸：避开顶部 `y=0..44` 与右上角 `x=642..844, y=44..260`
-- 镜像画面使用左侧安全区（约 `634×428 @ (4,48)`）
-- 原车小组件正下方的空区留给 HUD 状态栏，不再被手机画面占用
-- 极核车型没有原生叠层，使用完整画布
-- 设置里保留开关，可关闭避让恢复全画布镜像
-
-### 小组件下方 HUD 状态栏（默认关闭）
-
-HUD 不再压在手机画面顶部，而是放在原车小组件正下方：
-
-- 九号 5 寸 HUD 区约 `194×212 @ (646,264)`
-- 用户自选 **1–3 个**信息小组件，也可以只选 1 个；超过 3 个会提示
-- 可选信息：真实车速、实时功率/动能回收、前后胎压、前后胎温、电量、剩余续航、档位、本次里程、骑行时长、电池电压、本程极速
-- 选择顺序即从上到下排列顺序
-- 支持极简 / 赛道 / 夜间风格、超速提醒、静止自动隐藏
-- HUD 默认关闭；打开后仍需车辆蓝牙凭证在线、遥测有效才显示
-
-### 投屏效果预览
-
-首页「预览投屏效果（避让区 / 方向 / HUD）」：
-
-- 按当前车型真实比例绘制仪表画布
-- 标出原车顶部状态栏、右上角小组件、手机安全区和右下 HUD 区
-- 模拟手机地图画面按「完整/铺满」「自动/横屏/竖屏」实时缩放、裁切、旋转
-- 可预览当前选中的 1–3 个 HUD 信息小组件在窄栏中的可读性
-- 预览中的方向、适配、避让修改会同步到实际镜像配置
-
-### 独立设置页
-
-进入「设置」后分为三个独立页面：
-
-1. **蓝牙凭证功能**：凭证状态、自动开屏、上电自动准备、下电自动结束、断连重连、凭证门锁、严格 SN 绑定、车型预设
-2. **帧率设置**：基础帧率、动态帧率、停车/低速帧率、巡航帧率、切换阈值
-3. **功能设置**：目标仪表、IP、画面适配、避让、方向、旋转方向、HUD 风格/开关、显示哪些 HUD 信息小组件、预览入口
-
-### 屏幕方向
-
-- **自动**：跟随 ReplayKit 方向元数据
-- **横屏**：竖屏源按设置旋转 90°
-- **竖屏**：横屏源按设置旋转 90°
-- 支持顺时针 / 逆时针方向选择，镜像中修改可实时生效
+> 两个版本的基础投屏、蓝牙凭证、状态栏（HUD）、方向切换和预览都已提供。Android 1.0.1 是首个版本，自动开屏、上电自动准备等自动化功能会在后续版本补齐。
 
 ## 使用流程
 
