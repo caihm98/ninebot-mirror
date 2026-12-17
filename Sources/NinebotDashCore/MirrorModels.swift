@@ -145,7 +145,7 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
     public init(
         showHUD: Bool = false,
         style: MirrorHUDStyle = .minimal,
-        autoHideWhenIdle: Bool = true,
+        autoHideWhenIdle: Bool = false,
         idleSpeedThresholdKmh: Double = 2.0,
         showTirePressure: Bool = true,
         showTrip: Bool = false,

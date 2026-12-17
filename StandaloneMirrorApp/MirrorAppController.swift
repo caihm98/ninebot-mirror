@@ -162,7 +162,7 @@ final class MirrorAppController: ObservableObject {
         }
     }
 
-    @Published var hudAutoHideIdle: Bool = true {
+    @Published var hudAutoHideIdle: Bool = false {
         didSet {
             guard oldValue != hudAutoHideIdle else { return }
             UserDefaults.standard.set(hudAutoHideIdle, forKey: "nm_hud_auto_hide")

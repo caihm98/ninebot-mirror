@@ -25,9 +25,6 @@ struct MirrorRootView: View {
                     mirrorCard
                     credentialCard
                     nearbyBLECard
-                    liveStatusCard
-                    credentialFeaturesCard
-                    logsCard
                     footer
                 }
                 .padding(.horizontal, 16)
@@ -86,6 +83,21 @@ struct MirrorRootView: View {
                     .foregroundStyle(MirrorTheme.textSecondary)
             }
             Spacer(minLength: 0)
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(MirrorTheme.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .background(MirrorTheme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .stroke(MirrorTheme.border, lineWidth: 1)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("设置")
         }
         .padding(.top, 4)
     }

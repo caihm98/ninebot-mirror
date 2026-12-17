@@ -8,6 +8,7 @@ import CoreMedia
 import CoreVideo
 import Foundation
 import ImageIO
+import ReplayKit
 import UIKit
 
 /// Converts a ReplayKit video sample buffer into the exact BGRA frame size expected by
@@ -87,9 +88,16 @@ final class MirrorFrameCompositor {
     // MARK: - Orientation
 
     private func applyOrientation(from sampleBuffer: CMSampleBuffer, to image: CIImage) -> CIImage {
+        // ReplayKit attaches the live capture orientation to every video sample buffer. The old
+        // dictionary-cast path could silently fail (the attachment key type bridges differently),
+        // leaving auto mode stuck and manual landscape unable to distinguish 0° from 180°.
+        // CMGetAttachment is the supported lookup and correctly follows portrait / landscape changes.
         guard
-            let attachments = CMSampleBufferGetSampleAttachmentsArray(sampleBuffer, createIfNecessary: false) as? [[CFString: Any]],
-            let raw = attachments.first?["RPVideoSampleOrientationKey" as CFString] as? NSNumber,
+            let raw = CMGetAttachment(
+                sampleBuffer,
+                key: RPVideoSampleOrientationKey as CFString,
+                attachmentModeOut: nil
+            ) as? NSNumber,
             let orientation = CGImagePropertyOrientation(rawValue: raw.uint32Value)
         else {
             return image

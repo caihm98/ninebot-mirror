@@ -30,7 +30,7 @@ struct MirrorSettingsView: View {
                             icon: "lock.shield.fill",
                             tint: MirrorTheme.green,
                             title: "蓝牙凭证功能",
-                            subtitle: "自动开屏、上电自动准备、下电结束、断连重连、凭证门锁、SN 绑定、车型预设"
+                            subtitle: "自动开屏、断连自动重连等常用凭证功能"
                         )
                     }
                     .listRowBackground(MirrorTheme.surface)
@@ -42,7 +42,7 @@ struct MirrorSettingsView: View {
                             icon: "speedometer",
                             tint: MirrorTheme.accentText,
                             title: "帧率设置",
-                            subtitle: "基础帧率、车速自适应停车/巡航帧率、切换阈值"
+                            subtitle: "基础帧率；车速自适应等高级帧率选项在「高级选项」"
                         )
                     }
                     .listRowBackground(MirrorTheme.surface)
@@ -54,7 +54,19 @@ struct MirrorSettingsView: View {
                             icon: "slider.horizontal.3",
                             tint: MirrorTheme.amber,
                             title: "功能设置",
-                            subtitle: "仪表画面、方向、避让、HUD 区与最多 3 个信息小组件、预览"
+                            subtitle: "画面方向、适配、避让、HUD 区与最多 3 个信息小组件、投屏预览"
+                        )
+                    }
+                    .listRowBackground(MirrorTheme.surface)
+
+                    NavigationLink {
+                        AdvancedSettingsView(controller: controller)
+                    } label: {
+                        SettingsLinkRow(
+                            icon: "wrench.and.screwdriver.fill",
+                            tint: MirrorTheme.textSecondary,
+                            title: "高级选项",
+                            subtitle: "目标仪表/IP、旋转方向、上电自动准备、下电结束、凭证门锁、车型预设、动态帧率、运行日志"
                         )
                     }
                     .listRowBackground(MirrorTheme.surface)
@@ -156,32 +168,18 @@ private struct BLEFeatureSettingsView: View {
                 }
             }
 
-            Section("凭证专属行为") {
+            Section("常用凭证功能") {
                 Toggle("准备镜像时自动开屏", isOn: $controller.autoWakeDashboard)
                     .disabled(!controller.credentialConfigured)
-                Toggle("车辆上电自动准备镜像", isOn: $controller.autoPrepareOnPowerOn)
-                    .disabled(!controller.credentialConfigured)
-                Toggle("车辆下电/锁车自动结束镜像", isOn: $controller.autoStopOnPowerOff)
-                    .disabled(!controller.credentialConfigured)
                 Toggle("断连自动重连并补开屏", isOn: $controller.autoReconnectWatchdog)
-                    .disabled(!controller.credentialConfigured)
-                Toggle("凭证门锁（无有效凭证时结束镜像）", isOn: $controller.requireCredentialForMirror)
-                    .disabled(!controller.credentialConfigured)
-                Toggle("严格 SN 绑定（防串台）", isOn: $controller.strictSNBinding)
                     .disabled(!controller.credentialConfigured)
             }
             .listRowBackground(MirrorTheme.surface)
 
             Section {
-                Picker("车型预设", selection: $controller.vehiclePreset) {
-                    ForEach(MirrorVehiclePreset.allCases) { preset in
-                        Text(preset.displayName).tag(preset)
-                    }
-                }
-            } header: {
-                Text("车型预设")
-            } footer: {
-                Text("车型预设影响 BLE 遥测寄存器的解析方式。切换后建议重新连接车辆。")
+                Text("上电自动准备、下电自动结束、凭证门锁、严格 SN 绑定和车型预设已移到「高级选项」，日常使用保持默认即可。")
+                    .font(.caption)
+                    .foregroundStyle(MirrorTheme.textTertiary)
             }
             .listRowBackground(MirrorTheme.surface)
         }
@@ -222,28 +220,9 @@ private struct FrameRateSettingsView: View {
             .listRowBackground(MirrorTheme.surface)
 
             Section {
-                Toggle("车速自适应帧率（凭证专属）", isOn: $controller.dynamicProfileEnabled)
-                    .disabled(!controller.credentialConfigured)
-                Picker("停车/低速帧率", selection: $controller.dynamicIdleFPS) {
-                    ForEach(idleOptions, id: \.self) { fps in
-                        Text("\(fps) FPS").tag(fps)
-                    }
-                }
-                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-                Picker("高速巡航帧率", selection: $controller.dynamicCruiseFPS) {
-                    ForEach(cruiseOptions, id: \.self) { fps in
-                        Text("\(fps) FPS").tag(fps)
-                    }
-                }
-                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-                Stepper(value: $controller.dynamicSpeedThresholdKmh, in: 1...80, step: 1) {
-                    Text("切换车速阈值：\(Int(controller.dynamicSpeedThresholdKmh.rounded())) km/h")
-                }
-                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-            } header: {
-                Text("动态帧率")
-            } footer: {
-                Text("需要车辆蓝牙实时速度。停车时用低速帧率省电，超过阈值后切到巡航帧率。")
+                Text("车速自适应帧率、停车/巡航帧率和切换阈值属于进阶玩法，已移到「高级选项」。")
+                    .font(.caption)
+                    .foregroundStyle(MirrorTheme.textTertiary)
             }
             .listRowBackground(MirrorTheme.surface)
         }
@@ -264,23 +243,6 @@ private struct FunctionSettingsView: View {
     var body: some View {
         Form {
             Section {
-                Picker("目标仪表", selection: $controller.targetModel) {
-                    ForEach(NinebotDashboardModel.allCases, id: \.self) { model in
-                        Text(model.displayName).tag(model)
-                    }
-                }
-                TextField("仪表 IP", text: $controller.targetIP)
-                    .keyboardType(.numbersAndPunctuation)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-            } header: {
-                Text("投屏输出")
-            } footer: {
-                Text("九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP。")
-            }
-            .listRowBackground(MirrorTheme.surface)
-
-            Section {
                 Picker("画面适配", selection: $controller.mirrorFitMode) {
                     ForEach(MirrorFitMode.allCases, id: \.self) { mode in
                         Text(mode.displayName).tag(mode)
@@ -293,16 +255,10 @@ private struct FunctionSettingsView: View {
                         Text(mode.displayName).tag(mode)
                     }
                 }
-                Picker("横竖屏旋转方向", selection: $controller.rotationDirection) {
-                    ForEach(MirrorRotationDirection.allCases, id: \.self) { direction in
-                        Text(direction.displayName).tag(direction)
-                    }
-                }
-                .disabled(controller.orientationMode == .auto)
             } header: {
                 Text("画面与避让")
             } footer: {
-                Text("九号 5 寸会避开顶部 0–44 与右上角 642–844 × 44–260 的原车小组件，镜像画面放在左侧安全区；原车小组件正下方的空区留给 HUD 状态栏。极核车型没有该叠层。")
+                Text("九号 5 寸会避开顶部 0–44 与右上角 642–844 × 44–260 的原车小组件，镜像画面放在左侧安全区；原车小组件正下方的空区留给 HUD 状态栏。目标仪表、IP、手动旋转方向等进阶项在「高级选项」。")
             }
             .listRowBackground(MirrorTheme.surface)
 
@@ -318,13 +274,6 @@ private struct FunctionSettingsView: View {
                     ForEach(MirrorHUDStyle.allCases, id: \.self) { style in
                         Text(style.displayName).tag(style)
                     }
-                }
-                Toggle("车辆静止时自动隐藏 HUD", isOn: $controller.hudAutoHideIdle)
-                Picker("超速提醒", selection: $controller.hudSpeedWarningKmh) {
-                    Text("关闭").tag(0.0)
-                    Text("25 km/h").tag(25.0)
-                    Text("40 km/h").tag(40.0)
-                    Text("60 km/h").tag(60.0)
                 }
             } header: {
                 Text("数据显示 HUD")
@@ -405,6 +354,132 @@ private struct FunctionSettingsView: View {
         .sheet(isPresented: $showPreview) {
             MirrorPreviewView(controller: controller)
         }
+    }
+}
+
+// MARK: - Advanced options (rare/deep settings tucked away)
+
+private struct AdvancedSettingsView: View {
+    @ObservedObject var controller: MirrorAppController
+
+    private var idleOptions: [Int] {
+        Array(Set([8, 10, 12, 15, 20, 25, 30].filter { $0 <= controller.targetModel.maxFps })).sorted()
+    }
+
+    private var cruiseOptions: [Int] {
+        Array(Set([10, 15, 20, 25, 30, 45, 60].filter { $0 <= controller.targetModel.maxFps })).sorted()
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                Picker("目标仪表", selection: $controller.targetModel) {
+                    ForEach(NinebotDashboardModel.allCases, id: \.self) { model in
+                        Text(model.displayName).tag(model)
+                    }
+                }
+                TextField("仪表 IP", text: $controller.targetIP)
+                    .keyboardType(.numbersAndPunctuation)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Picker("手动横竖屏旋转方向", selection: $controller.rotationDirection) {
+                    ForEach(MirrorRotationDirection.allCases, id: \.self) { direction in
+                        Text(direction.displayName).tag(direction)
+                    }
+                }
+                .disabled(controller.orientationMode == .auto)
+            } header: {
+                Text("输出与画面高级")
+            } footer: {
+                Text("九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP。手动选择横屏/竖屏时才会用到旋转方向；自动模式直接跟随 ReplayKit 的方向元数据。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Toggle("车辆上电自动准备镜像", isOn: $controller.autoPrepareOnPowerOn)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("车辆下电/锁车自动结束镜像", isOn: $controller.autoStopOnPowerOff)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("凭证门锁（无有效凭证时结束镜像）", isOn: $controller.requireCredentialForMirror)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("严格 SN 绑定（防串台）", isOn: $controller.strictSNBinding)
+                    .disabled(!controller.credentialConfigured)
+                Picker("车型预设", selection: $controller.vehiclePreset) {
+                    ForEach(MirrorVehiclePreset.allCases) { preset in
+                        Text(preset.displayName).tag(preset)
+                    }
+                }
+            } header: {
+                Text("自动化与凭证高级")
+            } footer: {
+                Text("这些开关影响自动化与安全边界，平时保持默认即可。车型预设切换后建议重新连接车辆。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Toggle("车速自适应帧率（凭证专属）", isOn: $controller.dynamicProfileEnabled)
+                    .disabled(!controller.credentialConfigured)
+                Picker("停车/低速帧率", selection: $controller.dynamicIdleFPS) {
+                    ForEach(idleOptions, id: \.self) { fps in
+                        Text("\(fps) FPS").tag(fps)
+                    }
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+                Picker("高速巡航帧率", selection: $controller.dynamicCruiseFPS) {
+                    ForEach(cruiseOptions, id: \.self) { fps in
+                        Text("\(fps) FPS").tag(fps)
+                    }
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+                Stepper(value: $controller.dynamicSpeedThresholdKmh, in: 1...80, step: 1) {
+                    Text("切换车速阈值：\(Int(controller.dynamicSpeedThresholdKmh.rounded())) km/h")
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+            } header: {
+                Text("动态帧率")
+            } footer: {
+                Text("需要车辆蓝牙实时速度；停车时用低速帧率省电，超过阈值后切到巡航帧率。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Toggle("车辆静止时自动隐藏 HUD", isOn: $controller.hudAutoHideIdle)
+                Picker("超速提醒", selection: $controller.hudSpeedWarningKmh) {
+                    Text("关闭").tag(0.0)
+                    Text("25 km/h").tag(25.0)
+                    Text("40 km/h").tag(40.0)
+                    Text("60 km/h").tag(60.0)
+                }
+            } header: {
+                Text("HUD 高级")
+            } footer: {
+                Text("默认不因静止隐藏 HUD。如果车辆已连接但停着看不到 HUD，请确认这里的开关和凭证在线状态。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                if controller.logLines.isEmpty {
+                    Text("暂无日志")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textTertiary)
+                } else {
+                    ForEach(Array(controller.logLines.suffix(30).enumerated()), id: \.offset) { _, line in
+                        Text(line)
+                            .font(.caption2.monospaced())
+                            .foregroundStyle(MirrorTheme.textSecondary)
+                            .textSelection(.enabled)
+                    }
+                }
+            } header: {
+                Text("运行日志（最近 30 条，不含蓝牙密钥）")
+            }
+            .listRowBackground(MirrorTheme.surface)
+        }
+        .scrollContentBackground(.hidden)
+        .background(MirrorTheme.bg.ignoresSafeArea())
+        .tint(MirrorTheme.accent)
+        .navigationTitle("高级选项")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 #endif
