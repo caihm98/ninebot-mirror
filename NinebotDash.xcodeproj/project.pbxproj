@@ -177,6 +177,9 @@
 		EF570FF60B7E32BB28F9BB57 /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
 		046853ED4834AD7695572052 /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
 		74AFC14EC06CE54BC09E29EE /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
+		D15A860A6AE892F5E4225489 /* MirrorLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5F0A8E9C85F69282E25A58 /* MirrorLayout.swift */; };
+		24003DE147D1B155BEEADBDF /* MirrorLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5F0A8E9C85F69282E25A58 /* MirrorLayout.swift */; };
+		A1FA3BFF47C31DE4901D6EA7 /* MirrorLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5F0A8E9C85F69282E25A58 /* MirrorLayout.swift */; };
 		E84A48BD412C9806D2BF9A22 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
 		1C4293845D01A2BC4857D9B6 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
 		45AF10B86C9E20FF303D58A1 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
@@ -374,6 +377,7 @@
 		DF579D9DB059C9A0DE523B9C /* ZeehoPXCStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */; };
 		745EABCE37C1B687D8665956 /* MirrorAppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E573DCE9213996316E4092FE /* MirrorAppController.swift */; };
 		EFD883DF3015FE5798CBB98C /* MirrorCredentialVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */; };
+		E4402046A539FCB4DB473C1D /* MirrorPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4A2E126CD51C3F0F8FEF02 /* MirrorPreviewView.swift */; };
 		514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */; };
 		092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */; };
 		B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F282197E94538603C64BA3 /* MirrorTheme.swift */; };
@@ -608,6 +612,7 @@
 		84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HotThemeStore.swift"; path = "Sources/NinebotDashCore/HotTheme/HotThemeStore.swift"; sourceTree = "<group>"; };
 		CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SafeZipExtractor.swift"; path = "Sources/NinebotDashCore/HotTheme/SafeZipExtractor.swift"; sourceTree = "<group>"; };
 		008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeRegistryClient.swift"; path = "Sources/NinebotDashCore/HotTheme/ThemeRegistryClient.swift"; sourceTree = "<group>"; };
+		BA5F0A8E9C85F69282E25A58 /* MirrorLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorLayout.swift"; path = "Sources/NinebotDashCore/MirrorLayout.swift"; sourceTree = "<group>"; };
 		FE529B87DB6A864346CDCD75 /* MirrorModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorModels.swift"; path = "Sources/NinebotDashCore/MirrorModels.swift"; sourceTree = "<group>"; };
 		A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AmapWebServiceClient.swift"; path = "Sources/NinebotDashCore/Navigation/AmapWebServiceClient.swift"; sourceTree = "<group>"; };
 		7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CyclingNavigationEngine.swift"; path = "Sources/NinebotDashCore/Navigation/CyclingNavigationEngine.swift"; sourceTree = "<group>"; };
@@ -675,6 +680,7 @@
 		DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ZeehoPXCStreamer.swift"; path = "Sources/NinebotDashCore/ZeehoPXCStreamer.swift"; sourceTree = "<group>"; };
 		E573DCE9213996316E4092FE /* MirrorAppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorAppController.swift"; path = "StandaloneMirrorApp/MirrorAppController.swift"; sourceTree = "<group>"; };
 		C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorCredentialVault.swift"; path = "StandaloneMirrorApp/MirrorCredentialVault.swift"; sourceTree = "<group>"; };
+		CC4A2E126CD51C3F0F8FEF02 /* MirrorPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorPreviewView.swift"; path = "StandaloneMirrorApp/MirrorPreviewView.swift"; sourceTree = "<group>"; };
 		FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorRootView.swift"; path = "StandaloneMirrorApp/MirrorRootView.swift"; sourceTree = "<group>"; };
 		C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorSettingsView.swift"; path = "StandaloneMirrorApp/MirrorSettingsView.swift"; sourceTree = "<group>"; };
 		F4F282197E94538603C64BA3 /* MirrorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorTheme.swift"; path = "StandaloneMirrorApp/MirrorTheme.swift"; sourceTree = "<group>"; };
@@ -910,6 +916,7 @@
 				84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */,
 				CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */,
 				008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */,
+				BA5F0A8E9C85F69282E25A58 /* MirrorLayout.swift */,
 				FE529B87DB6A864346CDCD75 /* MirrorModels.swift */,
 				A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */,
 				7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */,
@@ -1125,6 +1132,7 @@
 				0F536AB5D6558BDC8EC5DC68 /* Assets.xcassets */,
 				E573DCE9213996316E4092FE /* MirrorAppController.swift */,
 				C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */,
+				CC4A2E126CD51C3F0F8FEF02 /* MirrorPreviewView.swift */,
 				FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */,
 				C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */,
 				F4F282197E94538603C64BA3 /* MirrorTheme.swift */,
@@ -1453,6 +1461,7 @@
 				5AE4BA79F1317B211AA2B9FD /* HotThemeStore.swift in Sources */,
 				3D4E2B2CD3B1377D86548ACD /* SafeZipExtractor.swift in Sources */,
 				EF570FF60B7E32BB28F9BB57 /* ThemeRegistryClient.swift in Sources */,
+				D15A860A6AE892F5E4225489 /* MirrorLayout.swift in Sources */,
 				E84A48BD412C9806D2BF9A22 /* MirrorModels.swift in Sources */,
 				EA332B524C143416669C4E17 /* AmapWebServiceClient.swift in Sources */,
 				915F8FDAC9C17979F0BD28DE /* CyclingNavigationEngine.swift in Sources */,
@@ -1599,6 +1608,7 @@
 				E1ABA92A0887942B02D0DF77 /* HotThemeStore.swift in Sources */,
 				7B318C139020FEE49A85C236 /* SafeZipExtractor.swift in Sources */,
 				046853ED4834AD7695572052 /* ThemeRegistryClient.swift in Sources */,
+				24003DE147D1B155BEEADBDF /* MirrorLayout.swift in Sources */,
 				1C4293845D01A2BC4857D9B6 /* MirrorModels.swift in Sources */,
 				D4746DEC16A16799EA4F8E77 /* AmapWebServiceClient.swift in Sources */,
 				CE64CB03634E35ADF8876D96 /* CyclingNavigationEngine.swift in Sources */,
@@ -1666,6 +1676,7 @@
 				C2818F15EC57254F3AA4C2F9 /* ZeehoPXCStreamer.swift in Sources */,
 				745EABCE37C1B687D8665956 /* MirrorAppController.swift in Sources */,
 				EFD883DF3015FE5798CBB98C /* MirrorCredentialVault.swift in Sources */,
+				E4402046A539FCB4DB473C1D /* MirrorPreviewView.swift in Sources */,
 				514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */,
 				092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */,
 				B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */,
@@ -1738,6 +1749,7 @@
 				E4C2A7DE5FEEE9173BAC2DF4 /* HotThemeStore.swift in Sources */,
 				F51D6067C0ACF3EEBE8D8E17 /* SafeZipExtractor.swift in Sources */,
 				74AFC14EC06CE54BC09E29EE /* ThemeRegistryClient.swift in Sources */,
+				A1FA3BFF47C31DE4901D6EA7 /* MirrorLayout.swift in Sources */,
 				45AF10B86C9E20FF303D58A1 /* MirrorModels.swift in Sources */,
 				2D2DFB856CC8C22631476053 /* AmapWebServiceClient.swift in Sources */,
 				5BD9EBBB2B5E8142961FD257 /* CyclingNavigationEngine.swift in Sources */,

@@ -115,60 +115,21 @@ final class MirrorFrameCompositor {
     private func safeContentRect(in targetRect: CGRect, config: MirrorStreamConfig) -> CGRect {
         guard config.avoidDashboardKeepouts else { return targetRect }
         let sp = config.model.screenProfile
+        let safeTopLeft = sp.mirrorSafeContentRectTopLeft
         let sx = targetRect.width / max(1, CGFloat(sp.width))
         let sy = targetRect.height / max(1, CGFloat(sp.height))
-        let leftInset = CGFloat(sp.leftInset) * sx
-        let rightInset = CGFloat(sp.rightInset) * sx
-        let topInset = CGFloat(sp.topInset) * sy
-        let bottomInset = CGFloat(sp.bottomInset) * sy
-        let contentTopLeft = CGRect(
-            x: targetRect.minX + leftInset,
-            y: targetRect.minY + topInset,
-            width: max(1, targetRect.width - leftInset - rightInset),
-            height: max(1, targetRect.height - topInset - bottomInset)
+        let scaled = CGRect(
+            x: safeTopLeft.minX * sx,
+            y: safeTopLeft.minY * sy,
+            width: safeTopLeft.width * sx,
+            height: safeTopLeft.height * sy
         )
-        var safeTopLeft = contentTopLeft
-
-        if let keepout = sp.floatingKeepout, sp.floatingAnchor == .topRight {
-            let keepoutX = targetRect.minX + CGFloat(keepout.x) * sx
-            let keepoutTop = targetRect.minY + CGFloat(keepout.y) * sy
-            let keepoutBottom = keepoutTop + CGFloat(keepout.height) * sy
-            let leftRect = CGRect(
-                x: contentTopLeft.minX,
-                y: contentTopLeft.minY,
-                width: max(0, keepoutX - contentTopLeft.minX),
-                height: contentTopLeft.height
-            )
-            let belowTop = max(contentTopLeft.minY, keepoutBottom)
-            let belowRect = CGRect(
-                x: contentTopLeft.minX,
-                y: belowTop,
-                width: contentTopLeft.width,
-                height: max(0, contentTopLeft.maxY - belowTop)
-            )
-            let leftArea = leftRect.width * leftRect.height
-            let belowArea = belowRect.width * belowRect.height
-            if leftRect.width > 1, leftRect.height > 1, leftArea >= belowArea {
-                safeTopLeft = leftRect
-            } else if belowRect.width > 1, belowRect.height > 1 {
-                safeTopLeft = belowRect
-            }
-        }
-
-        let hasKeepout = sp.topInset > 0 || sp.bottomInset > 0 || sp.leftInset > 0 || sp.rightInset > 0 || sp.floatingKeepout != nil
-        if hasKeepout {
-            let inset = safeTopLeft.insetBy(dx: 4, dy: 4)
-            if inset.width > 1, inset.height > 1 {
-                safeTopLeft = inset
-            } else {
-                safeTopLeft = contentTopLeft
-            }
-        }
+        // Convert top-left safe rect to CoreImage bottom-left coordinates.
         return CGRect(
-            x: safeTopLeft.minX,
-            y: targetRect.maxY - safeTopLeft.maxY,
-            width: safeTopLeft.width,
-            height: safeTopLeft.height
+            x: targetRect.minX + scaled.minX,
+            y: targetRect.maxY - scaled.maxY,
+            width: scaled.width,
+            height: scaled.height
         )
     }
 

@@ -12,6 +12,7 @@ import NinebotDashCore
 struct MirrorRootView: View {
     @StateObject private var controller = MirrorAppController()
     @State private var showSettings = false
+    @State private var showPreview = false
     @State private var showLogs = false
     @State private var revealKey = false
 
@@ -38,6 +39,9 @@ struct MirrorRootView: View {
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showSettings) {
             MirrorSettingsView(controller: controller)
+        }
+        .sheet(isPresented: $showPreview) {
+            MirrorPreviewView(controller: controller)
         }
         .alert(
             "NinebotMirror",
@@ -160,6 +164,21 @@ struct MirrorRootView: View {
                 .background(prepared || controller.mirrorBroadcastActive ? MirrorTheme.red : MirrorTheme.accent)
                 .foregroundStyle(MirrorTheme.onAccent)
                 .clipShape(RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous))
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                showPreview = true
+            } label: {
+                Label("预览投屏效果（避让区 / 方向 / HUD）", systemImage: "eye")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 42)
+                    .foregroundStyle(MirrorTheme.accentText)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous)
+                            .stroke(MirrorTheme.accentText.opacity(0.40), lineWidth: 1)
+                    )
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
