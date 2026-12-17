@@ -26,6 +26,9 @@ final class MirrorFrameCompositor {
 
     private var cachedOverlayKey: String = ""
     private var cachedOverlayImage: CGImage?
+    private var cachedDockKey: String = ""
+    private var cachedDockImage: CGImage?
+    private let dockDesignSize = CGSize(width: 220, height: 240)
 
     func makePixelBuffer(
         from sampleBuffer: CMSampleBuffer,
@@ -63,15 +66,16 @@ final class MirrorFrameCompositor {
         let black = CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: 1)).cropped(to: targetRect)
         var output = placed.composited(over: black).cropped(to: targetRect)
 
-        if let overlay = overlayImage(config: config.hud, telemetry: telemetry, now: now) {
-            let overlayScale = min(safeRect.width / designSize.width, safeRect.height / designSize.height)
-            let overlayOffsetX = safeRect.midX - designSize.width * overlayScale * 0.5
-            let overlayOffsetY = safeRect.midY - designSize.height * overlayScale * 0.5
+        if let overlay = dockOverlayImage(config: config.hud, telemetry: telemetry, now: now) {
+            let hudRect = hudDockRect(in: targetRect, config: config)
+            let overlayScale = min(hudRect.width / dockDesignSize.width, hudRect.height / dockDesignSize.height)
+            let overlayOffsetX = hudRect.midX - dockDesignSize.width * overlayScale * 0.5
+            let overlayOffsetY = hudRect.midY - dockDesignSize.height * overlayScale * 0.5
             let overlayTransform = CGAffineTransform(
                 a: overlayScale, b: 0, c: 0, d: overlayScale,
                 tx: overlayOffsetX, ty: overlayOffsetY
             )
-            let overlayCI = CIImage(cgImage: overlay).transformed(by: overlayTransform).cropped(to: safeRect)
+            let overlayCI = CIImage(cgImage: overlay).transformed(by: overlayTransform).cropped(to: hudRect)
             output = overlayCI.composited(over: output).cropped(to: targetRect)
         }
 
@@ -166,7 +170,221 @@ final class MirrorFrameCompositor {
         return pixelBuffer
     }
 
-    // MARK: - HUD overlay
+    // MARK: - HUD status dock (area below the native upper-right widget)
+
+    private func hudDockRect(in targetRect: CGRect, config: MirrorStreamConfig) -> CGRect {
+        let sp = config.model.screenProfile
+        let rectTopLeft = sp.mirrorHUDRectTopLeft
+        let sx = targetRect.width / max(1, CGFloat(sp.width))
+        let sy = targetRect.height / max(1, CGFloat(sp.height))
+        let scaled = CGRect(
+            x: rectTopLeft.minX * sx,
+            y: rectTopLeft.minY * sy,
+            width: rectTopLeft.width * sx,
+            height: rectTopLeft.height * sy
+        )
+        return CGRect(
+            x: targetRect.minX + scaled.minX,
+            y: targetRect.maxY - scaled.maxY,
+            width: scaled.width,
+            height: scaled.height
+        )
+    }
+
+    private func dockOverlayImage(
+        config: MirrorHUDConfig,
+        telemetry: MirrorTelemetryPayload,
+        now: TimeInterval
+    ) -> CGImage? {
+        let modules = MirrorHUDConfig.normalizedModules(config.modules)
+        guard config.showHUD, !modules.isEmpty, telemetry.shouldShowHUD(config: config, at: now) else {
+            cachedDockKey = "off"
+            cachedDockImage = nil
+            return nil
+        }
+        let key = dockCacheKey(config: config, modules: modules, telemetry: telemetry)
+        if key == cachedDockKey, let cachedDockImage {
+            return cachedDockImage
+        }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let image = UIGraphicsImageRenderer(size: dockDesignSize, format: format).image { _ in
+            let count = modules.count
+            let padding: CGFloat = 6
+            let gap: CGFloat = 8
+            let usableHeight = self.dockDesignSize.height - padding * 2
+            var cardHeight = (usableHeight - gap * CGFloat(max(0, count - 1))) / CGFloat(max(1, count))
+            if count == 1 {
+                cardHeight = min(cardHeight, 156)
+            }
+            let stackHeight = cardHeight * CGFloat(count) + gap * CGFloat(max(0, count - 1))
+            var y = padding + (usableHeight - stackHeight) * 0.5
+            for module in modules {
+                let content = self.dockModuleContent(module, telemetry: telemetry, config: config)
+                let cardRect = CGRect(
+                    x: padding,
+                    y: y,
+                    width: self.dockDesignSize.width - padding * 2,
+                    height: cardHeight
+                )
+                self.drawDockCard(rect: cardRect, content: content, style: config.style, count: count)
+                y += cardHeight + gap
+            }
+        }
+        cachedDockKey = key
+        cachedDockImage = image.cgImage
+        return cachedDockImage
+    }
+
+    private func dockCacheKey(
+        config: MirrorHUDConfig,
+        modules: [MirrorHUDModule],
+        telemetry: MirrorTelemetryPayload
+    ) -> String {
+        let speed = telemetry.speedKmh.map { String(format: "%.1f", $0) } ?? "-"
+        let power = telemetry.powerWatts.map { String(format: "%.0f", $0) } ?? "-"
+        let battery = telemetry.batteryPercent.map { String($0) } ?? "-"
+        let range = telemetry.rangeKm.map { String(format: "%.1f", $0) } ?? "-"
+        let front = telemetry.tireFrontBar.map { String(format: "%.2f", $0) } ?? "-"
+        let rear = telemetry.tireRearBar.map { String(format: "%.2f", $0) } ?? "-"
+        let frontTemp = telemetry.tireFrontTempC.map { String(format: "%.0f", $0) } ?? "-"
+        let rearTemp = telemetry.tireRearTempC.map { String(format: "%.0f", $0) } ?? "-"
+        let trip = telemetry.tripDistanceKm.map { String(format: "%.1f", $0) } ?? "-"
+        let duration = telemetry.tripDurationSec.map { String(Int($0)) } ?? "-"
+        let maxSpeed = telemetry.tripMaxSpeedKmh.map { String(format: "%.0f", $0) } ?? "-"
+        let voltage = telemetry.voltageVolts.map { String(format: "%.1f", $0) } ?? "-"
+        let gear = telemetry.gearLabel ?? "-"
+        return ([config.style.rawValue, String(format: "w%.0f", config.speedWarningKmh)]
+            + modules.map { $0.rawValue }
+            + [speed, power, battery, range, front, rear, frontTemp, rearTemp, trip, duration, maxSpeed, voltage, gear])
+            .joined(separator: "|")
+    }
+
+    private func dockModuleContent(
+        _ module: MirrorHUDModule,
+        telemetry: MirrorTelemetryPayload,
+        config: MirrorHUDConfig
+    ) -> (title: String, value: String, detail: String?, color: UIColor) {
+        let white = UIColor.white
+        let cyan = UIColor(red: 0.16, green: 0.90, blue: 1.0, alpha: 1.0)
+        let warning = UIColor(red: 1.0, green: 0.32, blue: 0.26, alpha: 1.0)
+        let amber = UIColor(red: 1.0, green: 0.72, blue: 0.26, alpha: 1.0)
+
+        switch module {
+        case .speed:
+            let speed = telemetry.speedKmh
+            let over = config.speedWarningKmh > 0 && (speed ?? 0) > config.speedWarningKmh
+            return ("真实车速", speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--", nil,
+                    over ? warning : white)
+        case .power:
+            guard let watts = telemetry.powerWatts else { return ("功率", "--", nil, white) }
+            return ("功率", powerText(watts), watts < -30 ? cyan : white)
+        case .tirePressure:
+            let front = telemetry.tireFrontBar
+            let rear = telemetry.tireRearBar
+            guard front != nil || rear != nil else { return ("胎压", "--", "前 / 后", white) }
+            let f = front.map { String(format: "%.2f", $0) } ?? "--"
+            let r = rear.map { String(format: "%.2f", $0) } ?? "--"
+            let low = [front, rear].compactMap { $0 }.contains { $0 > 0 && $0 < 1.80 }
+            let high = [front, rear].compactMap { $0 }.contains { $0 > 3.20 }
+            return ("胎压", "\(f) / \(r) bar", "前 / 后", (low || high) ? warning : white)
+        case .battery:
+            let pct = telemetry.batteryPercent
+            let low = (pct ?? 100) <= 15
+            return ("电量", pct.map { "\($0)%" } ?? "--", nil, low ? warning : white)
+        case .range:
+            let range = telemetry.rangeKm
+            return ("剩余续航", range.map { String(format: "%.0f km", max(0, $0)) } ?? "--", nil, white)
+        case .gear:
+            return ("档位", telemetry.gearLabel ?? "--", nil, cyan)
+        case .tripDistance:
+            let trip = telemetry.tripDistanceKm
+            return ("本次里程", trip.map { String(format: "%.1f km", max(0, $0)) } ?? "--", nil, white)
+        case .tripDuration:
+            return ("骑行时长", dockDurationText(telemetry.tripDurationSec), nil, white)
+        case .voltage:
+            let volts = telemetry.voltageVolts
+            return ("电池电压", volts.map { String(format: "%.1f V", $0) } ?? "--", nil, white)
+        case .maxSpeed:
+            let speed = telemetry.tripMaxSpeedKmh
+            return ("本程极速", speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--", nil, white)
+        case .tireTemperature:
+            let front = telemetry.tireFrontTempC
+            let rear = telemetry.tireRearTempC
+            guard front != nil || rear != nil else { return ("胎温", "--", "前 / 后", white) }
+            let f = front.map { String(format: "%.0f", $0) } ?? "--"
+            let r = rear.map { String(format: "%.0f", $0) } ?? "--"
+            let high = [front, rear].compactMap { $0 }.contains { $0 > 65 }
+            return ("胎温", "\(f) / \(r) ℃", "前 / 后", high ? warning : white)
+        }
+    }
+
+    private func dockDurationText(_ seconds: TimeInterval?) -> String {
+        guard let seconds, seconds.isFinite, seconds >= 0 else { return "--" }
+        let total = Int(seconds)
+        if total >= 3600 {
+            return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60)
+        }
+        return String(format: "%02d:%02d", total / 60, total % 60)
+    }
+
+    private func drawDockCard(
+        rect: CGRect,
+        content: (title: String, value: String, detail: String?, color: UIColor),
+        style: MirrorHUDStyle,
+        count: Int
+    ) {
+        let background: UIColor
+        let accent: UIColor
+        let titleColor = UIColor(white: 0.82, alpha: 0.88)
+        let detailColor = UIColor(white: 0.72, alpha: 0.80)
+        switch style {
+        case .minimal:
+            background = UIColor(white: 0.025, alpha: 0.75)
+            accent = UIColor(red: 0.14, green: 0.90, blue: 1.0, alpha: 1.0)
+        case .racing:
+            background = UIColor(red: 0.02, green: 0.04, blue: 0.065, alpha: 0.82)
+            accent = UIColor(red: 0.17, green: 0.91, blue: 1.0, alpha: 1.0)
+        case .night:
+            background = UIColor(red: 0.035, green: 0.028, blue: 0.012, alpha: 0.82)
+            accent = UIColor(red: 1.0, green: 0.71, blue: 0.22, alpha: 1.0)
+        }
+
+        fillRoundedRect(rect, color: background, radius: 13, stroke: accent.withAlphaComponent(0.28), lineWidth: 1)
+        if style == .racing {
+            fillRoundedRect(CGRect(x: rect.minX + 5, y: rect.minY + 9, width: 3, height: max(8, rect.height - 18)),
+                            color: accent, radius: 1.5)
+        }
+
+        let extraLeft: CGFloat = style == .racing ? 5 : 0
+        let padding: CGFloat = count == 1 ? 12 : 9
+        let titleFontSize: CGFloat = count == 1 ? 13 : (count == 2 ? 11.5 : 10.5)
+        let valueFontSize: CGFloat = count == 1 ? 38 : (count == 2 ? 28 : 21)
+        let detailFontSize: CGFloat = count == 1 ? 12 : 10
+        let x = rect.minX + padding + extraLeft
+        let width = rect.width - padding * 2 - extraLeft
+
+        drawText(content.title, in: CGRect(x: x, y: rect.minY + padding - 3, width: width, height: titleFontSize + 6),
+                 font: UIFont.systemFont(ofSize: titleFontSize, weight: .semibold), color: titleColor)
+        let hasDetail: Bool = {
+            guard let detail = content.detail else { return false }
+            return !detail.isEmpty
+        }()
+        let detailHeight: CGFloat = hasDetail ? detailFontSize + 4 : 0
+        let valueTop = rect.minY + padding + titleFontSize + (count == 1 ? 2 : 0)
+        let valueHeight = max(14, rect.maxY - padding - detailHeight - valueTop)
+        drawText(content.value, in: CGRect(x: x, y: valueTop, width: width, height: valueHeight),
+                 font: UIFont.monospacedDigitSystemFont(ofSize: valueFontSize, weight: .heavy),
+                 color: content.color)
+        if let detail = content.detail, !detail.isEmpty {
+            drawText(detail, in: CGRect(x: x, y: rect.maxY - padding - detailHeight + 1, width: width, height: detailHeight),
+                     font: UIFont.systemFont(ofSize: detailFontSize, weight: .medium), color: detailColor)
+        }
+    }
+
+    // MARK: - HUD overlay (legacy renderer kept for compatibility)
 
     private func overlayImage(
         config: MirrorHUDConfig,

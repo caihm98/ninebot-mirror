@@ -75,7 +75,7 @@
 
 **NinebotDash** 是面向九号智能全彩 TFT 仪表（主力支持 5 寸 `848×480`，实验性支持 4.3 寸与 7 寸）及 **极核（ZEEHO）6.2 寸 / AE3 5 寸 TFT 仪表（实验性支持，最高 `60 FPS`）** 的开源仪表盘投屏工具，包含 **iOS App**、**Android App** 以及 **macOS 本地预览与直推命令行工具**。底层搭载自研的 **FluxCluster（流光座舱引擎）**，双端均采用原生系统图形与硬编框架直绘推流，无 WebView 或第三方业务依赖，手机连接仪表热点（Android 支持 Wi-Fi Direct 直连）即可将低延迟车机级仪表实时投屏至车机屏幕。
 
-> **独立整机屏幕镜像版（新增）**：同仓库新增独立 iOS App **NinebotMirror**（Bundle ID `com.zyfzsi.ninebotmirror`）及 ReplayKit 广播扩展 `NinebotMirrorBroadcast.appex`。它不嵌入 NinebotDash，拥有独立凭证输入页（车辆 SN + 32/64 位十六进制蓝牙密钥，独立 Keychain），把 iPhone 当前整屏投到九号/极核仪表，支持 **自动 / 横屏 / 竖屏** 切换与旋转方向选择；默认避开原车顶部状态栏和右上角速度/功率/电量小组件，并提供按真实安全区绘制的**投屏效果预览模式**。数据显示 HUD **默认关闭**，可在设置中打开；凭证专属功能另含自动开屏、上电自动准备镜像、下电自动结束、断连自动重连/补开屏、车速自适应帧率、凭证门锁与严格 SN 绑定。详见 [NinebotMirror 说明](docs/SCREEN_MIRROR.md)。
+> **独立整机屏幕镜像版（新增）**：同仓库新增独立 iOS App **NinebotMirror**（Bundle ID `com.zyfzsi.ninebotmirror`）及 ReplayKit 广播扩展 `NinebotMirrorBroadcast.appex`。它不嵌入 NinebotDash，拥有独立凭证输入页（车辆 SN + 32/64 位十六进制蓝牙密钥，独立 Keychain），把 iPhone 当前整屏投到九号/极核仪表，支持 **自动 / 横屏 / 竖屏** 切换与旋转方向选择；默认避开原车顶部状态栏和右上角速度/功率/电量小组件，并把小组件正下方的空区用作可选 **1–3 个信息小组件**的 HUD 状态栏（车速/功率/胎压/胎温/电量/续航等，HUD 默认关闭）；同时提供按真实安全区绘制的**投屏效果预览模式**。设置页独立分为「蓝牙凭证功能」「帧率设置」「功能设置」；凭证专属功能另含自动开屏、上电自动准备镜像、下电自动结束、断连自动重连/补开屏、车速自适应帧率、凭证门锁与严格 SN 绑定。详见 [NinebotMirror 说明](docs/SCREEN_MIRROR.md)。
 
 ### 两种数据模式
 

@@ -90,15 +90,20 @@ struct MirrorPreviewView: View {
                     width: safeTL.width * sx,
                     height: safeTL.height * sy
                 )
+                let hudTL = profile.mirrorHUDRectTopLeft
+                let hudRect = CGRect(
+                    x: hudTL.minX * sx,
+                    y: hudTL.minY * sy,
+                    width: hudTL.width * sx,
+                    height: hudTL.height * sy
+                )
 
                 ZStack(alignment: .topLeading) {
                     Color.black
 
                     mockPhoneContent(in: safeRect)
 
-                    if showPreviewHUD {
-                        previewHUD(in: safeRect)
-                    }
+                    hudDockPreview(in: hudRect)
 
                     Rectangle()
                         .stroke(MirrorTheme.accent.opacity(0.55), lineWidth: 1)
@@ -128,7 +133,7 @@ struct MirrorPreviewView: View {
                     .stroke(MirrorTheme.border, lineWidth: 1)
             )
 
-            Text("虚线区域是仪表固件的原生叠层；镜像内容与 HUD 都放进蓝色边框的安全区。HUD 预览为模拟数据，实际显示需要车辆蓝牙凭证在线。")
+            Text("黄色虚线是仪表固件的原生状态栏和右上角小组件；蓝框是手机画面安全区；原车小组件正下方的虚线框是 HUD 状态区（1–3 个信息小组件）。HUD 预览为模拟数据，实际显示需要车辆蓝牙凭证在线。")
                 .font(.caption2)
                 .foregroundStyle(MirrorTheme.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -156,30 +161,64 @@ struct MirrorPreviewView: View {
         .position(x: safe.midX, y: safe.midY)
     }
 
-    private func previewHUD(in safe: CGRect) -> some View {
-        HStack(spacing: 6) {
-            previewHUDChip("52 km/h", accent: true)
-            previewHUDChip(previewLandscape ? "D" : "1", accent: false)
-            Spacer(minLength: 0)
-            previewHUDChip("78%", accent: false)
-            previewHUDChip("1.2 kW", accent: false)
+    private func hudDockPreview(in rect: CGRect) -> some View {
+        let modules = Array(controller.hudModules.prefix(3))
+        return ZStack {
+            RoundedRectangle(cornerRadius: 5, style: .continuous)
+                .stroke(MirrorTheme.accent.opacity(0.55), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+
+            if showPreviewHUD && !modules.isEmpty {
+                VStack(spacing: 3) {
+                    ForEach(Array(modules.enumerated()), id: \.offset) { _, module in
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(module.shortTitle)
+                                .font(.system(size: max(6, rect.width * 0.045), weight: .semibold))
+                                .lineLimit(1)
+                                .foregroundStyle(.white.opacity(0.62))
+                            Text(previewValue(for: module))
+                                .font(.system(size: max(8, rect.width * 0.075), weight: .bold, design: .rounded).monospacedDigit())
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.45)
+                                .foregroundStyle(.white)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .padding(.horizontal, max(4, rect.width * 0.03))
+                        .padding(.vertical, 2)
+                        .background(Color.black.opacity(0.58), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
+                    }
+                }
+                .padding(3)
+            } else {
+                VStack(spacing: 2) {
+                    Text("HUD 区")
+                        .font(.system(size: max(7, rect.width * 0.075), weight: .semibold))
+                        .lineLimit(1)
+                    Text(modules.isEmpty ? "未选小组件" : "1–3 个小组件")
+                        .font(.system(size: max(6, rect.width * 0.055), weight: .medium))
+                        .lineLimit(1)
+                }
+                .foregroundStyle(MirrorTheme.accentText.opacity(0.88))
+            }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .frame(width: max(0, safe.width - 12))
-        .background(Color.black.opacity(0.58), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .position(x: safe.midX, y: safe.minY + 22)
+        .frame(width: max(0, rect.width), height: max(0, rect.height))
+        .position(x: rect.midX, y: rect.midY)
         .allowsHitTesting(false)
     }
 
-    private func previewHUDChip(_ text: String, accent: Bool) -> some View {
-        Text(text)
-            .font(.system(size: 10, weight: .bold, design: .rounded).monospacedDigit())
-            .lineLimit(1)
-            .foregroundStyle(accent ? MirrorTheme.accentText : .white.opacity(0.92))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
-            .background(Color.white.opacity(0.08), in: Capsule())
+    private func previewValue(for module: MirrorHUDModule) -> String {
+        switch module {
+        case .speed: return "36 km/h"
+        case .power: return "1.2 kW"
+        case .tirePressure: return "2.2 / 2.4 bar"
+        case .battery: return "78%"
+        case .range: return "42 km"
+        case .gear: return "D"
+        case .tripDistance: return "12.6 km"
+        case .tripDuration: return "18:32"
+        case .voltage: return "52.4 V"
+        case .maxSpeed: return "58 km/h"
+        case .tireTemperature: return "28 / 30℃"
+        }
     }
 
     private func keepoutBox(rect: CGRect, title: String, detail: String) -> some View {
@@ -238,7 +277,7 @@ struct MirrorPreviewView: View {
             ))
             .tint(MirrorTheme.accent)
 
-            Text("这里改方向/适配/避让会同步到实际镜像配置；HUD 预览开关只影响本预览，实际显示仍由「数据显示 HUD」和蓝牙凭证在线状态决定。")
+            Text("这里改方向/适配/避让会同步到实际镜像配置；HUD 预览开关只影响本预览，实际显示仍由「数据显示 HUD」和蓝牙凭证在线状态决定。放哪些信息到「设置 → 功能设置 → HUD 信息小组件」里选择（最多 3 个，也可以只选 1 个）。")
                 .font(.caption2)
                 .foregroundStyle(MirrorTheme.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -259,15 +298,20 @@ struct MirrorPreviewView: View {
                 return "极核车型没有原车小组件避让区，使用完整画布。"
             }
             if !controller.avoidDashboardKeepouts {
-                return "避让已关闭：画面和 HUD 会铺满整个画布，右上角原车小组件会覆盖内容。"
+                return "避让已关闭：手机画面会铺满整个画布，右上角原车小组件会覆盖画面；HUD 仍放在其正下方区域（会叠在画面上）。"
             }
             return "安全区：\(Int(safe.width.rounded()))×\(Int(safe.height.rounded()))，起点 (\(Int(safe.minX.rounded())), \(Int(safe.minY.rounded())))；区域外保持黑色。"
+        }()
+        let hudSummary: String = {
+            guard controller.hudEnabled else { return "关闭（默认）" }
+            let names = controller.hudModules.map { $0.shortTitle }.joined(separator: " / ")
+            return names.isEmpty ? "开启，但未选信息小组件" : "开启：\(names)（需车辆蓝牙凭证在线）"
         }()
         return VStack(alignment: .leading, spacing: 7) {
             previewRow("仪表", "\(controller.targetModel.displayName) · \(controller.targetModel.width)×\(controller.targetModel.height)")
             previewRow("方向", controller.orientationMode.displayName)
             previewRow("适配", controller.mirrorFitMode.displayName)
-            previewRow("HUD", controller.hudEnabled ? "开启（需车辆蓝牙凭证在线）" : "关闭（默认）")
+            previewRow("HUD", hudSummary)
             previewRow("避让", keepoutText)
         }
         .padding(14)

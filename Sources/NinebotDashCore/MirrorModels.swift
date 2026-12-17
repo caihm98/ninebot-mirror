@@ -80,15 +80,67 @@ public enum MirrorRotationDirection: String, Codable, CaseIterable, Hashable, Se
     }
 }
 
-/// Configuration for the BLE-credential-gated HUD composited over the mirrored iPhone screen.
+/// Selectable information modules for the right-side HUD status dock (below the firmware widget).
+public enum MirrorHUDModule: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case speed
+    case power
+    case tirePressure
+    case battery
+    case range
+    case gear
+    case tripDistance
+    case tripDuration
+    case voltage
+    case maxSpeed
+    case tireTemperature
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .speed: return "真实车速"
+        case .power: return "实时功率 / 动能回收"
+        case .tirePressure: return "前后胎压"
+        case .battery: return "电量"
+        case .range: return "剩余续航"
+        case .gear: return "档位"
+        case .tripDistance: return "本次里程"
+        case .tripDuration: return "骑行时长"
+        case .voltage: return "电池电压"
+        case .maxSpeed: return "本程极速"
+        case .tireTemperature: return "胎温"
+        }
+    }
+
+    public var shortTitle: String {
+        switch self {
+        case .speed: return "车速"
+        case .power: return "功率"
+        case .tirePressure: return "胎压"
+        case .battery: return "电量"
+        case .range: return "续航"
+        case .gear: return "档位"
+        case .tripDistance: return "里程"
+        case .tripDuration: return "时长"
+        case .voltage: return "电压"
+        case .maxSpeed: return "极速"
+        case .tireTemperature: return "胎温"
+        }
+    }
+}
+
+/// Configuration for the BLE-credential-gated HUD status dock placed in the area vacated by the
+/// native upper-right widget. `modules` is ordered, de-duplicated and capped at 3 items.
 public struct MirrorHUDConfig: Codable, Equatable, Sendable {
     public var showHUD: Bool
     public var style: MirrorHUDStyle
     public var autoHideWhenIdle: Bool
     public var idleSpeedThresholdKmh: Double
+    /// Legacy fields kept for backward-compatible decoding; the dock now uses `modules`.
     public var showTirePressure: Bool
     public var showTrip: Bool
     public var speedWarningKmh: Double
+    public var modules: [MirrorHUDModule]
 
     public init(
         showHUD: Bool = false,
@@ -97,7 +149,8 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
         idleSpeedThresholdKmh: Double = 2.0,
         showTirePressure: Bool = true,
         showTrip: Bool = false,
-        speedWarningKmh: Double = 0
+        speedWarningKmh: Double = 0,
+        modules: [MirrorHUDModule] = [.speed, .power, .battery]
     ) {
         self.showHUD = showHUD
         self.style = style
@@ -106,6 +159,20 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
         self.showTirePressure = showTirePressure
         self.showTrip = showTrip
         self.speedWarningKmh = speedWarningKmh
+        self.modules = Self.normalizedModules(modules)
+    }
+
+    /// De-duplicates while preserving selection order and enforces the 1–3 module visibility limit
+    /// (empty is allowed when the user wants the HUD off).
+    public static func normalizedModules(_ input: [MirrorHUDModule]) -> [MirrorHUDModule] {
+        var seen = Set<MirrorHUDModule>()
+        var out: [MirrorHUDModule] = []
+        for module in input where !seen.contains(module) {
+            seen.insert(module)
+            out.append(module)
+            if out.count == 3 { break }
+        }
+        return out
     }
 }
 

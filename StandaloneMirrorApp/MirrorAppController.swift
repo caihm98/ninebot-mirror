@@ -140,6 +140,20 @@ final class MirrorAppController: ObservableObject {
         }
     }
 
+    /// Ordered HUD dock module selection, capped at 3 (visibility limit).
+    @Published var hudModules: [MirrorHUDModule] = [.speed, .power, .battery] {
+        didSet {
+            guard oldValue != hudModules else { return }
+            let normalized = MirrorHUDConfig.normalizedModules(hudModules)
+            if normalized != hudModules {
+                hudModules = normalized
+                return
+            }
+            UserDefaults.standard.set(hudModules.map { $0.rawValue }, forKey: "nm_hud_modules")
+            mirrorSettingsDidChange()
+        }
+    }
+
     @Published var hudStyle: MirrorHUDStyle = .minimal {
         didSet {
             guard oldValue != hudStyle else { return }
@@ -377,6 +391,10 @@ final class MirrorAppController: ObservableObject {
         }
         if d.object(forKey: "nm_hud_enabled") != nil {
             hudEnabled = d.bool(forKey: "nm_hud_enabled")
+        }
+        if d.object(forKey: "nm_hud_modules") != nil {
+            let rawModules = d.stringArray(forKey: "nm_hud_modules") ?? []
+            hudModules = MirrorHUDConfig.normalizedModules(rawModules.compactMap { MirrorHUDModule(rawValue: $0) })
         }
         if let rawHUD = d.string(forKey: "nm_hud_style"), let style = MirrorHUDStyle(rawValue: rawHUD) {
             hudStyle = style
@@ -899,8 +917,30 @@ final class MirrorAppController: ObservableObject {
             idleSpeedThresholdKmh: 2.0,
             showTirePressure: hudShowTirePressure,
             showTrip: hudShowTrip,
-            speedWarningKmh: hudSpeedWarningKmh
+            speedWarningKmh: hudSpeedWarningKmh,
+            modules: hudModules
         )
+    }
+
+    var hudModuleCount: Int { hudModules.count }
+
+    func isHUDModuleSelected(_ module: MirrorHUDModule) -> Bool {
+        hudModules.contains(module)
+    }
+
+    func hudModuleOrder(_ module: MirrorHUDModule) -> Int? {
+        hudModules.firstIndex(of: module).map { $0 + 1 }
+    }
+
+    /// Adds/removes a HUD dock module. The visibility limit is 3 (1–3 recommended, 1 also valid).
+    func toggleHUDModule(_ module: MirrorHUDModule) {
+        if let idx = hudModules.firstIndex(of: module) {
+            hudModules.remove(at: idx)
+        } else if hudModules.count >= 3 {
+            notice = "HUD 区最多放 3 个小组件（建议 1–3 个，人眼可读性优先）；请先取消一个再添加。"
+        } else {
+            hudModules.append(module)
+        }
     }
 
     private func mirrorSettingsDidChange() {

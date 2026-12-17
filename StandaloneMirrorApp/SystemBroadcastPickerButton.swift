@@ -7,35 +7,46 @@ import ReplayKit
 import SwiftUI
 import UIKit
 
-/// Styled entry point that wraps `RPSystemBroadcastPickerView`. Tapping it opens the system
-/// broadcast picker; the user chooses "NinebotMirror 投屏" and confirms the start.
+/// Starts the "NinebotMirror 投屏" ReplayKit broadcast through a *visible* system broadcast
+/// picker button. Keeping `RPSystemBroadcastPickerView` visible and at normal alpha is important:
+/// a nearly transparent overlay can lose the system button's touch area on some iOS versions.
+/// The system picker owns the actual start confirmation (and tapping it opens the extension list).
 struct SystemBroadcastPickerButton: View {
     var title: String = "开始系统录屏"
     var systemImage: String = "record.circle"
 
     var body: some View {
-        ZStack {
-            HStack(spacing: 7) {
-                Image(systemName: systemImage)
+        HStack(spacing: 10) {
+            Image(systemName: systemImage)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(MirrorTheme.accentText)
+            VStack(alignment: .leading, spacing: 2) {
                 Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(MirrorTheme.textPrimary)
+                Text("点右侧系统录屏图标；也可从控制中心长按录屏启动")
+                    .font(.caption2)
+                    .foregroundStyle(MirrorTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(MirrorTheme.onAccent)
-            .frame(maxWidth: .infinity, minHeight: 46)
-            .background(MirrorTheme.accent)
-            .clipShape(RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous))
-            .allowsHitTesting(false)
-
-            // nil preferredExtension => the system lists every installed broadcast extension.
+            Spacer(minLength: 4)
             SystemBroadcastPickerRepresentable(preferredExtension: nil)
                 .frame(width: 46, height: 46)
-                .opacity(0.015)
+                .background(MirrorTheme.accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(MirrorTheme.accent.opacity(0.50), lineWidth: 1)
+                )
+                .accessibilityLabel("打开系统录屏广播列表")
         }
-        .frame(maxWidth: .infinity, minHeight: 46, maxHeight: 46)
-        .clipShape(RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
-        .accessibilityAddTraits(.isButton)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, minHeight: 56)
+        .background(MirrorTheme.accent.opacity(0.07), in: RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: MirrorTheme.smallRadius, style: .continuous)
+                .stroke(MirrorTheme.accent.opacity(0.28), lineWidth: 1)
+        )
     }
 }
 
@@ -43,10 +54,11 @@ private struct SystemBroadcastPickerRepresentable: UIViewRepresentable {
     let preferredExtension: String?
 
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView {
-        let picker = RPSystemBroadcastPickerView(frame: .zero)
+        let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 46, height: 46))
         picker.preferredExtension = preferredExtension
         picker.showsMicrophoneButton = false
         picker.backgroundColor = .clear
+        picker.isUserInteractionEnabled = true
         return picker
     }
 
@@ -54,6 +66,7 @@ private struct SystemBroadcastPickerRepresentable: UIViewRepresentable {
         if picker.preferredExtension != preferredExtension {
             picker.preferredExtension = preferredExtension
         }
+        picker.isUserInteractionEnabled = true
     }
 }
 #endif

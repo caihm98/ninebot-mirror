@@ -4,11 +4,12 @@
 
 #if os(iOS)
 import SwiftUI
-
 #if canImport(NinebotDashCore)
 import NinebotDashCore
 #endif
 
+/// Dedicated settings hub. Bluetooth-credential features, frame-rate controls and general
+/// function/HUD settings each live in their own navigable page instead of one long home screen.
 struct MirrorSettingsView: View {
     @ObservedObject var controller: MirrorAppController
     @Environment(\.dismiss) private var dismiss
@@ -16,145 +17,63 @@ struct MirrorSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker("目标仪表", selection: $controller.targetModel) {
-                        ForEach(NinebotDashboardModel.allCases) { model in
-                            Text(model.displayName).tag(model)
-                        }
-                    }
-                    TextField("仪表 IP / 网段地址", text: $controller.targetIP)
-                        .keyboardType(.numbersAndPunctuation)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                    Picker("画面适配", selection: $controller.mirrorFitMode) {
-                        ForEach(MirrorFitMode.allCases, id: \.self) { mode in
-                            Text(mode.displayName).tag(mode)
-                        }
-                    }
-                    Toggle("避开仪表原生状态栏和右上角小组件", isOn: $controller.avoidDashboardKeepouts)
-                        .disabled(controller.targetModel.brand == .zeeho)
-                    Picker("屏幕方向", selection: $controller.orientationMode) {
-                        ForEach(MirrorOrientationMode.allCases, id: \.self) { mode in
-                            Text(mode.displayName).tag(mode)
-                        }
-                    }
-                    Picker("横竖屏旋转方向", selection: $controller.rotationDirection) {
-                        ForEach(MirrorRotationDirection.allCases, id: \.self) { direction in
-                            Text(direction.displayName).tag(direction)
-                        }
-                    }
-                    .disabled(controller.orientationMode == .auto)
-                    Picker("基础帧率", selection: $controller.targetFps) {
-                        ForEach(controller.targetFpsOptions, id: \.self) { fps in
-                            Text("\(fps) FPS").tag(fps)
-                        }
-                    }
-                } header: {
-                    Text("画面与推流")
-                } footer: {
-                    Text("「避开仪表原生状态栏和右上角小组件」默认开启：九号 5 寸会避开顶部 0–44 与右上角 x642–844 / y44–260 的原车速度/功率/电量小组件，把镜像画面和 HUD 放进左侧最大安全区（约 634×428）；关闭后恢复铺满整个画布。「自动」跟随 ReplayKit 提供的手机方向；选「横屏」会把竖屏源按所选方向旋转 90°，选「竖屏」则把横屏源旋转 90°（在横屏仪表上会左右留黑边）。推流协议与原来一致（九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP）。")
+                Section("当前状态") {
+                    SettingsStatusRow(controller: controller)
+                        .listRowBackground(MirrorTheme.surface)
                 }
 
-                Section {
-                    Toggle("在仪表画面上叠加实车 HUD", isOn: $controller.hudEnabled)
-                        .disabled(!controller.credentialConfigured)
-                    Picker("HUD 风格", selection: $controller.hudStyle) {
-                        ForEach(MirrorHUDStyle.allCases, id: \.self) { style in
-                            Text(style.displayName).tag(style)
-                        }
+                Section("独立设置页") {
+                    NavigationLink {
+                        BLEFeatureSettingsView(controller: controller)
+                    } label: {
+                        SettingsLinkRow(
+                            icon: "lock.shield.fill",
+                            tint: MirrorTheme.green,
+                            title: "蓝牙凭证功能",
+                            subtitle: "自动开屏、上电自动准备、下电结束、断连重连、凭证门锁、SN 绑定、车型预设"
+                        )
                     }
-                    .disabled(!controller.credentialConfigured || !controller.hudEnabled)
-                    Toggle("静止时自动隐藏 HUD", isOn: $controller.hudAutoHideIdle)
-                        .disabled(!controller.credentialConfigured || !controller.hudEnabled)
-                    Toggle("显示原厂胎压 / 胎温", isOn: $controller.hudShowTirePressure)
-                        .disabled(!controller.credentialConfigured || !controller.hudEnabled)
-                    Toggle("显示本次里程 / 时长 / 极速", isOn: $controller.hudShowTrip)
-                        .disabled(!controller.credentialConfigured || !controller.hudEnabled)
-                    Picker("超速提醒", selection: $controller.hudSpeedWarningKmh) {
-                        Text("关闭").tag(0.0)
-                        Text("25 km/h").tag(25.0)
-                        Text("50 km/h").tag(50.0)
-                        Text("80 km/h").tag(80.0)
-                        Text("120 km/h").tag(120.0)
+                    .listRowBackground(MirrorTheme.surface)
+
+                    NavigationLink {
+                        FrameRateSettingsView(controller: controller)
+                    } label: {
+                        SettingsLinkRow(
+                            icon: "speedometer",
+                            tint: MirrorTheme.accentText,
+                            title: "帧率设置",
+                            subtitle: "基础帧率、车速自适应停车/巡航帧率、切换阈值"
+                        )
                     }
-                    .disabled(!controller.credentialConfigured || !controller.hudEnabled)
-                } header: {
-                    Text("数据显示 HUD（默认关闭）")
-                } footer: {
-                    Text("这是唯一的数据叠加显示功能，默认关闭。只有在车辆蓝牙凭证已连接且验证通过时才会叠加；断连、凭证失效或车辆未认证时自动隐藏。")
+                    .listRowBackground(MirrorTheme.surface)
+
+                    NavigationLink {
+                        FunctionSettingsView(controller: controller)
+                    } label: {
+                        SettingsLinkRow(
+                            icon: "slider.horizontal.3",
+                            tint: MirrorTheme.amber,
+                            title: "功能设置",
+                            subtitle: "仪表画面、方向、避让、HUD 区与最多 3 个信息小组件、预览"
+                        )
+                    }
+                    .listRowBackground(MirrorTheme.surface)
                 }
 
-                Section {
-                    Toggle("准备镜像时自动开屏", isOn: $controller.autoWakeDashboard)
-                        .disabled(!controller.credentialConfigured)
-                    Toggle("车辆上电自动准备镜像", isOn: $controller.autoPrepareOnPowerOn)
-                        .disabled(!controller.credentialConfigured)
-                    Toggle("车辆下电 / 锁车自动结束镜像", isOn: $controller.autoStopOnPowerOff)
-                        .disabled(!controller.credentialConfigured)
-                    Toggle("断连自动重连并补开屏", isOn: $controller.autoReconnectWatchdog)
-                        .disabled(!controller.credentialConfigured)
-                } header: {
-                    Label("凭证专属：自动化", systemImage: "lock.shield.fill")
-                } footer: {
-                    Text("自动开屏复用原白名单 0x23:0x71；上电自动准备仅启动镜像桥接与后台保活，系统录屏仍需你确认开始；下电自动结束会向系统广播发送结束指令。")
+                Section("说明") {
+                    Text("HUD 不再放在投屏画面上方，而是利用右上角原车小组件正下方的空区；最多放 3 个信息小组件，也可以只选 1 个。")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                    Text("所有凭证专属功能都需要先在首页保存车辆蓝牙凭证，并由车辆在线验证后才会生效。")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textTertiary)
                 }
-
-                Section {
-                    Toggle("车速自适应帧率", isOn: $controller.dynamicProfileEnabled)
-                        .disabled(!controller.credentialConfigured)
-                    Picker("停车 / 低速帧率", selection: $controller.dynamicIdleFPS) {
-                        ForEach(controller.targetFpsOptions, id: \.self) { fps in
-                            Text("\(fps) FPS").tag(fps)
-                        }
-                    }
-                    .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-                    Picker("高速巡航帧率", selection: $controller.dynamicCruiseFPS) {
-                        ForEach(controller.targetFpsOptions, id: \.self) { fps in
-                            Text("\(fps) FPS").tag(fps)
-                        }
-                    }
-                    .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-                    Stepper(value: $controller.dynamicSpeedThresholdKmh, in: 1...80, step: 1) {
-                        Text("切换车速阈值：\(Int(controller.dynamicSpeedThresholdKmh)) km/h")
-                    }
-                    .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
-                } header: {
-                    Label("凭证专属：动态画质", systemImage: "speedometer")
-                } footer: {
-                    Text("使用实车速度（非 GPS）在低速与高速档取景之间切换推流帧率：静止时更省流量，骑行时地图更流畅。帧率变化会实时重建编码器。")
-                }
-
-                Section {
-                    Toggle("凭证门锁（无有效凭证拒绝开始镜像）", isOn: $controller.requireCredentialForMirror)
-                        .disabled(!controller.credentialConfigured)
-                    Toggle("严格 SN 绑定（防串台）", isOn: $controller.strictSNBinding)
-                        .disabled(!controller.credentialConfigured)
-                    Picker("车型预设", selection: $controller.vehiclePreset) {
-                        ForEach(MirrorVehiclePreset.allCases) { preset in
-                            Text(preset.displayName).tag(preset)
-                        }
-                    }
-                } header: {
-                    Label("凭证专属：门锁与绑定", systemImage: "checkmark.shield.fill")
-                } footer: {
-                    Text("凭证门锁在广播扩展侧再次校验；开启后凭证断开超过 8 秒会结束镜像。严格 SN 绑定要求车辆连接 SN 与已保存凭证一致，防止连到别的车。")
-                }
-
-                Section {
-                    step(1, "在首页填写车辆 SN 与 32/64 位十六进制蓝牙密钥并保存。")
-                    step(2, "点「连接车辆」验证凭证并读取实车数据；连接成功后凭证专属功能生效。")
-                    step(3, "点「准备屏幕镜像」，再点「开始系统录屏」，在系统列表里选择「NinebotMirror 投屏」。")
-                    step(4, "保持 NinebotMirror 在后台运行；在系统界面或 App 内停止录屏。")
-                } header: {
-                    Text("使用步骤")
-                } footer: {
-                    Text("整机屏幕采集由 iOS ReplayKit 广播扩展完成，需要用户在系统界面确认；NinebotMirror 仅向本机回环地址提供配置与脱敏遥测，不上传钥匙。")
-                }
+                .listRowBackground(MirrorTheme.surface)
             }
             .scrollContentBackground(.hidden)
             .background(MirrorTheme.bg.ignoresSafeArea())
             .tint(MirrorTheme.accent)
-            .navigationTitle("镜像与凭证功能设置")
+            .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -165,20 +84,327 @@ struct MirrorSettingsView: View {
         }
         .preferredColorScheme(.dark)
     }
+}
 
-    private func step(_ index: Int, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text("\(index)")
-                .font(.caption.weight(.bold).monospacedDigit())
-                .foregroundStyle(MirrorTheme.onAccent)
-                .frame(width: 22, height: 22)
-                .background(MirrorTheme.accent, in: Circle())
-            Text(text)
-                .font(.subheadline)
-                .foregroundStyle(MirrorTheme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
+private struct SettingsLinkRow: View {
+    let icon: String
+    let tint: Color
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 28, height: 28)
+                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(MirrorTheme.textPrimary)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(MirrorTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
         }
         .padding(.vertical, 2)
+    }
+}
+
+private struct SettingsStatusRow: View {
+    @ObservedObject var controller: MirrorAppController
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Image(systemName: controller.credentialConfigured ? "checkmark.shield.fill" : "exclamationmark.shield")
+                    .foregroundStyle(controller.credentialConfigured ? MirrorTheme.green : MirrorTheme.amber)
+                Text(controller.credentialConfigured ? "车辆蓝牙凭证已保存" : "尚未保存车辆蓝牙凭证")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(MirrorTheme.textPrimary)
+            }
+            Text(labelValue("目标仪表", "\(controller.targetModel.displayName) · \(controller.targetModel.width)×\(controller.targetModel.height)"))
+            Text(labelValue("目标 IP", controller.targetIP.isEmpty ? "未填写" : controller.targetIP))
+            Text(labelValue("连接状态", controller.bleState.statusText))
+            Text(labelValue("基础帧率", "\(controller.targetFps) FPS"))
+        }
+    }
+
+    private func labelValue(_ label: String, _ value: String) -> String {
+        "\(label)：\(value)"
+    }
+}
+
+// MARK: - Bluetooth credential features
+
+private struct BLEFeatureSettingsView: View {
+    @ObservedObject var controller: MirrorAppController
+
+    var body: some View {
+        Form {
+            Section("蓝牙凭证") {
+                SettingsStatusRow(controller: controller)
+                    .listRowBackground(MirrorTheme.surface)
+                if !controller.credentialConfigured {
+                    Text("先回到首页保存车辆 SN 与密钥；下面的凭证专属开关在保存前不可开启。")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.amber)
+                        .listRowBackground(MirrorTheme.surface)
+                }
+            }
+
+            Section("凭证专属行为") {
+                Toggle("准备镜像时自动开屏", isOn: $controller.autoWakeDashboard)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("车辆上电自动准备镜像", isOn: $controller.autoPrepareOnPowerOn)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("车辆下电/锁车自动结束镜像", isOn: $controller.autoStopOnPowerOff)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("断连自动重连并补开屏", isOn: $controller.autoReconnectWatchdog)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("凭证门锁（无有效凭证时结束镜像）", isOn: $controller.requireCredentialForMirror)
+                    .disabled(!controller.credentialConfigured)
+                Toggle("严格 SN 绑定（防串台）", isOn: $controller.strictSNBinding)
+                    .disabled(!controller.credentialConfigured)
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Picker("车型预设", selection: $controller.vehiclePreset) {
+                    ForEach(MirrorVehiclePreset.allCases) { preset in
+                        Text(preset.displayName).tag(preset)
+                    }
+                }
+            } header: {
+                Text("车型预设")
+            } footer: {
+                Text("车型预设影响 BLE 遥测寄存器的解析方式。切换后建议重新连接车辆。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+        }
+        .scrollContentBackground(.hidden)
+        .background(MirrorTheme.bg.ignoresSafeArea())
+        .tint(MirrorTheme.accent)
+        .navigationTitle("蓝牙凭证功能")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Frame rate settings
+
+private struct FrameRateSettingsView: View {
+    @ObservedObject var controller: MirrorAppController
+
+    private var idleOptions: [Int] {
+        Array(Set([8, 10, 12, 15, 20, 25, 30].filter { $0 <= controller.targetModel.maxFps })).sorted()
+    }
+
+    private var cruiseOptions: [Int] {
+        Array(Set([10, 15, 20, 25, 30, 45, 60].filter { $0 <= controller.targetModel.maxFps })).sorted()
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                Picker("基础帧率", selection: $controller.targetFps) {
+                    ForEach(controller.targetFpsOptions, id: \.self) { fps in
+                        Text("\(fps) FPS").tag(fps)
+                    }
+                }
+            } header: {
+                Text("基础帧率")
+            } footer: {
+                Text("基础帧率用于没有开启自适应帧率时；5 寸最高 60 FPS，4.3 寸图像协议上限较低。帧率越高，带宽与发热越大。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Toggle("车速自适应帧率（凭证专属）", isOn: $controller.dynamicProfileEnabled)
+                    .disabled(!controller.credentialConfigured)
+                Picker("停车/低速帧率", selection: $controller.dynamicIdleFPS) {
+                    ForEach(idleOptions, id: \.self) { fps in
+                        Text("\(fps) FPS").tag(fps)
+                    }
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+                Picker("高速巡航帧率", selection: $controller.dynamicCruiseFPS) {
+                    ForEach(cruiseOptions, id: \.self) { fps in
+                        Text("\(fps) FPS").tag(fps)
+                    }
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+                Stepper(value: $controller.dynamicSpeedThresholdKmh, in: 1...80, step: 1) {
+                    Text("切换车速阈值：\(Int(controller.dynamicSpeedThresholdKmh.rounded())) km/h")
+                }
+                .disabled(!controller.credentialConfigured || !controller.dynamicProfileEnabled)
+            } header: {
+                Text("动态帧率")
+            } footer: {
+                Text("需要车辆蓝牙实时速度。停车时用低速帧率省电，超过阈值后切到巡航帧率。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+        }
+        .scrollContentBackground(.hidden)
+        .background(MirrorTheme.bg.ignoresSafeArea())
+        .tint(MirrorTheme.accent)
+        .navigationTitle("帧率设置")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - General function settings (output, keepout, HUD dock)
+
+private struct FunctionSettingsView: View {
+    @ObservedObject var controller: MirrorAppController
+    @State private var showPreview = false
+
+    var body: some View {
+        Form {
+            Section {
+                Picker("目标仪表", selection: $controller.targetModel) {
+                    ForEach(NinebotDashboardModel.allCases, id: \.self) { model in
+                        Text(model.displayName).tag(model)
+                    }
+                }
+                TextField("仪表 IP", text: $controller.targetIP)
+                    .keyboardType(.numbersAndPunctuation)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            } header: {
+                Text("投屏输出")
+            } footer: {
+                Text("九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Picker("画面适配", selection: $controller.mirrorFitMode) {
+                    ForEach(MirrorFitMode.allCases, id: \.self) { mode in
+                        Text(mode.displayName).tag(mode)
+                    }
+                }
+                Toggle("避开仪表原生状态栏和右上角小组件", isOn: $controller.avoidDashboardKeepouts)
+                    .disabled(controller.targetModel.brand == .zeeho)
+                Picker("屏幕方向", selection: $controller.orientationMode) {
+                    ForEach(MirrorOrientationMode.allCases, id: \.self) { mode in
+                        Text(mode.displayName).tag(mode)
+                    }
+                }
+                Picker("横竖屏旋转方向", selection: $controller.rotationDirection) {
+                    ForEach(MirrorRotationDirection.allCases, id: \.self) { direction in
+                        Text(direction.displayName).tag(direction)
+                    }
+                }
+                .disabled(controller.orientationMode == .auto)
+            } header: {
+                Text("画面与避让")
+            } footer: {
+                Text("九号 5 寸会避开顶部 0–44 与右上角 642–844 × 44–260 的原车小组件，镜像画面放在左侧安全区；原车小组件正下方的空区留给 HUD 状态栏。极核车型没有该叠层。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Toggle("显示 HUD 状态栏（默认关闭）", isOn: $controller.hudEnabled)
+                    .disabled(!controller.credentialConfigured)
+                if controller.hudEnabled && !controller.credentialConfigured {
+                    Text("HUD 需要车辆蓝牙凭证在线验证后才会显示数值。")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.amber)
+                }
+                Picker("HUD 风格", selection: $controller.hudStyle) {
+                    ForEach(MirrorHUDStyle.allCases, id: \.self) { style in
+                        Text(style.displayName).tag(style)
+                    }
+                }
+                Toggle("车辆静止时自动隐藏 HUD", isOn: $controller.hudAutoHideIdle)
+                Picker("超速提醒", selection: $controller.hudSpeedWarningKmh) {
+                    Text("关闭").tag(0.0)
+                    Text("25 km/h").tag(25.0)
+                    Text("40 km/h").tag(40.0)
+                    Text("60 km/h").tag(60.0)
+                }
+            } header: {
+                Text("数据显示 HUD")
+            } footer: {
+                Text("HUD 固定放在右上角原车小组件正下方，不再遮挡手机画面。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                HStack {
+                    Text("已选信息小组件")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text("\(controller.hudModuleCount) / 3")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(controller.hudModuleCount == 3 ? MirrorTheme.amber : MirrorTheme.accentText)
+                }
+                ForEach(MirrorHUDModule.allCases) { module in
+                    Button {
+                        controller.toggleHUDModule(module)
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: controller.isHUDModuleSelected(module) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(controller.isHUDModuleSelected(module) ? MirrorTheme.accentText : MirrorTheme.textTertiary)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(module.displayName)
+                                    .font(.subheadline)
+                                    .foregroundStyle(MirrorTheme.textPrimary)
+                                Text("显示为「\(module.shortTitle)」卡片")
+                                    .font(.caption2)
+                                    .foregroundStyle(MirrorTheme.textTertiary)
+                            }
+                            Spacer(minLength: 0)
+                            if let order = controller.hudModuleOrder(module) {
+                                Text("第 \(order) 个")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(MirrorTheme.accentText)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 3)
+                                    .background(MirrorTheme.accent.opacity(0.12), in: Capsule())
+                            }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!controller.credentialConfigured)
+                }
+                if controller.hudModuleCount == 0 {
+                    Text("当前没有选中的信息小组件，HUD 区不会显示卡片；选 1–3 个即可。")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.amber)
+                }
+            } header: {
+                Text("HUD 信息小组件（最多 3 个）")
+            } footer: {
+                Text("按人眼可读性建议 1–3 个：只选一个也可以。可自选功率、真实车速、前后胎压/胎温、电量、续航、档位、本次里程/时长、电压、极速等；点选顺序就是从上到下的显示顺序。HUD 区在右上角原车小组件正下方，不再占用手机投屏画面。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
+                Button {
+                    showPreview = true
+                } label: {
+                    Label("打开投屏效果预览", systemImage: "eye")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(MirrorTheme.accentText)
+                }
+            } footer: {
+                Text("预览按当前仪表真实比例绘制：虚线是原车状态栏/右上角小组件，蓝框是手机画面安全区，右上角小组件下方就是 HUD 区；可预览 1–3 个模拟小组件。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+        }
+        .scrollContentBackground(.hidden)
+        .background(MirrorTheme.bg.ignoresSafeArea())
+        .tint(MirrorTheme.accent)
+        .navigationTitle("功能设置")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPreview) {
+            MirrorPreviewView(controller: controller)
+        }
     }
 }
 #endif

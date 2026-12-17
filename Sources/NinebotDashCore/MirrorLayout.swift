@@ -55,4 +55,35 @@ public extension DashScreenProfile {
         }
         return safe
     }
+
+    /// HUD status dock rectangle, in top-left profile coordinates. For Ninebot profiles this is
+    /// the column directly below the upper-right firmware widget; for models without a widget it
+    /// is a right-side column of about 26% width.
+    var mirrorHUDRectTopLeft: CGRect {
+        let fullW = CGFloat(width)
+        let fullH = CGFloat(height)
+        let right = fullW - CGFloat(rightInset)
+        let bottom = fullH - CGFloat(bottomInset)
+        let raw: CGRect
+        if let keepout = floatingKeepout, floatingAnchor == .topRight {
+            let x = max(CGFloat(leftInset), CGFloat(keepout.x))
+            let y = max(CGFloat(topInset), CGFloat(keepout.y + keepout.height))
+            raw = CGRect(
+                x: x,
+                y: y,
+                width: max(0, right - x),
+                height: max(0, bottom - y)
+            )
+        } else {
+            let dockWidth = max(1, fullW * 0.26)
+            raw = CGRect(
+                x: max(0, right - dockWidth),
+                y: CGFloat(topInset),
+                width: dockWidth,
+                height: max(1, bottom - CGFloat(topInset))
+            )
+        }
+        let inset = raw.insetBy(dx: 4, dy: 4)
+        return inset.width > 1 && inset.height > 1 ? inset : raw
+    }
 }
