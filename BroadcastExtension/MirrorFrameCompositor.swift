@@ -44,32 +44,34 @@ final class MirrorFrameCompositor {
         guard image.extent.width > 0, image.extent.height > 0 else { return nil }
 
         let targetRect = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
+        let safeRect = safeContentRect(in: targetRect, config: config)
         let extent = image.extent
-        let scaleX = targetRect.width / extent.width
-        let scaleY = targetRect.height / extent.height
+        let scaleX = safeRect.width / extent.width
+        let scaleY = safeRect.height / extent.height
         let scale = config.fitMode == .fit ? min(scaleX, scaleY) : max(scaleX, scaleY)
         let scaledWidth = extent.width * scale
         let scaledHeight = extent.height * scale
-        let offsetX = (targetRect.width - scaledWidth) * 0.5 - extent.minX * scale
-        let offsetY = (targetRect.height - scaledHeight) * 0.5 - extent.minY * scale
+        let offsetX = safeRect.midX - scaledWidth * 0.5 - extent.minX * scale
+        let offsetY = safeRect.midY - scaledHeight * 0.5 - extent.minY * scale
         let placement = CGAffineTransform(
             a: scale, b: 0, c: 0, d: scale,
             tx: offsetX, ty: offsetY
         )
-        let placed = image.transformed(by: placement)
+        // Clip to the native safe rectangle (top status bar / upper-right firmware widget excluded).
+        let placed = image.transformed(by: placement).cropped(to: safeRect)
 
         let black = CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: 1)).cropped(to: targetRect)
         var output = placed.composited(over: black).cropped(to: targetRect)
 
         if let overlay = overlayImage(config: config.hud, telemetry: telemetry, now: now) {
-            let overlayScale = min(targetRect.width / designSize.width, targetRect.height / designSize.height)
-            let overlayOffsetX = (targetRect.width - designSize.width * overlayScale) * 0.5
-            let overlayOffsetY = (targetRect.height - designSize.height * overlayScale) * 0.5
+            let overlayScale = min(safeRect.width / designSize.width, safeRect.height / designSize.height)
+            let overlayOffsetX = safeRect.midX - designSize.width * overlayScale * 0.5
+            let overlayOffsetY = safeRect.midY - designSize.height * overlayScale * 0.5
             let overlayTransform = CGAffineTransform(
                 a: overlayScale, b: 0, c: 0, d: overlayScale,
                 tx: overlayOffsetX, ty: overlayOffsetY
             )
-            let overlayCI = CIImage(cgImage: overlay).transformed(by: overlayTransform)
+            let overlayCI = CIImage(cgImage: overlay).transformed(by: overlayTransform).cropped(to: safeRect)
             output = overlayCI.composited(over: output).cropped(to: targetRect)
         }
 
@@ -105,6 +107,69 @@ final class MirrorFrameCompositor {
         guard needsRotation else { return image }
         let orientation: CGImagePropertyOrientation = config.rotationDirection == .clockwise ? .right : .left
         return image.oriented(orientation)
+    }
+
+    /// Largest axis-aligned rectangle of the dashboard that is not covered by the firmware's
+    /// top status bar or upper-right floating widget (speed / power / battery). Returned in
+    /// CoreImage bottom-left coordinates. For ZEEHO models (no keepouts) this is the full canvas.
+    private func safeContentRect(in targetRect: CGRect, config: MirrorStreamConfig) -> CGRect {
+        guard config.avoidDashboardKeepouts else { return targetRect }
+        let sp = config.model.screenProfile
+        let sx = targetRect.width / max(1, CGFloat(sp.width))
+        let sy = targetRect.height / max(1, CGFloat(sp.height))
+        let leftInset = CGFloat(sp.leftInset) * sx
+        let rightInset = CGFloat(sp.rightInset) * sx
+        let topInset = CGFloat(sp.topInset) * sy
+        let bottomInset = CGFloat(sp.bottomInset) * sy
+        let contentTopLeft = CGRect(
+            x: targetRect.minX + leftInset,
+            y: targetRect.minY + topInset,
+            width: max(1, targetRect.width - leftInset - rightInset),
+            height: max(1, targetRect.height - topInset - bottomInset)
+        )
+        var safeTopLeft = contentTopLeft
+
+        if let keepout = sp.floatingKeepout, sp.floatingAnchor == .topRight {
+            let keepoutX = targetRect.minX + CGFloat(keepout.x) * sx
+            let keepoutTop = targetRect.minY + CGFloat(keepout.y) * sy
+            let keepoutBottom = keepoutTop + CGFloat(keepout.height) * sy
+            let leftRect = CGRect(
+                x: contentTopLeft.minX,
+                y: contentTopLeft.minY,
+                width: max(0, keepoutX - contentTopLeft.minX),
+                height: contentTopLeft.height
+            )
+            let belowTop = max(contentTopLeft.minY, keepoutBottom)
+            let belowRect = CGRect(
+                x: contentTopLeft.minX,
+                y: belowTop,
+                width: contentTopLeft.width,
+                height: max(0, contentTopLeft.maxY - belowTop)
+            )
+            let leftArea = leftRect.width * leftRect.height
+            let belowArea = belowRect.width * belowRect.height
+            if leftRect.width > 1, leftRect.height > 1, leftArea >= belowArea {
+                safeTopLeft = leftRect
+            } else if belowRect.width > 1, belowRect.height > 1 {
+                safeTopLeft = belowRect
+            }
+        }
+
+        let hasKeepout = sp.topInset > 0 || sp.bottomInset > 0 || sp.leftInset > 0 || sp.rightInset > 0 || sp.floatingKeepout != nil
+        if hasKeepout {
+            let inset = safeTopLeft.insetBy(dx: 4, dy: 4)
+            if inset.width > 1, inset.height > 1 {
+                safeTopLeft = inset
+            } else {
+                safeTopLeft = contentTopLeft
+            }
+        }
+        return CGRect(
+            x: safeTopLeft.minX,
+            y: targetRect.maxY - safeTopLeft.maxY,
+            width: safeTopLeft.width,
+            height: safeTopLeft.height
+        )
     }
 
     // MARK: - Pixel buffer pool

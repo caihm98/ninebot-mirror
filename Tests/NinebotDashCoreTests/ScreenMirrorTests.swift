@@ -14,6 +14,7 @@ final class ScreenMirrorTests: XCTestCase {
         XCTAssertFalse(MirrorStreamConfig().requireCredentialForMirror)
         XCTAssertEqual(MirrorStreamConfig().orientationMode, .auto)
         XCTAssertEqual(MirrorStreamConfig().rotationDirection, .clockwise)
+        XCTAssertTrue(MirrorStreamConfig().avoidDashboardKeepouts)
     }
 
     func testStandaloneCredentialParserAccepts32And64HexKeys() throws {

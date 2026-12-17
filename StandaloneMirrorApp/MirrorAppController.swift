@@ -110,6 +110,14 @@ final class MirrorAppController: ObservableObject {
         }
     }
 
+    @Published var avoidDashboardKeepouts: Bool = true {
+        didSet {
+            guard oldValue != avoidDashboardKeepouts else { return }
+            UserDefaults.standard.set(avoidDashboardKeepouts, forKey: "nm_avoid_keepouts")
+            mirrorSettingsDidChange()
+        }
+    }
+
     @Published var targetFps: Int = 15 {
         didSet {
             guard oldValue != targetFps else { return }
@@ -363,6 +371,9 @@ final class MirrorAppController: ObservableObject {
         if let rawRotation = d.string(forKey: "nm_rotation_direction"),
            let direction = MirrorRotationDirection(rawValue: rawRotation) {
             rotationDirection = direction
+        }
+        if d.object(forKey: "nm_avoid_keepouts") != nil {
+            avoidDashboardKeepouts = d.bool(forKey: "nm_avoid_keepouts")
         }
         if d.object(forKey: "nm_hud_enabled") != nil {
             hudEnabled = d.bool(forKey: "nm_hud_enabled")
@@ -927,6 +938,7 @@ final class MirrorAppController: ObservableObject {
             fitMode: mirrorFitMode,
             orientationMode: orientationMode,
             rotationDirection: rotationDirection,
+            avoidDashboardKeepouts: avoidDashboardKeepouts,
             hud: mirrorHUDConfig,
             autoWakeDashboard: autoWakeDashboard,
             requireCredentialForMirror: requireCredentialForMirror,

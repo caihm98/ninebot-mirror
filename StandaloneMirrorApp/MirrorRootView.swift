@@ -196,7 +196,10 @@ struct MirrorRootView: View {
         if prepared {
             return "镜像准备就绪，等待系统录屏广播开始"
         }
-        return "将 iPhone 整屏投到 \(controller.targetModel.shortActionTitle)（\(controller.targetModel.resolutionText)）；HUD 默认关闭"
+        let keepoutNote = controller.targetModel.brand == .ninebot && controller.avoidDashboardKeepouts
+            ? " · 已避开右上角小组件"
+            : ""
+        return "将 iPhone 整屏投到 \(controller.targetModel.shortActionTitle)（\(controller.targetModel.resolutionText)）；HUD 默认关闭\(keepoutNote)"
     }
 
     // MARK: - Credential

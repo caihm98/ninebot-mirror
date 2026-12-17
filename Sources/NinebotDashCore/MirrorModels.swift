@@ -120,6 +120,9 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
     public var fitMode: MirrorFitMode
     public var orientationMode: MirrorOrientationMode
     public var rotationDirection: MirrorRotationDirection
+    /// Keep mirrored content + HUD inside the dashboard's native safe rectangle (below the top
+    /// status bar and left of / below the upper-right firmware widget such as speed/power/battery).
+    public var avoidDashboardKeepouts: Bool
     public var hud: MirrorHUDConfig
     public var autoWakeDashboard: Bool
     /// Credential gate: when true, the broadcast extension only starts while the vehicle BLE
@@ -136,6 +139,7 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         fitMode: MirrorFitMode = .fit,
         orientationMode: MirrorOrientationMode = .auto,
         rotationDirection: MirrorRotationDirection = .clockwise,
+        avoidDashboardKeepouts: Bool = true,
         hud: MirrorHUDConfig = MirrorHUDConfig(),
         autoWakeDashboard: Bool = true,
         requireCredentialForMirror: Bool = false,
@@ -149,6 +153,7 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         self.fitMode = fitMode
         self.orientationMode = orientationMode
         self.rotationDirection = rotationDirection
+        self.avoidDashboardKeepouts = avoidDashboardKeepouts
         self.hud = hud
         self.autoWakeDashboard = autoWakeDashboard
         self.requireCredentialForMirror = requireCredentialForMirror

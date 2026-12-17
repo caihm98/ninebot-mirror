@@ -31,6 +31,8 @@ struct MirrorSettingsView: View {
                             Text(mode.displayName).tag(mode)
                         }
                     }
+                    Toggle("避开仪表原生状态栏和右上角小组件", isOn: $controller.avoidDashboardKeepouts)
+                        .disabled(controller.targetModel.brand == .zeeho)
                     Picker("屏幕方向", selection: $controller.orientationMode) {
                         ForEach(MirrorOrientationMode.allCases, id: \.self) { mode in
                             Text(mode.displayName).tag(mode)
@@ -50,7 +52,7 @@ struct MirrorSettingsView: View {
                 } header: {
                     Text("画面与推流")
                 } footer: {
-                    Text("「自动」跟随 ReplayKit 提供的手机方向；选「横屏」会把竖屏源按所选方向旋转 90°，选「竖屏」则把横屏源旋转 90°（在横屏仪表上会左右留黑边）。缩放/裁切始终按最终画面比例在仪表画布内完成。推流协议与原来一致（九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP）。")
+                    Text("「避开仪表原生状态栏和右上角小组件」默认开启：九号 5 寸会避开顶部 0–44 与右上角 x642–844 / y44–260 的原车速度/功率/电量小组件，把镜像画面和 HUD 放进左侧最大安全区（约 634×428）；关闭后恢复铺满整个画布。「自动」跟随 ReplayKit 提供的手机方向；选「横屏」会把竖屏源按所选方向旋转 90°，选「竖屏」则把横屏源旋转 90°（在横屏仪表上会左右留黑边）。推流协议与原来一致（九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP）。")
                 }
 
                 Section {
