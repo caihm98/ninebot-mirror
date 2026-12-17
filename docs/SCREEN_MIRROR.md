@@ -68,6 +68,14 @@ NinebotDash 的凭证保存在它自己的 iOS Keychain 访问组里；NinebotMi
 - **竖屏**：若源画面是横屏，则按所选方向旋转 90°，在横屏仪表上显示为居中的竖屏画面（左右留黑边）。
 - 方向切换可在首页镜像卡片的分段控件中直接操作，也可在设置页修改；镜像进行中修改会实时生效。
 - 旋转只作用于手机镜像画面；实车 HUD 仍按仪表横向坐标绘制并保持正向可读。
+- 1.0.1 起改用 `CMGetAttachment(sampleBuffer, key: RPVideoSampleOrientationKey)` 读取 ReplayKit 方向附件（旧版字典转换路径可能取不到方向，导致自动模式不跟随、手动横屏有时反向）；自动模式现在随设备横竖屏切换，手动模式只在源画面方向不对时旋转，已经横屏的源保持正向，不再需要反复转手机。
+- HUD 默认不会因为静止自动隐藏（`hudAutoHideIdle` 默认 false）；HUD 开关打开且凭证在线、遥测有效时会显示。
+
+## 首页与设置层级（1.0.1）
+
+- 首页右上角新增齿轮入口；首页只保留「屏幕镜像」「车辆蓝牙凭证」「附近蓝牙」三块常用卡片，凭证功能概览与运行日志移入设置。
+- 设置页分为「蓝牙凭证功能」「帧率设置」「功能设置」「高级选项」四个独立页面。
+- 「高级选项」收纳：目标仪表 / IP、手动旋转方向、上电自动准备、下电自动结束、凭证门锁、严格 SN 绑定、车型预设、车速自适应帧率、静止隐藏 HUD、超速提醒、运行日志。
 
 ## 避开仪表原生状态栏与右上角小组件
 
@@ -126,7 +134,7 @@ bash Tools/build_unsigned_ipa.sh
 
 会构建原 NinebotDash 和新的 NinebotMirror；脚本打包独立版并输出：
 
-- `dist/NinebotMirror-1.0.0-build1-unsigned.ipa`
+- `dist/NinebotMirror-1.0.1-build2-unsigned.ipa`
 
 GitHub Actions 工作流会同时打包并上传 NinebotDash 与 NinebotMirror 两个 IPA。
 

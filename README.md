@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/ninebotmirror-icon.png" alt="NinebotMirror 图标" width="112" />
   <h1>NinebotMirror</h1>
-  <p><strong>独立的九号仪表 iOS 屏幕投屏 App：ReplayKit 整屏镜像 + BLE 车辆凭证功能 + 自选 HUD 状态栏</strong></p>
+  <p><strong>独立的九号仪表跨平台屏幕投屏 App（iOS / Android）：整屏镜像 + BLE 车辆凭证功能 + 自选 HUD 状态栏</strong></p>
 
   <p>
     <a href="https://github.com/caihm98/ninebot-mirror/actions/workflows/build-ios-mirror.yml">
@@ -18,22 +18,26 @@
 
 ## 这是什么
 
-NinebotMirror 是一个**独立 iOS App**（Bundle ID `com.zyfzsi.ninebotmirror`，独立 Keychain 服务、独立 App 图标），把 iPhone 当前整块屏幕通过 ReplayKit 广播扩展投到九号仪表：
+NinebotMirror 是一个**独立 iOS / Android App**（Bundle ID `com.zyfzsi.ninebotmirror`，独立凭证存储、独立 App 图标），把手机当前整块屏幕投到九号仪表。当前版本 **1.0.1**：
 
-- 主 App：`NinebotMirror`
-- 系统广播扩展：`NinebotMirror 投屏`（`PlugIns/NinebotMirrorBroadcast.appex`）
+- iOS：`NinebotMirror` + 系统广播扩展 `NinebotMirror 投屏`（`PlugIns/NinebotMirrorBroadcast.appex`）
+- Android：`NinebotMirror`（MediaProjection 前台服务 + 悬浮 HUD 合成）
 - 支持目标车型：九号 5 寸（848×480）、九号 4.3 寸（480×272）、九号 7 寸（1024×600）及极核车型
 - 推流协议沿用原项目：九号 5 寸 H.264/UDP、4.3 寸 JPEG/UDP、7 寸 KCP、极核 PXC/TCP
 
 它不是 NinebotDash 的主题仪表 App，也不读取 NinebotDash 的凭证/SN；凭证在本 App 里单独填写、单独保存、单独验证。
 
+Android 1.0.1 聚焦核心整屏镜像、BLE 凭证/附近蓝牙扫描、HUD 状态栏（1–3 个信息小组件）、方向切换、避让区、预览与高级设置；iOS 上的自动开屏/上电自动准备等凭证自动化功能在 Android 版中仍处于后续完善阶段。
+
 ## 核心功能
 
 ### 屏幕镜像
 
-- 通过 ReplayKit Broadcast Upload Extension 捕获整块 iPhone 屏幕，实时投到仪表
+- iOS：ReplayKit Broadcast Upload Extension 捕获整块屏幕；Android：MediaProjection 前台服务捕获整块屏幕
 - 目标 IP、车型、帧率、画面适配可配置
-- 支持继续在后台运行；开始广播后由系统录屏扩展抓屏推流
+- 程序放在后台会继续运行（iOS 广播扩展 / 音频+BLE 保活；Android 前台服务）
+- iOS 1.0.1 修复了 ReplayKit 方向附件读取：自动模式跟随设备横竖屏，手动横屏不再出现反向需要转手机的现象；Android 自动模式监听系统显示旋转
+- 首页右上角齿轮进入设置；常用项留在「功能设置 / 帧率设置 / 蓝牙凭证功能」，「高级选项」收纳目标仪表、IP、旋转方向、自动化、动态帧率、日志等
 
 ### 独立蓝牙凭证
 
@@ -113,6 +117,15 @@ HUD 不再压在手机画面顶部，而是放在原车小组件正下方：
 
 > 签名时需要同时签主 App 和 `PlugIns/NinebotMirrorBroadcast.appex`。签名工具若只签主 App，系统广播列表里不会出现「NinebotMirror 投屏」。
 
+### Android 使用
+
+1. 安装 `NinebotMirror-Android-1.0.1-build2.apk`。
+2. 授予附近设备/蓝牙、通知权限；首页会自动扫描附近 BLE，点设备的「填入」可把九号序列号放到 SN 输入框。
+3. 保存 SN + 32/64 位密钥，点「连接车辆」验证。
+4. 手机先连上仪表热点（5 寸默认 `192.168.1.1`），点「开始屏幕镜像」并允许系统屏幕录制。
+5. 需要 HUD 时点右上角设置，打开「显示 HUD 状态栏」并选择 1–3 个信息小组件；HUD 放在原车小组件正下方。
+6. 安卓端的「高级选项」包含目标仪表、IP、手动旋转方向、静止隐藏 HUD 与运行日志。
+
 ## 后台运行说明
 
 开始系统录屏后可以把 NinebotMirror 放后台并锁屏：
@@ -124,11 +137,13 @@ HUD 不再压在手机画面顶部，而是放在原车小组件正下方：
 
 ## 构建
 
-仓库自带 iOS-only 工作流：
+仓库自带两个独立工作流：
 
 - [`.github/workflows/build-ios-mirror.yml`](.github/workflows/build-ios-mirror.yml)
+  - 产物：`NinebotMirror-unsigned-ipa` artifact，解压后为 `NinebotMirror-1.0.1-build2-unsigned.ipa`
+- [`.github/workflows/build-android-mirror.yml`](.github/workflows/build-android-mirror.yml)
+  - 产物：`NinebotMirror-android-apk` artifact，解压后为 `NinebotMirror-Android-1.0.1-build2.apk`
 - 触发方式：推送到 `main`，或在 GitHub Actions 手动 `workflow_dispatch`
-- 产物：`NinebotMirror-unsigned-ipa` artifact，解压后为 `NinebotMirror-1.0.0-build1-unsigned.ipa`
 
 本地 macOS 也可以运行原有构建脚本（会同时构建 NinebotDash 与 NinebotMirror）：
 
