@@ -175,6 +175,10 @@ public final class HTTPPreviewServer {
     public var onStreamClientCountChanged: ((Int) -> Void)?
     public var onLog: ((String) -> Void)?
     public var onReady: ((UInt16) -> Void)?
+    /// Screen-mirror bridge callbacks (used only by the loopback-only instance).
+    public var onMirrorReport: ((MirrorBroadcastReport) -> Void)?
+
+    private var latestMirrorState: Data?
 
     private final class StreamClient {
         let id: UUID
@@ -194,10 +198,17 @@ public final class HTTPPreviewServer {
         stop()
     }
 
-    public func start(port: UInt16 = 9888) {
+    public func start(port: UInt16 = 9888, loopbackOnly: Bool = false) {
         stop()
         queue.async { [weak self] in
-            self?.startOnQueue(port: port)
+            self?.startOnQueue(port: port, loopbackOnly: loopbackOnly)
+        }
+    }
+
+    /// Publishes the latest mirror bridge snapshot for `GET /api/mirror/state`.
+    public func updateMirrorState(_ data: Data?) {
+        lock.withLock {
+            latestMirrorState = data
         }
     }
 
@@ -266,14 +277,20 @@ public final class HTTPPreviewServer {
         broadcastFrameOnQueue(jpeg)
     }
 
-    private func startOnQueue(port requestedPort: UInt16) {
+    private func startOnQueue(port requestedPort: UInt16, loopbackOnly: Bool) {
         serverGeneration &+= 1
         let expectedGen = serverGeneration
         do {
             let params = NWParameters.tcp
             params.allowLocalEndpointReuse = true
             let nwPort = NWEndpoint.Port(rawValue: requestedPort) ?? .any
-            let listener = try NWListener(using: params, on: nwPort)
+            let listener: NWListener
+            if loopbackOnly {
+                params.requiredLocalEndpoint = .hostPort(host: NWEndpoint.Host("127.0.0.1"), port: nwPort)
+                listener = try NWListener(using: params)
+            } else {
+                listener = try NWListener(using: params, on: nwPort)
+            }
             self.listener = listener
 
             listener.stateUpdateHandler = { [weak self] state in
@@ -283,13 +300,21 @@ public final class HTTPPreviewServer {
                     let actualPort = listener.port?.rawValue ?? requestedPort
                     self.port = actualPort
                     self.isRunning = true
-                    self.emitLog("HTTP 预览服务已就绪：http://\(LocalNetworkAddress.preferredIPv4()):\(actualPort)")
+                    if loopbackOnly {
+                        self.emitLog("屏幕镜像桥接服务已就绪：127.0.0.1:\(actualPort)")
+                    } else {
+                        self.emitLog("HTTP 预览服务已就绪：http://\(LocalNetworkAddress.preferredIPv4()):\(actualPort)")
+                    }
                     DispatchQueue.main.async { [weak self] in
                         self?.onReady?(actualPort)
                     }
                 case .failed(let error):
                     self.isRunning = false
-                    self.emitLog("HTTP 预览服务失败：\(error.localizedDescription)")
+                    if loopbackOnly {
+                        self.emitLog("屏幕镜像桥接服务失败：\(error.localizedDescription)")
+                    } else {
+                        self.emitLog("HTTP 预览服务失败：\(error.localizedDescription)")
+                    }
                 default:
                     break
                 }
@@ -357,6 +382,41 @@ public final class HTTPPreviewServer {
         )
 
         switch path {
+        case MirrorBridge.statePath:
+            let data = lock.withLock { latestMirrorState }
+            if let data {
+                sendResponse(connection, status: "200 OK", contentType: "application/json; charset=utf-8", body: data)
+            } else {
+                sendResponse(
+                    connection,
+                    status: "503 Service Unavailable",
+                    contentType: "application/json; charset=utf-8",
+                    body: Data("{\"ok\":false,\"error\":\"mirror_not_prepared\"}".utf8)
+                )
+            }
+
+        case MirrorBridge.reportPath:
+            let report = MirrorBroadcastReport(
+                updatedAt: Date().timeIntervalSince1970,
+                broadcasting: query["broadcasting"] == "1",
+                connected: query["connected"] == "1",
+                statusText: String((query["status"] ?? "").prefix(240)),
+                framesSent: UInt64(query["frames"] ?? "") ?? 0,
+                fps: Double(query["fps"] ?? "") ?? 0,
+                kbps: Double(query["kbps"] ?? "") ?? 0,
+                lastError: query["error"].map { String($0.prefix(240)) }
+            )
+            let callback = onMirrorReport
+            DispatchQueue.main.async {
+                callback?(report)
+            }
+            sendResponse(
+                connection,
+                status: "200 OK",
+                contentType: "application/json; charset=utf-8",
+                body: Data("{\"ok\":true}".utf8)
+            )
+
         case "/", "/index.html":
             let html = Data(Self.makeViewerHTML(allowThemeSwitch: onSelectTheme != nil).utf8)
             sendResponse(connection, status: "200 OK", contentType: "text/html; charset=utf-8", body: html)

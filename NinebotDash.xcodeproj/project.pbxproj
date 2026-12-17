@@ -8,131 +8,386 @@
 
 /* Begin PBXBuildFile section */
 		2CA16B31FED43AAEFC452DCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 992E5E25203626C8BFB9D8E9 /* Assets.xcassets */; };
+		28AE347CF6DBFC1E8E85F048 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0F536AB5D6558BDC8EC5DC68 /* Assets.xcassets */; };
+		F343D635AF480AD7D1EABA82 /* NinebotMirrorBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BC5F32D1D400A071D9675572 /* NinebotMirrorBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CDB15BCDE45EA0427829FCE4 /* MirrorFrameCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A91C4F563D6F6A8A3D8A0B3 /* MirrorFrameCompositor.swift */; };
+		0306B3C69630E30252CEB6E7 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E13817E5CFC96BC3285526D /* SampleHandler.swift */; };
 		971FB0E70BBDC99E4F43F2D8 /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */; };
+		E08B9BE531AAA1BA831FE4BD /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */; };
+		8F31F91FDCB1366D074BE7F8 /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */; };
 		D42CFA9169109E416D8DEA72 /* NinebotBLEAdvertisement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */; };
+		120868431F4F3C421126645A /* NinebotBLEAdvertisement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */; };
+		E7CF440DBDC34E83775245E5 /* NinebotBLEAdvertisement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */; };
 		D491B5A354B0D38692C832D6 /* NinebotBLEConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */; };
+		B18D3DFFE8207CC6F11ABCD1 /* NinebotBLEConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */; };
+		695E334D62262459A7D10C53 /* NinebotBLEConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */; };
 		B651571F659C627B881837D8 /* NinebotBLEPairingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */; };
+		6013B26D6D14A30892A6B64B /* NinebotBLEPairingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */; };
+		91CA109F880EF861EB4A0D7A /* NinebotBLEPairingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */; };
 		BB26FE7F1D2B539E7091DA3E /* NinebotBLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */; };
+		2A2C1C584BC2073DA38259C4 /* NinebotBLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */; };
+		0F51419616B056E4AC4D5B3B /* NinebotBLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */; };
 		945B35FE913B18270EF79360 /* NinebotBLEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */; };
+		E2959D281E75DF048BFB71B8 /* NinebotBLEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */; };
+		8E3A11DC957237E5D754F850 /* NinebotBLEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */; };
 		A03616183ED450C5275FE592 /* NinebotBLETelemetryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */; };
+		9504ED2DAAD5BF48C82C8A05 /* NinebotBLETelemetryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */; };
+		73AE79B52F161075B4CFF698 /* NinebotBLETelemetryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */; };
 		55AB40EA8A7DAF8C109FE0AE /* NinebotBLETransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */; };
+		A3062788834F4B207F576D37 /* NinebotBLETransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */; };
+		E7D1E0211507169E98469768 /* NinebotBLETransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */; };
 		BC1ED69EF17649948F6463D4 /* NinebotV2Crypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A195F0362062550257D995 /* NinebotV2Crypto.swift */; };
+		8E92739B0CD1E21D45F02CD1 /* NinebotV2Crypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A195F0362062550257D995 /* NinebotV2Crypto.swift */; };
+		E6BE43EA6F6D171426FB96AE /* NinebotV2Crypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A195F0362062550257D995 /* NinebotV2Crypto.swift */; };
 		9288C58AD13091711981CBAE /* ANTBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */; };
+		5F931C4F5E023D8037592E03 /* ANTBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */; };
+		061947AB938E7B2CC01F4239 /* ANTBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */; };
 		D74E8E6774320490B74E6DC5 /* BMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077232EA5C71032580D89F5C /* BMSDriver.swift */; };
+		11621A98A07D7AB052865A82 /* BMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077232EA5C71032580D89F5C /* BMSDriver.swift */; };
+		74B9D07300601D447F262D21 /* BMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077232EA5C71032580D89F5C /* BMSDriver.swift */; };
 		0083DCDF57AF5BD8848F57CC /* BMSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53627DB8B0C06156837E1EED /* BMSModels.swift */; };
+		58411E0A03C89BB83BAF99AD /* BMSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53627DB8B0C06156837E1EED /* BMSModels.swift */; };
+		A81FBA70746B7D3785AEB731 /* BMSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53627DB8B0C06156837E1EED /* BMSModels.swift */; };
 		24059C13880983858E4C1119 /* DalyBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */; };
+		3EF1D4B3093652181CD7A6B1 /* DalyBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */; };
+		1D32B6D8193050F829812847 /* DalyBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */; };
 		3876DDF3ACEF883B4D11C907 /* JBDBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */; };
+		AFD7FEBC7D5F02A6D6B0F837 /* JBDBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */; };
+		F0353CDF85AE040C59E1ACF1 /* JBDBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */; };
 		80F4E4D56E65CAAB8CB15CD9 /* JikongBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */; };
+		9331D2CD0EB76DAF12C7312E /* JikongBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */; };
+		D6475FE71A2E469A108D3AAD /* JikongBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */; };
 		2574136D20DF45B0361961FA /* LanbaoBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */; };
+		1BE2BAE7B88A61CEA61E1530 /* LanbaoBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */; };
+		9A5289965191D793E9EA4E33 /* LanbaoBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */; };
 		672EDA571FF58C05C49CBB10 /* LuxingBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */; };
+		6E0E545497CC7970AB81E470 /* LuxingBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */; };
+		D780ED07B3E2A7969A1331DF /* LuxingBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */; };
 		28D7ABCD061E6833518C9E38 /* SmartBMSBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */; };
+		50C3801CCC22F51F0B700910 /* SmartBMSBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */; };
+		DB3976F3E02B931A1EE2940A /* SmartBMSBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */; };
 		51FBD450A18E2A4E7C0341A5 /* TianPowerBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */; };
+		FAAA909C2CD2573EDAE9E250 /* TianPowerBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */; };
+		F12C1A6C52906D48C23C8D94 /* TianPowerBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */; };
 		5AECD715A3473AB5B58453DD /* YanyangBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98605A165626B3F586C6259D /* YanyangBMSDriver.swift */; };
+		D86B405EE4A363276C6B278B /* YanyangBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98605A165626B3F586C6259D /* YanyangBMSDriver.swift */; };
+		2235A1D62AD85FF523AA5C7B /* YanyangBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98605A165626B3F586C6259D /* YanyangBMSDriver.swift */; };
 		6AD93D76D54801FFD5DA7450 /* BatteryTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */; };
+		5D589A391DFB8EB03CEDB61D /* BatteryTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */; };
+		453D9BB2D5C534DAF6836EE5 /* BatteryTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */; };
 		BE900CE260020DD81EF7666E /* BatteryTelemetryResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */; };
+		5DB7F960483309D0C7A92772 /* BatteryTelemetryResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */; };
+		3F018374F02951192BBCB007 /* BatteryTelemetryResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */; };
 		7437F874406E5483DBDAEF3F /* VoltageBatteryEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */; };
+		DF0CA5FB07D9C2911FB4655C /* VoltageBatteryEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */; };
+		FFD79032674DE8E0523D2EB3 /* VoltageBatteryEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */; };
 		64E607220B0F5EF8767A91EE /* XiaohaAdvertisementParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */; };
+		72A25DC9BEB69F36A09283CA /* XiaohaAdvertisementParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */; };
+		7707D61A2FDD92C5B5884545 /* XiaohaAdvertisementParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */; };
 		4CCCB7F93EA73916ED0D7A10 /* APTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1199CCD72B73E2317961F549 /* APTControllerDriver.swift */; };
+		1A5DC4E0BD5E4204F3F9912E /* APTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1199CCD72B73E2317961F549 /* APTControllerDriver.swift */; };
+		F28AEAB438CE7CA9C1AC9D36 /* APTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1199CCD72B73E2317961F549 /* APTControllerDriver.swift */; };
 		FCE9E47A6E562167BE49A461 /* AUSIControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */; };
+		D31B9B6329823F7B6C712A52 /* AUSIControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */; };
+		446EC416D06FC882CFC23171 /* AUSIControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */; };
 		44432FE8D98E0881DC6A603E /* BSTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CB1B859CC4883E2AA675B9 /* BSTControllerDriver.swift */; };
+		F1BCED7B0F90FDFF6DEB50EB /* BSTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CB1B859CC4883E2AA675B9 /* BSTControllerDriver.swift */; };
+		D909E32AA72C3F9FDB39187B /* BSTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CB1B859CC4883E2AA675B9 /* BSTControllerDriver.swift */; };
 		8FCC4FF7AC824B78AC2EBDEE /* ExternalControllerBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */; };
+		8BEF70BBA78C7EC6CDC2F0AF /* ExternalControllerBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */; };
+		C3143DA1D1E6C89755805E91 /* ExternalControllerBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */; };
 		76EAC5BC12E87BC1BB884991 /* ExternalControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */; };
+		2F651199E907916178A1D018 /* ExternalControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */; };
+		C001E3C3B283AB8C68745FEE /* ExternalControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */; };
 		462BF4144F254DD0918428F9 /* ExternalControllerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E948653502D525DCB2237 /* ExternalControllerModels.swift */; };
+		615B9880D37D39CDE604A7B0 /* ExternalControllerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E948653502D525DCB2237 /* ExternalControllerModels.swift */; };
+		E0C3C821469CF373735E3E4F /* ExternalControllerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E948653502D525DCB2237 /* ExternalControllerModels.swift */; };
 		93F065A9840029A85F331CEA /* FarDriverControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */; };
+		1448DE7DF8457F6F005E3E1A /* FarDriverControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */; };
+		489029443AA1E1321B1CD232 /* FarDriverControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */; };
 		9EF9D21099FF400B3A6685D0 /* LingBoControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */; };
+		B36042B701124A8377D12F29 /* LingBoControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */; };
+		F98C610823CC612DE2288B7B /* LingBoControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */; };
 		9CC6EB6089B4B0197C2A49F8 /* SPDControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */; };
+		A16424B86FC2DAC1412DD65C /* SPDControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */; };
+		F52FDD818855BBBDBB239DD9 /* SPDControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */; };
 		97F0B1EE03DD238F839913A1 /* SuniuControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */; };
+		478F7DF0693F990CCF288D05 /* SuniuControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */; };
+		5DB81CAF59373A418DBDC7C3 /* SuniuControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */; };
 		8B64A3552D30743976FF91B1 /* TelemetrySourceArbiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */; };
+		054CFC380ACA63330E29EE80 /* TelemetrySourceArbiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */; };
+		19CFB8087CAC56F52F655C54 /* TelemetrySourceArbiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */; };
 		EC69BB88EE4DD50D7C3F62E0 /* YanxinControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11FEAB7A480E549D93DEF986 /* YanxinControllerDriver.swift */; };
+		0160D87B3F73054A6B14EFEB /* YanxinControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11FEAB7A480E549D93DEF986 /* YanxinControllerDriver.swift */; };
+		D0B9CF93C15D20D34FD1E36B /* YanxinControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11FEAB7A480E549D93DEF986 /* YanxinControllerDriver.swift */; };
 		3CC34EFE87148B646C4E9630 /* CustomWallpaperStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABF268BC92CF80A54CE59AB /* CustomWallpaperStore.swift */; };
+		E5B273AA5814840D47661323 /* CustomWallpaperStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABF268BC92CF80A54CE59AB /* CustomWallpaperStore.swift */; };
+		900D2E7DA3EB5DFF9D3409EC /* CustomWallpaperStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABF268BC92CF80A54CE59AB /* CustomWallpaperStore.swift */; };
 		1B0C7B69C9ECCD9186B5AA4D /* DashboardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */; };
+		B8DA439D692DA1EFCE56B4DE /* DashboardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */; };
+		977DC8A95A479DA7FBBCC035 /* DashboardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */; };
 		B90EC9CAAE45372E4207E8F7 /* DiagnosticLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */; };
+		F8392676CD667185279E7C02 /* DiagnosticLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */; };
+		A51DB39B050BA2E5033174E5 /* DiagnosticLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */; };
 		DA9A480E777C8710FBD9684E /* DisplayTelemetryAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */; };
+		6925A8D319BFA5BBBB01682C /* DisplayTelemetryAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */; };
+		CC6189339AD8C8D2A6A29095 /* DisplayTelemetryAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */; };
 		E5C51264910B204A1608F857 /* GeneratedThemeRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */; };
+		9AB080D882B71F7FECC3A8FD /* GeneratedThemeRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */; };
+		5C519ACF623BBFB7B4CCC679 /* GeneratedThemeRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */; };
 		DF5ED133A0509A6BC54DD46E /* GeneratedWhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */; };
+		B432F1C4F025B57A27918C08 /* GeneratedWhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */; };
+		75B6C16A0C415AF3C81C6492 /* GeneratedWhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */; };
 		5ECE4376EEF13A8025EEA451 /* HTTPPreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D96F07E19354B21637482D /* HTTPPreviewServer.swift */; };
+		4EF80691C00423620A10676C /* HTTPPreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D96F07E19354B21637482D /* HTTPPreviewServer.swift */; };
+		27A88CCFCE9D8FC59F7B11A4 /* HTTPPreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D96F07E19354B21637482D /* HTTPPreviewServer.swift */; };
 		0E32BCF8308FB486599BF9F0 /* FluxAST.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE6A08102B8034F6F563FA8 /* FluxAST.swift */; };
+		C0D6864151B291553D9336FA /* FluxAST.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE6A08102B8034F6F563FA8 /* FluxAST.swift */; };
+		388FD43D1E6CBC639410B2C9 /* FluxAST.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE6A08102B8034F6F563FA8 /* FluxAST.swift */; };
 		E46E48146842817D4026E901 /* FluxCompiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185BFB6CC7F1325C01E25761 /* FluxCompiler.swift */; };
+		4000FF7317604F37A1CE67F2 /* FluxCompiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185BFB6CC7F1325C01E25761 /* FluxCompiler.swift */; };
+		A4E05EC681BCF1C81FAB5F77 /* FluxCompiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185BFB6CC7F1325C01E25761 /* FluxCompiler.swift */; };
 		4B62E685353FBF4D091E45EE /* FluxHostBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6761D21FB3A27DA306C36E7B /* FluxHostBindings.swift */; };
+		9F47220318A6187DA321B4AF /* FluxHostBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6761D21FB3A27DA306C36E7B /* FluxHostBindings.swift */; };
+		5536E5B58FEECD8ED60CE927 /* FluxHostBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6761D21FB3A27DA306C36E7B /* FluxHostBindings.swift */; };
 		BDBC0BD47365D36694F8E6F7 /* FluxParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D3E8F619883DFAD3B20B06 /* FluxParser.swift */; };
+		6A5937C0130F1D7347F981CF /* FluxParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D3E8F619883DFAD3B20B06 /* FluxParser.swift */; };
+		999BED9729DBA9689734F6BA /* FluxParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D3E8F619883DFAD3B20B06 /* FluxParser.swift */; };
 		CADC1483E746C0F79ED7D407 /* FluxRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61BE3DB7B15B2B0FF189C8C /* FluxRuntime.swift */; };
+		5EB2E04D1D9B6C663F11FBA8 /* FluxRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61BE3DB7B15B2B0FF189C8C /* FluxRuntime.swift */; };
+		494DB785ECAC29DF171D6357 /* FluxRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61BE3DB7B15B2B0FF189C8C /* FluxRuntime.swift */; };
 		AA1749D1A6D5B1E53F5AB13E /* GitAccelerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E4C35CD66592ED99BFFD57 /* GitAccelerator.swift */; };
+		0778DA5D9303F199DB009AB0 /* GitAccelerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E4C35CD66592ED99BFFD57 /* GitAccelerator.swift */; };
+		E9EE063FADB8C7CFB0EB88F7 /* GitAccelerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E4C35CD66592ED99BFFD57 /* GitAccelerator.swift */; };
 		8C86FC3424E7FA69B6490529 /* GitRepoLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CDF0CAA2EAE3A6D06C5556 /* GitRepoLocator.swift */; };
+		7E9ABCAFB37B568F5E716728 /* GitRepoLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CDF0CAA2EAE3A6D06C5556 /* GitRepoLocator.swift */; };
+		714505850D8A759A52198CAF /* GitRepoLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CDF0CAA2EAE3A6D06C5556 /* GitRepoLocator.swift */; };
 		E2D31B7A90A9A527CE771322 /* HotThemeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2790BB1DEEC12B5249EABA34 /* HotThemeModels.swift */; };
+		2D46F61F43079F1C6B6C3415 /* HotThemeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2790BB1DEEC12B5249EABA34 /* HotThemeModels.swift */; };
+		6D1113DCD9FF6C2E7C90BC27 /* HotThemeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2790BB1DEEC12B5249EABA34 /* HotThemeModels.swift */; };
 		3605A1BCB556F0056BC1CE80 /* HotThemePackageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB32DEB3296ABF49E7FED188 /* HotThemePackageParser.swift */; };
+		FCEE40CA02348A074C536A5B /* HotThemePackageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB32DEB3296ABF49E7FED188 /* HotThemePackageParser.swift */; };
+		013D9C533A8218C726C0C763 /* HotThemePackageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB32DEB3296ABF49E7FED188 /* HotThemePackageParser.swift */; };
 		5AE4BA79F1317B211AA2B9FD /* HotThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */; };
+		E1ABA92A0887942B02D0DF77 /* HotThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */; };
+		E4C2A7DE5FEEE9173BAC2DF4 /* HotThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */; };
 		3D4E2B2CD3B1377D86548ACD /* SafeZipExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */; };
+		7B318C139020FEE49A85C236 /* SafeZipExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */; };
+		F51D6067C0ACF3EEBE8D8E17 /* SafeZipExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */; };
 		EF570FF60B7E32BB28F9BB57 /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
+		046853ED4834AD7695572052 /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
+		74AFC14EC06CE54BC09E29EE /* ThemeRegistryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */; };
+		E84A48BD412C9806D2BF9A22 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
+		1C4293845D01A2BC4857D9B6 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
+		45AF10B86C9E20FF303D58A1 /* MirrorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE529B87DB6A864346CDCD75 /* MirrorModels.swift */; };
 		EA332B524C143416669C4E17 /* AmapWebServiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */; };
+		D4746DEC16A16799EA4F8E77 /* AmapWebServiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */; };
+		2D2DFB856CC8C22631476053 /* AmapWebServiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */; };
 		915F8FDAC9C17979F0BD28DE /* CyclingNavigationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */; };
+		CE64CB03634E35ADF8876D96 /* CyclingNavigationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */; };
+		5BD9EBBB2B5E8142961FD257 /* CyclingNavigationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */; };
 		1B1890B6A78A425A8C0DD160 /* DarkMapTileProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */; };
+		E45F7BADF7FF83C4F17ECF84 /* DarkMapTileProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */; };
+		69D53F97AD42CF093B6C063E /* DarkMapTileProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */; };
 		225364D3355F53CA55920BA0 /* ExternalRouteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E86D72CBB07DC67CD144013 /* ExternalRouteImporter.swift */; };
+		0CBAD2059B978D60A5658CC0 /* ExternalRouteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E86D72CBB07DC67CD144013 /* ExternalRouteImporter.swift */; };
+		DCF53F79FDE8E80ADD2D36AC /* ExternalRouteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E86D72CBB07DC67CD144013 /* ExternalRouteImporter.swift */; };
 		720B6F7B2DE1919F32FEA5A6 /* GeoCoordMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */; };
+		4648545B15916966E81889FD /* GeoCoordMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */; };
+		FB8F20DB6EF5A601A99840AA /* GeoCoordMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */; };
 		4586C7055E21F5CBE4AD3B6D /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */; };
+		F2F0E90DEE3F0D5B94B6B4A3 /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */; };
+		A42B40581D1988EB49B65B42 /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */; };
 		1376D504670C785DA74CD097 /* VoiceAnnouncementPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7FC5A731AE07F93C733F47 /* VoiceAnnouncementPlanner.swift */; };
+		2E453C0561BF9B1EC7B1A836 /* VoiceAnnouncementPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7FC5A731AE07F93C733F47 /* VoiceAnnouncementPlanner.swift */; };
+		3317C37D49E4AC6997B7AEA4 /* VoiceAnnouncementPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7FC5A731AE07F93C733F47 /* VoiceAnnouncementPlanner.swift */; };
 		FB17592AF452D99426DDD6EE /* NinebotDashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */; };
+		F9F9963D673615960FF123F9 /* NinebotDashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */; };
+		E8A6DA0D8900B68CFB393BD2 /* NinebotDashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */; };
 		B2BB2F7D16AFB7A66D95B355 /* NinebotFrameScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */; };
+		20B7CB4E7297B0EEC49D6DB1 /* NinebotFrameScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */; };
+		14A7562799034A804C5ED606 /* NinebotFrameScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */; };
 		789AFB0A2313636E5374ED84 /* NinebotH264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */; };
+		443C381A25CE966205C852E4 /* NinebotH264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */; };
+		E6CFD784308529DF395FE922 /* NinebotH264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */; };
 		BEED8CB46AEDCAE78C2E0CA7 /* NinebotKCP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */; };
+		E0F0CCADEFF1FB2EBBD933F9 /* NinebotKCP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */; };
+		82ACEA10FABBBCC2AC52A5B0 /* NinebotKCP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */; };
 		A94C85C32CF335C26F4480B3 /* NinebotProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */; };
+		F09B95DCD933E722BACA7ABD /* NinebotProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */; };
+		3FF7FA19054998C2093B27AD /* NinebotProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */; };
 		AF09C5841CB926B12AE66B70 /* NinebotStreamControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */; };
+		98AB4E9B55F1010B612D2AF3 /* NinebotStreamControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */; };
+		B1E659A9E9F7E98B993702C3 /* NinebotStreamControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */; };
 		6284F035FFB8FF84D9F2E5E1 /* NinebotStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */; };
+		B3ADFC6B03B00067B8A8F026 /* NinebotStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */; };
+		C72F99B75C181A1708326C64 /* NinebotStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */; };
 		5FE25849B6707D243A36FE18 /* NinebotUDPSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */; };
+		5BB83B812D1591F4C760775B /* NinebotUDPSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */; };
+		33CBA7FAE1F35708A3ADA2EA /* NinebotUDPSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */; };
 		B78E5F1EE8906541E38D6B5F /* NitroBoostEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */; };
+		3C3DC929E433CAF8679C22C0 /* NitroBoostEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */; };
+		2AD101B59A67E5BDCDBDC6E2 /* NitroBoostEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */; };
 		EEE680BF57C54A2E8E07026A /* SpeedFusionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */; };
+		8DA351B091B4129F70A7F246 /* SpeedFusionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */; };
+		D976F192C55FAB0B640721F1 /* SpeedFusionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */; };
 		477E074DB7D91D352708F6D3 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */; };
+		F26137FCC7CAFDD7ADDB8551 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */; };
+		F604AE18BC3EA829F6F28CB2 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */; };
 		0A481D9C861301537427683F /* ThemeFavorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */; };
+		35908DBFFA89EE80B45FA973 /* ThemeFavorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */; };
+		60B5BED36D3FF3B12C6F0FFA /* ThemeFavorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */; };
 		6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
+		2C298824583E279E677C3389 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
+		9F2D11A27D8008436DF12938 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
 		443B05DDA110D31961EA96BB /* AuroraChordTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */; };
+		CED53F19505D4D2F889BB5FC /* AuroraChordTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */; };
+		7E95F53AB55CC15D6DFAED09 /* AuroraChordTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */; };
 		BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
+		6EA109E4000ED72EA10E18B8 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
+		62B02CC789C7ACEE27275943 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
 		2389C6B3516729BC30D748B9 /* AsukaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */; };
+		F4280CC9EF55495A5A371585 /* AsukaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */; };
+		5EC601665DAF0AB47709D5C4 /* AsukaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */; };
 		D7C9BFF4A921E8EC96757DF4 /* BigFishTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */; };
+		87D28FBD0096C644384C0CFF /* BigFishTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */; };
+		0A8883DC2FBF86088B8CDE4E /* BigFishTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */; };
 		C1CE6208A70195F8F7C0DBCF /* ChromaFluxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */; };
+		DFAB1F65E02A146711E95925 /* ChromaFluxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */; };
+		79095870A79481DD4D48D052 /* ChromaFluxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */; };
 		3F1B202D7E77F8645A787AD1 /* ClaudeNobleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7B9DA4D45C78D850253FAA /* ClaudeNobleTheme.swift */; };
+		7631D681EBD79CD748859B31 /* ClaudeNobleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7B9DA4D45C78D850253FAA /* ClaudeNobleTheme.swift */; };
+		5A5B3DE6E7A2AE85CA2BB0A5 /* ClaudeNobleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7B9DA4D45C78D850253FAA /* ClaudeNobleTheme.swift */; };
 		FFDE89BFD58A7139BDF19282 /* CoinOpTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067B613E2032D2132179291 /* CoinOpTheme.swift */; };
+		9297DCFB69CB4F017B232056 /* CoinOpTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067B613E2032D2132179291 /* CoinOpTheme.swift */; };
+		FD0E7A32FF85C535EB38A07C /* CoinOpTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067B613E2032D2132179291 /* CoinOpTheme.swift */; };
 		13908D18723F0EF9C2031675 /* HajimiaoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD55132DCEF37B35667BBE45 /* HajimiaoTheme.swift */; };
+		A553683FCC85AC4EA122E6E2 /* HajimiaoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD55132DCEF37B35667BBE45 /* HajimiaoTheme.swift */; };
+		AFD4B8F7BA9510C0F7011C92 /* HajimiaoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD55132DCEF37B35667BBE45 /* HajimiaoTheme.swift */; };
 		ADC18E46F5C5DB65080DA0DB /* LightDotsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */; };
+		64D6EBFC04CB12EE2A8C3F83 /* LightDotsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */; };
+		0B9EBA5DAB51DA0F74C0020D /* LightDotsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */; };
 		4C967E2152963F2C83EC95F3 /* MoonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9D7FE5E17342A9472F439C /* MoonTheme.swift */; };
+		D7224A407B94D69A35FABC4F /* MoonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9D7FE5E17342A9472F439C /* MoonTheme.swift */; };
+		F837A40B6EDAE01847DD6116 /* MoonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9D7FE5E17342A9472F439C /* MoonTheme.swift */; };
 		CB4BB2B41C2AEFCDC32CEB02 /* OrbitalPostTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */; };
+		7BE3089E661D6484D8549106 /* OrbitalPostTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */; };
+		BF078701F16F604FD81F9697 /* OrbitalPostTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */; };
 		E5692C1F0285FC6CEBFF2719 /* OutProudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEF61DF735338F5D2ECE485 /* OutProudTheme.swift */; };
+		CEA5E3308E2621CFEA5DB774 /* OutProudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEF61DF735338F5D2ECE485 /* OutProudTheme.swift */; };
+		413281FC9A902413A022EBAA /* OutProudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEF61DF735338F5D2ECE485 /* OutProudTheme.swift */; };
 		05698CFF2B81802F570FF33A /* Papaya720Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470E750A326702E70C0FA02A /* Papaya720Theme.swift */; };
+		A26F69DBAF588D653463EDD2 /* Papaya720Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470E750A326702E70C0FA02A /* Papaya720Theme.swift */; };
+		D048E362729F524ECA980A3A /* Papaya720Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470E750A326702E70C0FA02A /* Papaya720Theme.swift */; };
 		DBDCA40D730120552D776D27 /* PocketArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */; };
+		EED976B23740F35396FD63DE /* PocketArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */; };
+		0C33BBED3528900059BB7C12 /* PocketArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */; };
 		BB87C4D68DDDA3740212D91A /* SixStarsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 780DCDA027D1AE0986C7A62F /* SixStarsTheme.swift */; };
+		F76149EA011BF5CCF315E72C /* SixStarsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 780DCDA027D1AE0986C7A62F /* SixStarsTheme.swift */; };
+		61F2084130647491956EDC47 /* SixStarsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 780DCDA027D1AE0986C7A62F /* SixStarsTheme.swift */; };
 		303D58C7BBC7ED0E786238A3 /* Studio4580012345Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C33C5789066E95996E8B986F /* Studio4580012345Theme.swift */; };
+		A650504F7CE443FCCE795C8D /* Studio4580012345Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C33C5789066E95996E8B986F /* Studio4580012345Theme.swift */; };
+		0D373A53908E46E159685264 /* Studio4580012345Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C33C5789066E95996E8B986F /* Studio4580012345Theme.swift */; };
 		F47E5AE6C3032CF79F1EEA9B /* WindlineTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */; };
+		E7C6C166E2C46DB386104E47 /* WindlineTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */; };
+		B3ACAB2437E3825A81065FF0 /* WindlineTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */; };
 		1A8FE7D0C8517FB8C1D0C544 /* CyberSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */; };
+		96FE0386EC5DCF3749254D2B /* CyberSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */; };
+		6BCA9EA7043FA33BA29F0D46 /* CyberSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */; };
 		C92F29BB7BC8A711019FA878 /* DashCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */; };
+		5F083A2735CAF7C6DAD8F792 /* DashCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */; };
+		8FE42853C549679194D3E431 /* DashCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */; };
 		4BAC09980D0C5A14191C613E /* DaylightCleanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */; };
+		21FD06BC462A0B30667F5A37 /* DaylightCleanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */; };
+		E8FCB72A7108FCE768E5C601 /* DaylightCleanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */; };
 		1832DF7FACB78E2F3833190A /* FireflyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */; };
+		B89A5A84A0F16A34E332331A /* FireflyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */; };
+		6E0244A72246BA1F062C58F0 /* FireflyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */; };
 		C222DF0515EA87ECB4D13721 /* FreedomGundamTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF94A8521D14D1858FC3133 /* FreedomGundamTheme.swift */; };
+		020E75A54A1DC2BC642E06B9 /* FreedomGundamTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF94A8521D14D1858FC3133 /* FreedomGundamTheme.swift */; };
+		A92658639417DE3A59543235 /* FreedomGundamTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF94A8521D14D1858FC3133 /* FreedomGundamTheme.swift */; };
 		1F72842C7B72DF615C50F38F /* GearShiftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCAD4F646E75BEA34990901 /* GearShiftTheme.swift */; };
+		9AAB0E0C02284D4484AA0A27 /* GearShiftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCAD4F646E75BEA34990901 /* GearShiftTheme.swift */; };
+		94D63081FB8BA6E0F95DB53B /* GearShiftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCAD4F646E75BEA34990901 /* GearShiftTheme.swift */; };
 		0D44286C3F7DB4EB2405273D /* HyperdriveTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */; };
+		2C94B5BB297A590EA07CD999 /* HyperdriveTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */; };
+		93D07B38C875F7FC66FEFC64 /* HyperdriveTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */; };
 		56B1DC229428A9766A996C69 /* KinetikRaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */; };
+		31529FF3BA8D550B4A1D7871 /* KinetikRaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */; };
+		A542FF3243F6E425AFB0451D /* KinetikRaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */; };
 		93F7A4F04FC684DF7BAE8A2D /* MotoSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */; };
+		1A43B25E6B8D8410D305956D /* MotoSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */; };
+		AAE4C6A16131AAB8246FFF9D /* MotoSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */; };
 		2EEB974D3A0A86370506B0F1 /* NavHudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */; };
+		74D99BC20E087B7311868C1B /* NavHudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */; };
+		DE6062192B84653F2223C4DF /* NavHudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */; };
 		6464F76D48FA55BC30F2CC85 /* NavViewportWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */; };
+		CF757BA98DF77EF4E1ABBDF6 /* NavViewportWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */; };
+		F951556E20D5159CB57DFDEB /* NavViewportWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */; };
 		2CBB1429356D4B7FE82C6107 /* NitroEffectCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5009D3121D165769D46D8D3 /* NitroEffectCore.swift */; };
+		CD514EB05871185D91E90291 /* NitroEffectCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5009D3121D165769D46D8D3 /* NitroEffectCore.swift */; };
+		537338A13C00EC30F9ECF46D /* NitroEffectCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5009D3121D165769D46D8D3 /* NitroEffectCore.swift */; };
 		37942B38428EAB21DE91B0FC /* NitroWarpOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */; };
+		DC38B19DA3120FD6A1550E62 /* NitroWarpOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */; };
+		1E3E0F4313119F7D6C62B43A /* NitroWarpOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */; };
 		0ED04A02FF65854213D05D7C /* PowerFXTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2206549FED07D1628B56307 /* PowerFXTheme.swift */; };
+		C2F6CF98C64A2E93F9162621 /* PowerFXTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2206549FED07D1628B56307 /* PowerFXTheme.swift */; };
+		9BF928C919F5F6A181317DA9 /* PowerFXTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2206549FED07D1628B56307 /* PowerFXTheme.swift */; };
 		5D8D45E013F973DAEE2D0E22 /* PureMapTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */; };
+		223E299525455A5342FEF2B6 /* PureMapTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */; };
+		57B1D42CB0243A5B1654652B /* PureMapTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */; };
 		1FA45B3537697E169E4C7B70 /* ReactiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */; };
+		8D28BDD891AA9F28445477EE /* ReactiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */; };
+		A149A7708939A89045CFC02E /* ReactiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */; };
 		2F3D0FE0BAA6D0765083F140 /* ReactiveThemeCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */; };
+		7F54E8B18DC66D5BD0E232CC /* ReactiveThemeCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */; };
+		1E95CB6D02CED38F6B555937 /* ReactiveThemeCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */; };
 		18ECB64347DC299689FD5247 /* ReactiveWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */; };
+		60719D3F654D7B0148E5B31C /* ReactiveWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */; };
+		58EAEAB933E71EDD2314E088 /* ReactiveWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */; };
 		DC74378D1108E42EFB304B2F /* SharedThemeComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E55DD980C207C432086278 /* SharedThemeComponents.swift */; };
+		156FD0F69B225E78B82DBF64 /* SharedThemeComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E55DD980C207C432086278 /* SharedThemeComponents.swift */; };
+		74B3194CE602545096730A91 /* SharedThemeComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E55DD980C207C432086278 /* SharedThemeComponents.swift */; };
 		FDF8A9C6E6B1FC880D3A3D00 /* TrackProTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */; };
+		3EC827270BB7B8610D99DAC3 /* TrackProTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */; };
+		951D666FC4FBD27540B5B0F9 /* TrackProTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */; };
 		8B9D06BBA369DF883EFDBB99 /* VirtualCockpitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */; };
+		EBBD00B3E166C2402E2F64EA /* VirtualCockpitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */; };
+		78E76CFFF47EFD3DCE2E1F22 /* VirtualCockpitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */; };
 		91104F8BE7446188D4B199F3 /* WarpTunnelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */; };
+		90DE7A8CB22215BFA2E71C77 /* WarpTunnelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */; };
+		A98BC2E1FDE72B677E12EA5F /* WarpTunnelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */; };
 		8DB278F1E423F5492FDB63D4 /* WeatherAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */; };
+		FB4C95D061891A292E6FD736 /* WeatherAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */; };
+		28FEFFBBD19B6AD5CB7CD07B /* WeatherAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */; };
 		861567238D5E8A7C99D95EE7 /* AmapWeather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF656F78E7A08F99277EC43 /* AmapWeather.swift */; };
+		664960858BAE41F0B67AABBA /* AmapWeather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF656F78E7A08F99277EC43 /* AmapWeather.swift */; };
+		4397771B73911B103D03A64C /* AmapWeather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF656F78E7A08F99277EC43 /* AmapWeather.swift */; };
 		3E49850B6500434F763D73B4 /* WhatsNewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */; };
+		5DBDD41E2E5DCD22F0CD0340 /* WhatsNewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */; };
+		6531A2380EF7D78E868F0AD9 /* WhatsNewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */; };
 		355B43DCF1D18E7CBE16EEE1 /* ZeehoPXCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */; };
+		564A710A26B563F17F4228CD /* ZeehoPXCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */; };
+		A4AA7173EA0D01B40815D03A /* ZeehoPXCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */; };
 		5D6C4F698780C1AA8548D5E3 /* ZeehoPXCStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */; };
+		C2818F15EC57254F3AA4C2F9 /* ZeehoPXCStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */; };
+		DF579D9DB059C9A0DE523B9C /* ZeehoPXCStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */; };
+		745EABCE37C1B687D8665956 /* MirrorAppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E573DCE9213996316E4092FE /* MirrorAppController.swift */; };
+		EFD883DF3015FE5798CBB98C /* MirrorCredentialVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */; };
+		514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */; };
+		092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */; };
+		B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F282197E94538603C64BA3 /* MirrorTheme.swift */; };
+		7583D08822172FFF2BA05494 /* NinebotMirrorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */; };
+		0DEBDDE52802CE013EA1BAD9 /* SystemBroadcastPickerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */; };
 		134270D61F73D55892F3F69B /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */; };
+		7BAD66CC8F1ED515BD312175 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */; };
 		AB983DA949AEFDB71E10EDA4 /* BLESettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767E2B707D2AAEE97C8C2E53 /* BLESettingsView.swift */; };
 		121BB59A3B8FE0E87202D3FD /* BackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */; };
+		9341FF9AE309E348D695B648 /* BackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */; };
 		F7512BCCE0158778A0EDB5BF /* BatterySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8D4A1C4E4E31D97DE5B197 /* BatterySettingsView.swift */; };
 		107902592732E1CC5DC04AA4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB583DC71C744CFF1BCDD0C /* ContentView.swift */; };
 		7700BF7AD9821E2EF80CBBAB /* CoreBluetoothTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */; };
+		908F04E6C7F8AA096D9A6A70 /* CoreBluetoothTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */; };
 		E03364841312587357CF2AB4 /* CustomWallpaperEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57BFCA57BC2C61120809B874 /* CustomWallpaperEditorView.swift */; };
 		35F21487CD084E7E751A2D65 /* DashboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */; };
 		0A435A5CDCEEE12BCDF67B79 /* ExternalControllerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */; };
@@ -258,13 +513,46 @@
 		39DE28AD4197F8FA5344DE2A /* sixstars_midnight_left.png in Resources */ = {isa = PBXBuildFile; fileRef = E362517887D43C892DA63879 /* sixstars_midnight_left.png */; };
 		50C5FE1FB04470D3368CA987 /* sixstars_midnight_right.png in Resources */ = {isa = PBXBuildFile; fileRef = 7C85C3406B04A89EE9919610 /* sixstars_midnight_right.png */; };
 		77AC19BA822A36558E872458 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 8DF494B08EFE863EF94FD574 /* LICENSE */; };
+		B0B0CE24DD6200AB74DC5967 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 8DF494B08EFE863EF94FD574 /* LICENSE */; };
 		88DEF819B7A3305D6049D524 /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = E99C112CD7462D14E2AA6772 /* NOTICE */; };
+		0AB538FE959BA9F346996B4E /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = E99C112CD7462D14E2AA6772 /* NOTICE */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		407628E7023693B4DE4305CD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AF87C7D9AB57E6551679761 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00C14749BFDAEEABA09F697C;
+			remoteInfo = NinebotMirrorBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7F11F1EA944AF4C7DDD6E291 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F343D635AF480AD7D1EABA82 /* NinebotMirrorBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		5CFA092228951739AEBA7652 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "iOSApp/Info.plist"; sourceTree = "<group>"; };
 		992E5E25203626C8BFB9D8E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "iOSApp/Assets.xcassets"; sourceTree = "<group>"; };
+		0878E3FC80F03CBFF34316C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "StandaloneMirrorApp/Info.plist"; sourceTree = "<group>"; };
+		0F536AB5D6558BDC8EC5DC68 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "StandaloneMirrorApp/Assets.xcassets"; sourceTree = "<group>"; };
+		A46E793FF5BAF66CF71DE693 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "BroadcastExtension/Info.plist"; sourceTree = "<group>"; };
 		F062CD4F08FC9E92F14C4268 /* NinebotDash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NinebotDash.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2609A1B5D1C54F201396B4D9 /* NinebotMirror.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NinebotMirror.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC5F32D1D400A071D9675572 /* NinebotMirrorBroadcast.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "NinebotMirrorBroadcast.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A91C4F563D6F6A8A3D8A0B3 /* MirrorFrameCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorFrameCompositor.swift"; path = "BroadcastExtension/MirrorFrameCompositor.swift"; sourceTree = "<group>"; };
+		7E13817E5CFC96BC3285526D /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SampleHandler.swift"; path = "BroadcastExtension/SampleHandler.swift"; sourceTree = "<group>"; };
 		143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUpdateChecker.swift"; path = "Sources/NinebotDashCore/AppUpdateChecker.swift"; sourceTree = "<group>"; };
 		87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEAdvertisement.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEAdvertisement.swift"; sourceTree = "<group>"; };
 		6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEConfig.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEConfig.swift"; sourceTree = "<group>"; };
@@ -320,6 +608,7 @@
 		84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HotThemeStore.swift"; path = "Sources/NinebotDashCore/HotTheme/HotThemeStore.swift"; sourceTree = "<group>"; };
 		CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SafeZipExtractor.swift"; path = "Sources/NinebotDashCore/HotTheme/SafeZipExtractor.swift"; sourceTree = "<group>"; };
 		008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeRegistryClient.swift"; path = "Sources/NinebotDashCore/HotTheme/ThemeRegistryClient.swift"; sourceTree = "<group>"; };
+		FE529B87DB6A864346CDCD75 /* MirrorModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorModels.swift"; path = "Sources/NinebotDashCore/MirrorModels.swift"; sourceTree = "<group>"; };
 		A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AmapWebServiceClient.swift"; path = "Sources/NinebotDashCore/Navigation/AmapWebServiceClient.swift"; sourceTree = "<group>"; };
 		7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CyclingNavigationEngine.swift"; path = "Sources/NinebotDashCore/Navigation/CyclingNavigationEngine.swift"; sourceTree = "<group>"; };
 		72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DarkMapTileProcessor.swift"; path = "Sources/NinebotDashCore/Navigation/DarkMapTileProcessor.swift"; sourceTree = "<group>"; };
@@ -384,6 +673,13 @@
 		20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WhatsNewModels.swift"; path = "Sources/NinebotDashCore/WhatsNewModels.swift"; sourceTree = "<group>"; };
 		E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ZeehoPXCProtocol.swift"; path = "Sources/NinebotDashCore/ZeehoPXCProtocol.swift"; sourceTree = "<group>"; };
 		DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ZeehoPXCStreamer.swift"; path = "Sources/NinebotDashCore/ZeehoPXCStreamer.swift"; sourceTree = "<group>"; };
+		E573DCE9213996316E4092FE /* MirrorAppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorAppController.swift"; path = "StandaloneMirrorApp/MirrorAppController.swift"; sourceTree = "<group>"; };
+		C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorCredentialVault.swift"; path = "StandaloneMirrorApp/MirrorCredentialVault.swift"; sourceTree = "<group>"; };
+		FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorRootView.swift"; path = "StandaloneMirrorApp/MirrorRootView.swift"; sourceTree = "<group>"; };
+		C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorSettingsView.swift"; path = "StandaloneMirrorApp/MirrorSettingsView.swift"; sourceTree = "<group>"; };
+		F4F282197E94538603C64BA3 /* MirrorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorTheme.swift"; path = "StandaloneMirrorApp/MirrorTheme.swift"; sourceTree = "<group>"; };
+		CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotMirrorApp.swift"; path = "StandaloneMirrorApp/NinebotMirrorApp.swift"; sourceTree = "<group>"; };
+		4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemBroadcastPickerButton.swift"; path = "StandaloneMirrorApp/SystemBroadcastPickerButton.swift"; sourceTree = "<group>"; };
 		A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioSessionCoordinator.swift"; path = "iOSApp/AudioSessionCoordinator.swift"; sourceTree = "<group>"; };
 		767E2B707D2AAEE97C8C2E53 /* BLESettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BLESettingsView.swift"; path = "iOSApp/BLESettingsView.swift"; sourceTree = "<group>"; };
 		D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackgroundKeepAlive.swift"; path = "iOSApp/BackgroundKeepAlive.swift"; sourceTree = "<group>"; };
@@ -519,7 +815,21 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		C6C6E05EC580587B3EF115BF /* Frameworks */ = {
+		B36906A8C2D7E08AD30B6617 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A745EEFBBFADE36682A9B7C8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		581A0038AB40229F8B5521E0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -534,6 +844,8 @@
 			children = (
 				C6A50C907FD70300D71CEB2D /* NinebotDashCore */,
 				BD50F6DBF547973B1CB78BCD /* iOSApp */,
+				599A9C89392179EC6C275D7A /* StandaloneMirrorApp */,
+				98E8AAE060744D6C451D000F /* BroadcastExtension */,
 				8DF494B08EFE863EF94FD574 /* LICENSE */,
 				E99C112CD7462D14E2AA6772 /* NOTICE */,
 				676969F984658A2391468E60 /* Products */,
@@ -598,6 +910,7 @@
 				84E96AA13D21F51449E8AB40 /* HotThemeStore.swift */,
 				CE8E891AA9757D85A063A353 /* SafeZipExtractor.swift */,
 				008B0EBDAA3F719E6B174D03 /* ThemeRegistryClient.swift */,
+				FE529B87DB6A864346CDCD75 /* MirrorModels.swift */,
 				A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */,
 				7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */,
 				72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */,
@@ -805,10 +1118,38 @@
 			name = iOSApp;
 			sourceTree = "<group>";
 		};
+		599A9C89392179EC6C275D7A /* StandaloneMirrorApp */ = {
+			isa = PBXGroup;
+			children = (
+				0878E3FC80F03CBFF34316C2 /* Info.plist */,
+				0F536AB5D6558BDC8EC5DC68 /* Assets.xcassets */,
+				E573DCE9213996316E4092FE /* MirrorAppController.swift */,
+				C629CBAD2EF378287FDB1A3B /* MirrorCredentialVault.swift */,
+				FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */,
+				C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */,
+				F4F282197E94538603C64BA3 /* MirrorTheme.swift */,
+				CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */,
+				4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */,
+			);
+			name = StandaloneMirrorApp;
+			sourceTree = "<group>";
+		};
+		98E8AAE060744D6C451D000F /* BroadcastExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A46E793FF5BAF66CF71DE693 /* Info.plist */,
+				6A91C4F563D6F6A8A3D8A0B3 /* MirrorFrameCompositor.swift */,
+				7E13817E5CFC96BC3285526D /* SampleHandler.swift */,
+			);
+			name = BroadcastExtension;
+			sourceTree = "<group>";
+		};
 		676969F984658A2391468E60 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				F062CD4F08FC9E92F14C4268 /* NinebotDash.app */,
+				2609A1B5D1C54F201396B4D9 /* NinebotMirror.app */,
+				BC5F32D1D400A071D9675572 /* NinebotMirrorBroadcast.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -818,11 +1159,11 @@
 /* Begin PBXNativeTarget section */
 		998ACB0E83D80EE4CA3CB6C9 /* NinebotDash */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 53DEB56C4DBF41AD4126D117 /* Build configuration list for PBXNativeTarget "NinebotDash" */;
+			buildConfigurationList = 0D517E1EDC6F525569A33E1A /* Build configuration list for PBXNativeTarget "NinebotDash" */;
 			buildPhases = (
-				D0936EA8219F27E83F0F6087 /* Sources */,
-				C6C6E05EC580587B3EF115BF /* Frameworks */,
-				55C32235858D5AD2C2FB8923 /* Resources */,
+				40FC50B3D8C1C710586C35ED /* Sources */,
+				B36906A8C2D7E08AD30B6617 /* Frameworks */,
+				AB8ADE8682BEBBEC135FA3F1 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -832,6 +1173,42 @@
 			productName = NinebotDash;
 			productReference = F062CD4F08FC9E92F14C4268 /* NinebotDash.app */;
 			productType = "com.apple.product-type.application";
+		};
+		253DD385EB5AFC224DA135B3 /* NinebotMirror */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04A8FB360DE66819E8EBD516 /* Build configuration list for PBXNativeTarget "NinebotMirror" */;
+			buildPhases = (
+				F3E20AE095FE0FB9AC40C874 /* Sources */,
+				A745EEFBBFADE36682A9B7C8 /* Frameworks */,
+				8F60996D6B284B1F31A34F9D /* Resources */,
+				7F11F1EA944AF4C7DDD6E291 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				66703503D99C2C062D96FF4E /* PBXTargetDependency */,
+			);
+			name = NinebotMirror;
+			productName = NinebotMirror;
+			productReference = 2609A1B5D1C54F201396B4D9 /* NinebotMirror.app */;
+			productType = "com.apple.product-type.application";
+		};
+		00C14749BFDAEEABA09F697C /* NinebotMirrorBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C2F0A46600DB0409C464313 /* Build configuration list for PBXNativeTarget "NinebotMirrorBroadcast" */;
+			buildPhases = (
+				35AE4D009245053631EB5869 /* Sources */,
+				581A0038AB40229F8B5521E0 /* Frameworks */,
+				EEFD4AD4B343CE0F0BD5993A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NinebotMirrorBroadcast;
+			productName = NinebotMirrorBroadcast;
+			productReference = BC5F32D1D400A071D9675572 /* NinebotMirrorBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -844,6 +1221,12 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					998ACB0E83D80EE4CA3CB6C9 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					253DD385EB5AFC224DA135B3 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					00C14749BFDAEEABA09F697C = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -863,12 +1246,14 @@
 			projectRoot = "";
 			targets = (
 				998ACB0E83D80EE4CA3CB6C9 /* NinebotDash */,
+				253DD385EB5AFC224DA135B3 /* NinebotMirror */,
+				00C14749BFDAEEABA09F697C /* NinebotMirrorBroadcast */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		55C32235858D5AD2C2FB8923 /* Resources */ = {
+		AB8ADE8682BEBBEC135FA3F1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -989,10 +1374,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F60996D6B284B1F31A34F9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28AE347CF6DBFC1E8E85F048 /* Assets.xcassets in Resources */,
+				B0B0CE24DD6200AB74DC5967 /* LICENSE in Resources */,
+				0AB538FE959BA9F346996B4E /* NOTICE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEFD4AD4B343CE0F0BD5993A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		D0936EA8219F27E83F0F6087 /* Sources */ = {
+		40FC50B3D8C1C710586C35ED /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1051,6 +1453,7 @@
 				5AE4BA79F1317B211AA2B9FD /* HotThemeStore.swift in Sources */,
 				3D4E2B2CD3B1377D86548ACD /* SafeZipExtractor.swift in Sources */,
 				EF570FF60B7E32BB28F9BB57 /* ThemeRegistryClient.swift in Sources */,
+				E84A48BD412C9806D2BF9A22 /* MirrorModels.swift in Sources */,
 				EA332B524C143416669C4E17 /* AmapWebServiceClient.swift in Sources */,
 				915F8FDAC9C17979F0BD28DE /* CyclingNavigationEngine.swift in Sources */,
 				1B1890B6A78A425A8C0DD160 /* DarkMapTileProcessor.swift in Sources */,
@@ -1137,7 +1540,281 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F3E20AE095FE0FB9AC40C874 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E08B9BE531AAA1BA831FE4BD /* AppUpdateChecker.swift in Sources */,
+				120868431F4F3C421126645A /* NinebotBLEAdvertisement.swift in Sources */,
+				B18D3DFFE8207CC6F11ABCD1 /* NinebotBLEConfig.swift in Sources */,
+				6013B26D6D14A30892A6B64B /* NinebotBLEPairingClient.swift in Sources */,
+				2A2C1C584BC2073DA38259C4 /* NinebotBLEProfile.swift in Sources */,
+				E2959D281E75DF048BFB71B8 /* NinebotBLEProtocol.swift in Sources */,
+				9504ED2DAAD5BF48C82C8A05 /* NinebotBLETelemetryClient.swift in Sources */,
+				A3062788834F4B207F576D37 /* NinebotBLETransport.swift in Sources */,
+				8E92739B0CD1E21D45F02CD1 /* NinebotV2Crypto.swift in Sources */,
+				5F931C4F5E023D8037592E03 /* ANTBMSDriver.swift in Sources */,
+				11621A98A07D7AB052865A82 /* BMSDriver.swift in Sources */,
+				58411E0A03C89BB83BAF99AD /* BMSModels.swift in Sources */,
+				3EF1D4B3093652181CD7A6B1 /* DalyBMSDriver.swift in Sources */,
+				AFD7FEBC7D5F02A6D6B0F837 /* JBDBMSDriver.swift in Sources */,
+				9331D2CD0EB76DAF12C7312E /* JikongBMSDriver.swift in Sources */,
+				1BE2BAE7B88A61CEA61E1530 /* LanbaoBMSDriver.swift in Sources */,
+				6E0E545497CC7970AB81E470 /* LuxingBMSDriver.swift in Sources */,
+				50C3801CCC22F51F0B700910 /* SmartBMSBLEClient.swift in Sources */,
+				FAAA909C2CD2573EDAE9E250 /* TianPowerBMSDriver.swift in Sources */,
+				D86B405EE4A363276C6B278B /* YanyangBMSDriver.swift in Sources */,
+				5D589A391DFB8EB03CEDB61D /* BatteryTelemetry.swift in Sources */,
+				5DB7F960483309D0C7A92772 /* BatteryTelemetryResolver.swift in Sources */,
+				DF0CA5FB07D9C2911FB4655C /* VoltageBatteryEstimator.swift in Sources */,
+				72A25DC9BEB69F36A09283CA /* XiaohaAdvertisementParser.swift in Sources */,
+				1A5DC4E0BD5E4204F3F9912E /* APTControllerDriver.swift in Sources */,
+				D31B9B6329823F7B6C712A52 /* AUSIControllerDriver.swift in Sources */,
+				F1BCED7B0F90FDFF6DEB50EB /* BSTControllerDriver.swift in Sources */,
+				8BEF70BBA78C7EC6CDC2F0AF /* ExternalControllerBLEClient.swift in Sources */,
+				2F651199E907916178A1D018 /* ExternalControllerDriver.swift in Sources */,
+				615B9880D37D39CDE604A7B0 /* ExternalControllerModels.swift in Sources */,
+				1448DE7DF8457F6F005E3E1A /* FarDriverControllerDriver.swift in Sources */,
+				B36042B701124A8377D12F29 /* LingBoControllerDriver.swift in Sources */,
+				A16424B86FC2DAC1412DD65C /* SPDControllerDriver.swift in Sources */,
+				478F7DF0693F990CCF288D05 /* SuniuControllerDriver.swift in Sources */,
+				054CFC380ACA63330E29EE80 /* TelemetrySourceArbiter.swift in Sources */,
+				0160D87B3F73054A6B14EFEB /* YanxinControllerDriver.swift in Sources */,
+				E5B273AA5814840D47661323 /* CustomWallpaperStore.swift in Sources */,
+				B8DA439D692DA1EFCE56B4DE /* DashboardRenderer.swift in Sources */,
+				F8392676CD667185279E7C02 /* DiagnosticLogStore.swift in Sources */,
+				6925A8D319BFA5BBBB01682C /* DisplayTelemetryAnimator.swift in Sources */,
+				9AB080D882B71F7FECC3A8FD /* GeneratedThemeRegistry.swift in Sources */,
+				B432F1C4F025B57A27918C08 /* GeneratedWhatsNew.swift in Sources */,
+				4EF80691C00423620A10676C /* HTTPPreviewServer.swift in Sources */,
+				C0D6864151B291553D9336FA /* FluxAST.swift in Sources */,
+				4000FF7317604F37A1CE67F2 /* FluxCompiler.swift in Sources */,
+				9F47220318A6187DA321B4AF /* FluxHostBindings.swift in Sources */,
+				6A5937C0130F1D7347F981CF /* FluxParser.swift in Sources */,
+				5EB2E04D1D9B6C663F11FBA8 /* FluxRuntime.swift in Sources */,
+				0778DA5D9303F199DB009AB0 /* GitAccelerator.swift in Sources */,
+				7E9ABCAFB37B568F5E716728 /* GitRepoLocator.swift in Sources */,
+				2D46F61F43079F1C6B6C3415 /* HotThemeModels.swift in Sources */,
+				FCEE40CA02348A074C536A5B /* HotThemePackageParser.swift in Sources */,
+				E1ABA92A0887942B02D0DF77 /* HotThemeStore.swift in Sources */,
+				7B318C139020FEE49A85C236 /* SafeZipExtractor.swift in Sources */,
+				046853ED4834AD7695572052 /* ThemeRegistryClient.swift in Sources */,
+				1C4293845D01A2BC4857D9B6 /* MirrorModels.swift in Sources */,
+				D4746DEC16A16799EA4F8E77 /* AmapWebServiceClient.swift in Sources */,
+				CE64CB03634E35ADF8876D96 /* CyclingNavigationEngine.swift in Sources */,
+				E45F7BADF7FF83C4F17ECF84 /* DarkMapTileProcessor.swift in Sources */,
+				0CBAD2059B978D60A5658CC0 /* ExternalRouteImporter.swift in Sources */,
+				4648545B15916966E81889FD /* GeoCoordMath.swift in Sources */,
+				F2F0E90DEE3F0D5B94B6B4A3 /* NavigationModels.swift in Sources */,
+				2E453C0561BF9B1EC7B1A836 /* VoiceAnnouncementPlanner.swift in Sources */,
+				F9F9963D673615960FF123F9 /* NinebotDashboardModel.swift in Sources */,
+				20B7CB4E7297B0EEC49D6DB1 /* NinebotFrameScaler.swift in Sources */,
+				443C381A25CE966205C852E4 /* NinebotH264Encoder.swift in Sources */,
+				E0F0CCADEFF1FB2EBBD933F9 /* NinebotKCP.swift in Sources */,
+				F09B95DCD933E722BACA7ABD /* NinebotProtocol.swift in Sources */,
+				98AB4E9B55F1010B612D2AF3 /* NinebotStreamControl.swift in Sources */,
+				B3ADFC6B03B00067B8A8F026 /* NinebotStreamer.swift in Sources */,
+				5BB83B812D1591F4C760775B /* NinebotUDPSocket.swift in Sources */,
+				3C3DC929E433CAF8679C22C0 /* NitroBoostEngine.swift in Sources */,
+				8DA351B091B4129F70A7F246 /* SpeedFusionEngine.swift in Sources */,
+				F26137FCC7CAFDD7ADDB8551 /* TelemetryModels.swift in Sources */,
+				35908DBFFA89EE80B45FA973 /* ThemeFavorites.swift in Sources */,
+				2C298824583E279E677C3389 /* ApexDialTheme.swift in Sources */,
+				CED53F19505D4D2F889BB5FC /* AuroraChordTheme.swift in Sources */,
+				6EA109E4000ED72EA10E18B8 /* BladeSportTheme.swift in Sources */,
+				F4280CC9EF55495A5A371585 /* AsukaTheme.swift in Sources */,
+				87D28FBD0096C644384C0CFF /* BigFishTheme.swift in Sources */,
+				DFAB1F65E02A146711E95925 /* ChromaFluxTheme.swift in Sources */,
+				7631D681EBD79CD748859B31 /* ClaudeNobleTheme.swift in Sources */,
+				9297DCFB69CB4F017B232056 /* CoinOpTheme.swift in Sources */,
+				A553683FCC85AC4EA122E6E2 /* HajimiaoTheme.swift in Sources */,
+				64D6EBFC04CB12EE2A8C3F83 /* LightDotsTheme.swift in Sources */,
+				D7224A407B94D69A35FABC4F /* MoonTheme.swift in Sources */,
+				7BE3089E661D6484D8549106 /* OrbitalPostTheme.swift in Sources */,
+				CEA5E3308E2621CFEA5DB774 /* OutProudTheme.swift in Sources */,
+				A26F69DBAF588D653463EDD2 /* Papaya720Theme.swift in Sources */,
+				EED976B23740F35396FD63DE /* PocketArcadeTheme.swift in Sources */,
+				F76149EA011BF5CCF315E72C /* SixStarsTheme.swift in Sources */,
+				A650504F7CE443FCCE795C8D /* Studio4580012345Theme.swift in Sources */,
+				E7C6C166E2C46DB386104E47 /* WindlineTheme.swift in Sources */,
+				96FE0386EC5DCF3749254D2B /* CyberSportTheme.swift in Sources */,
+				5F083A2735CAF7C6DAD8F792 /* DashCanvas.swift in Sources */,
+				21FD06BC462A0B30667F5A37 /* DaylightCleanTheme.swift in Sources */,
+				B89A5A84A0F16A34E332331A /* FireflyTheme.swift in Sources */,
+				020E75A54A1DC2BC642E06B9 /* FreedomGundamTheme.swift in Sources */,
+				9AAB0E0C02284D4484AA0A27 /* GearShiftTheme.swift in Sources */,
+				2C94B5BB297A590EA07CD999 /* HyperdriveTheme.swift in Sources */,
+				31529FF3BA8D550B4A1D7871 /* KinetikRaceTheme.swift in Sources */,
+				1A43B25E6B8D8410D305956D /* MotoSportTheme.swift in Sources */,
+				74D99BC20E087B7311868C1B /* NavHudTheme.swift in Sources */,
+				CF757BA98DF77EF4E1ABBDF6 /* NavViewportWidget.swift in Sources */,
+				CD514EB05871185D91E90291 /* NitroEffectCore.swift in Sources */,
+				DC38B19DA3120FD6A1550E62 /* NitroWarpOverlay.swift in Sources */,
+				C2F6CF98C64A2E93F9162621 /* PowerFXTheme.swift in Sources */,
+				223E299525455A5342FEF2B6 /* PureMapTheme.swift in Sources */,
+				8D28BDD891AA9F28445477EE /* ReactiveLayout.swift in Sources */,
+				7F54E8B18DC66D5BD0E232CC /* ReactiveThemeCore.swift in Sources */,
+				60719D3F654D7B0148E5B31C /* ReactiveWidgets.swift in Sources */,
+				156FD0F69B225E78B82DBF64 /* SharedThemeComponents.swift in Sources */,
+				3EC827270BB7B8610D99DAC3 /* TrackProTheme.swift in Sources */,
+				EBBD00B3E166C2402E2F64EA /* VirtualCockpitTheme.swift in Sources */,
+				90DE7A8CB22215BFA2E71C77 /* WarpTunnelTheme.swift in Sources */,
+				FB4C95D061891A292E6FD736 /* WeatherAlertBanner.swift in Sources */,
+				664960858BAE41F0B67AABBA /* AmapWeather.swift in Sources */,
+				5DBDD41E2E5DCD22F0CD0340 /* WhatsNewModels.swift in Sources */,
+				564A710A26B563F17F4228CD /* ZeehoPXCProtocol.swift in Sources */,
+				C2818F15EC57254F3AA4C2F9 /* ZeehoPXCStreamer.swift in Sources */,
+				745EABCE37C1B687D8665956 /* MirrorAppController.swift in Sources */,
+				EFD883DF3015FE5798CBB98C /* MirrorCredentialVault.swift in Sources */,
+				514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */,
+				092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */,
+				B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */,
+				7583D08822172FFF2BA05494 /* NinebotMirrorApp.swift in Sources */,
+				0DEBDDE52802CE013EA1BAD9 /* SystemBroadcastPickerButton.swift in Sources */,
+				7BAD66CC8F1ED515BD312175 /* AudioSessionCoordinator.swift in Sources */,
+				9341FF9AE309E348D695B648 /* BackgroundKeepAlive.swift in Sources */,
+				908F04E6C7F8AA096D9A6A70 /* CoreBluetoothTransport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		35AE4D009245053631EB5869 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDB15BCDE45EA0427829FCE4 /* MirrorFrameCompositor.swift in Sources */,
+				0306B3C69630E30252CEB6E7 /* SampleHandler.swift in Sources */,
+				8F31F91FDCB1366D074BE7F8 /* AppUpdateChecker.swift in Sources */,
+				E7CF440DBDC34E83775245E5 /* NinebotBLEAdvertisement.swift in Sources */,
+				695E334D62262459A7D10C53 /* NinebotBLEConfig.swift in Sources */,
+				91CA109F880EF861EB4A0D7A /* NinebotBLEPairingClient.swift in Sources */,
+				0F51419616B056E4AC4D5B3B /* NinebotBLEProfile.swift in Sources */,
+				8E3A11DC957237E5D754F850 /* NinebotBLEProtocol.swift in Sources */,
+				73AE79B52F161075B4CFF698 /* NinebotBLETelemetryClient.swift in Sources */,
+				E7D1E0211507169E98469768 /* NinebotBLETransport.swift in Sources */,
+				E6BE43EA6F6D171426FB96AE /* NinebotV2Crypto.swift in Sources */,
+				061947AB938E7B2CC01F4239 /* ANTBMSDriver.swift in Sources */,
+				74B9D07300601D447F262D21 /* BMSDriver.swift in Sources */,
+				A81FBA70746B7D3785AEB731 /* BMSModels.swift in Sources */,
+				1D32B6D8193050F829812847 /* DalyBMSDriver.swift in Sources */,
+				F0353CDF85AE040C59E1ACF1 /* JBDBMSDriver.swift in Sources */,
+				D6475FE71A2E469A108D3AAD /* JikongBMSDriver.swift in Sources */,
+				9A5289965191D793E9EA4E33 /* LanbaoBMSDriver.swift in Sources */,
+				D780ED07B3E2A7969A1331DF /* LuxingBMSDriver.swift in Sources */,
+				DB3976F3E02B931A1EE2940A /* SmartBMSBLEClient.swift in Sources */,
+				F12C1A6C52906D48C23C8D94 /* TianPowerBMSDriver.swift in Sources */,
+				2235A1D62AD85FF523AA5C7B /* YanyangBMSDriver.swift in Sources */,
+				453D9BB2D5C534DAF6836EE5 /* BatteryTelemetry.swift in Sources */,
+				3F018374F02951192BBCB007 /* BatteryTelemetryResolver.swift in Sources */,
+				FFD79032674DE8E0523D2EB3 /* VoltageBatteryEstimator.swift in Sources */,
+				7707D61A2FDD92C5B5884545 /* XiaohaAdvertisementParser.swift in Sources */,
+				F28AEAB438CE7CA9C1AC9D36 /* APTControllerDriver.swift in Sources */,
+				446EC416D06FC882CFC23171 /* AUSIControllerDriver.swift in Sources */,
+				D909E32AA72C3F9FDB39187B /* BSTControllerDriver.swift in Sources */,
+				C3143DA1D1E6C89755805E91 /* ExternalControllerBLEClient.swift in Sources */,
+				C001E3C3B283AB8C68745FEE /* ExternalControllerDriver.swift in Sources */,
+				E0C3C821469CF373735E3E4F /* ExternalControllerModels.swift in Sources */,
+				489029443AA1E1321B1CD232 /* FarDriverControllerDriver.swift in Sources */,
+				F98C610823CC612DE2288B7B /* LingBoControllerDriver.swift in Sources */,
+				F52FDD818855BBBDBB239DD9 /* SPDControllerDriver.swift in Sources */,
+				5DB81CAF59373A418DBDC7C3 /* SuniuControllerDriver.swift in Sources */,
+				19CFB8087CAC56F52F655C54 /* TelemetrySourceArbiter.swift in Sources */,
+				D0B9CF93C15D20D34FD1E36B /* YanxinControllerDriver.swift in Sources */,
+				900D2E7DA3EB5DFF9D3409EC /* CustomWallpaperStore.swift in Sources */,
+				977DC8A95A479DA7FBBCC035 /* DashboardRenderer.swift in Sources */,
+				A51DB39B050BA2E5033174E5 /* DiagnosticLogStore.swift in Sources */,
+				CC6189339AD8C8D2A6A29095 /* DisplayTelemetryAnimator.swift in Sources */,
+				5C519ACF623BBFB7B4CCC679 /* GeneratedThemeRegistry.swift in Sources */,
+				75B6C16A0C415AF3C81C6492 /* GeneratedWhatsNew.swift in Sources */,
+				27A88CCFCE9D8FC59F7B11A4 /* HTTPPreviewServer.swift in Sources */,
+				388FD43D1E6CBC639410B2C9 /* FluxAST.swift in Sources */,
+				A4E05EC681BCF1C81FAB5F77 /* FluxCompiler.swift in Sources */,
+				5536E5B58FEECD8ED60CE927 /* FluxHostBindings.swift in Sources */,
+				999BED9729DBA9689734F6BA /* FluxParser.swift in Sources */,
+				494DB785ECAC29DF171D6357 /* FluxRuntime.swift in Sources */,
+				E9EE063FADB8C7CFB0EB88F7 /* GitAccelerator.swift in Sources */,
+				714505850D8A759A52198CAF /* GitRepoLocator.swift in Sources */,
+				6D1113DCD9FF6C2E7C90BC27 /* HotThemeModels.swift in Sources */,
+				013D9C533A8218C726C0C763 /* HotThemePackageParser.swift in Sources */,
+				E4C2A7DE5FEEE9173BAC2DF4 /* HotThemeStore.swift in Sources */,
+				F51D6067C0ACF3EEBE8D8E17 /* SafeZipExtractor.swift in Sources */,
+				74AFC14EC06CE54BC09E29EE /* ThemeRegistryClient.swift in Sources */,
+				45AF10B86C9E20FF303D58A1 /* MirrorModels.swift in Sources */,
+				2D2DFB856CC8C22631476053 /* AmapWebServiceClient.swift in Sources */,
+				5BD9EBBB2B5E8142961FD257 /* CyclingNavigationEngine.swift in Sources */,
+				69D53F97AD42CF093B6C063E /* DarkMapTileProcessor.swift in Sources */,
+				DCF53F79FDE8E80ADD2D36AC /* ExternalRouteImporter.swift in Sources */,
+				FB8F20DB6EF5A601A99840AA /* GeoCoordMath.swift in Sources */,
+				A42B40581D1988EB49B65B42 /* NavigationModels.swift in Sources */,
+				3317C37D49E4AC6997B7AEA4 /* VoiceAnnouncementPlanner.swift in Sources */,
+				E8A6DA0D8900B68CFB393BD2 /* NinebotDashboardModel.swift in Sources */,
+				14A7562799034A804C5ED606 /* NinebotFrameScaler.swift in Sources */,
+				E6CFD784308529DF395FE922 /* NinebotH264Encoder.swift in Sources */,
+				82ACEA10FABBBCC2AC52A5B0 /* NinebotKCP.swift in Sources */,
+				3FF7FA19054998C2093B27AD /* NinebotProtocol.swift in Sources */,
+				B1E659A9E9F7E98B993702C3 /* NinebotStreamControl.swift in Sources */,
+				C72F99B75C181A1708326C64 /* NinebotStreamer.swift in Sources */,
+				33CBA7FAE1F35708A3ADA2EA /* NinebotUDPSocket.swift in Sources */,
+				2AD101B59A67E5BDCDBDC6E2 /* NitroBoostEngine.swift in Sources */,
+				D976F192C55FAB0B640721F1 /* SpeedFusionEngine.swift in Sources */,
+				F604AE18BC3EA829F6F28CB2 /* TelemetryModels.swift in Sources */,
+				60B5BED36D3FF3B12C6F0FFA /* ThemeFavorites.swift in Sources */,
+				9F2D11A27D8008436DF12938 /* ApexDialTheme.swift in Sources */,
+				7E95F53AB55CC15D6DFAED09 /* AuroraChordTheme.swift in Sources */,
+				62B02CC789C7ACEE27275943 /* BladeSportTheme.swift in Sources */,
+				5EC601665DAF0AB47709D5C4 /* AsukaTheme.swift in Sources */,
+				0A8883DC2FBF86088B8CDE4E /* BigFishTheme.swift in Sources */,
+				79095870A79481DD4D48D052 /* ChromaFluxTheme.swift in Sources */,
+				5A5B3DE6E7A2AE85CA2BB0A5 /* ClaudeNobleTheme.swift in Sources */,
+				FD0E7A32FF85C535EB38A07C /* CoinOpTheme.swift in Sources */,
+				AFD4B8F7BA9510C0F7011C92 /* HajimiaoTheme.swift in Sources */,
+				0B9EBA5DAB51DA0F74C0020D /* LightDotsTheme.swift in Sources */,
+				F837A40B6EDAE01847DD6116 /* MoonTheme.swift in Sources */,
+				BF078701F16F604FD81F9697 /* OrbitalPostTheme.swift in Sources */,
+				413281FC9A902413A022EBAA /* OutProudTheme.swift in Sources */,
+				D048E362729F524ECA980A3A /* Papaya720Theme.swift in Sources */,
+				0C33BBED3528900059BB7C12 /* PocketArcadeTheme.swift in Sources */,
+				61F2084130647491956EDC47 /* SixStarsTheme.swift in Sources */,
+				0D373A53908E46E159685264 /* Studio4580012345Theme.swift in Sources */,
+				B3ACAB2437E3825A81065FF0 /* WindlineTheme.swift in Sources */,
+				6BCA9EA7043FA33BA29F0D46 /* CyberSportTheme.swift in Sources */,
+				8FE42853C549679194D3E431 /* DashCanvas.swift in Sources */,
+				E8FCB72A7108FCE768E5C601 /* DaylightCleanTheme.swift in Sources */,
+				6E0244A72246BA1F062C58F0 /* FireflyTheme.swift in Sources */,
+				A92658639417DE3A59543235 /* FreedomGundamTheme.swift in Sources */,
+				94D63081FB8BA6E0F95DB53B /* GearShiftTheme.swift in Sources */,
+				93D07B38C875F7FC66FEFC64 /* HyperdriveTheme.swift in Sources */,
+				A542FF3243F6E425AFB0451D /* KinetikRaceTheme.swift in Sources */,
+				AAE4C6A16131AAB8246FFF9D /* MotoSportTheme.swift in Sources */,
+				DE6062192B84653F2223C4DF /* NavHudTheme.swift in Sources */,
+				F951556E20D5159CB57DFDEB /* NavViewportWidget.swift in Sources */,
+				537338A13C00EC30F9ECF46D /* NitroEffectCore.swift in Sources */,
+				1E3E0F4313119F7D6C62B43A /* NitroWarpOverlay.swift in Sources */,
+				9BF928C919F5F6A181317DA9 /* PowerFXTheme.swift in Sources */,
+				57B1D42CB0243A5B1654652B /* PureMapTheme.swift in Sources */,
+				A149A7708939A89045CFC02E /* ReactiveLayout.swift in Sources */,
+				1E95CB6D02CED38F6B555937 /* ReactiveThemeCore.swift in Sources */,
+				58EAEAB933E71EDD2314E088 /* ReactiveWidgets.swift in Sources */,
+				74B3194CE602545096730A91 /* SharedThemeComponents.swift in Sources */,
+				951D666FC4FBD27540B5B0F9 /* TrackProTheme.swift in Sources */,
+				78E76CFFF47EFD3DCE2E1F22 /* VirtualCockpitTheme.swift in Sources */,
+				A98BC2E1FDE72B677E12EA5F /* WarpTunnelTheme.swift in Sources */,
+				28FEFFBBD19B6AD5CB7CD07B /* WeatherAlertBanner.swift in Sources */,
+				4397771B73911B103D03A64C /* AmapWeather.swift in Sources */,
+				6531A2380EF7D78E868F0AD9 /* WhatsNewModels.swift in Sources */,
+				A4AA7173EA0D01B40815D03A /* ZeehoPXCProtocol.swift in Sources */,
+				DF579D9DB059C9A0DE523B9C /* ZeehoPXCStreamer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		66703503D99C2C062D96FF4E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00C14749BFDAEEABA09F697C /* NinebotMirrorBroadcast */;
+			targetProxy = 407628E7023693B4DE4305CD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		E24C563712F997174F10D0DB /* Debug */ = {
@@ -1178,7 +1855,7 @@
 			};
 			name = Release;
 		};
-		199F16B27C8E525786F7F593 /* Debug */ = {
+		1E2EF8BA56B1BC4429A3D5F2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1200,7 +1877,7 @@
 			};
 			name = Debug;
 		};
-		E05669A7B3325328B52857D0 /* Release */ = {
+		412D1E7AFDF72E01275985E2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1222,6 +1899,96 @@
 			};
 			name = Release;
 		};
+		FE419E2C34E58464226F4078 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StandaloneMirrorApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E0728D6332C2089A72084C24 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StandaloneMirrorApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1740AD5C5AA0A71B5A0544CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BroadcastExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror.broadcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		105DE18C8A6BC6E148F4A557 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BroadcastExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror.broadcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1234,11 +2001,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		53DEB56C4DBF41AD4126D117 /* Build configuration list for PBXNativeTarget "NinebotDash" */ = {
+		0D517E1EDC6F525569A33E1A /* Build configuration list for PBXNativeTarget "NinebotDash" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				199F16B27C8E525786F7F593 /* Debug */,
-				E05669A7B3325328B52857D0 /* Release */,
+				1E2EF8BA56B1BC4429A3D5F2 /* Debug */,
+				412D1E7AFDF72E01275985E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		04A8FB360DE66819E8EBD516 /* Build configuration list for PBXNativeTarget "NinebotMirror" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE419E2C34E58464226F4078 /* Debug */,
+				E0728D6332C2089A72084C24 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3C2F0A46600DB0409C464313 /* Build configuration list for PBXNativeTarget "NinebotMirrorBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1740AD5C5AA0A71B5A0544CC /* Debug */,
+				105DE18C8A6BC6E148F4A557 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

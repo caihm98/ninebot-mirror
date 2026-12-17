@@ -1,0 +1,71 @@
+name: Build NinebotMirror iOS IPA (iOS only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-mirror-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate Xcode project
+        run: python3 Tools/generate_xcodeproj.py
+
+      - name: Build Unsigned NinebotMirror App (Release / arm64)
+        run: |
+          set -o pipefail
+          if ! xcodebuild \
+            -project NinebotDash.xcodeproj \
+            -scheme NinebotMirror \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log; then
+            grep -E "error:|BUILD FAILED" xcodebuild.log | head -n 40 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
+
+      - name: Package Unsigned IPA
+        run: |
+          set -euo pipefail
+          PRODUCTS="build/Build/Products/Release-iphoneos"
+          APP="${PRODUCTS}/NinebotMirror.app"
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" StandaloneMirrorApp/Info.plist)
+          BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" StandaloneMirrorApp/Info.plist)
+          IPA_NAME="NinebotMirror-${VERSION}-build${BUILD}-unsigned.ipa"
+
+          if [[ ! -d "${APP}/PlugIns/NinebotMirrorBroadcast.appex" ]]; then
+            echo "::error::Missing embedded ReplayKit extension at ${APP}/PlugIns/NinebotMirrorBroadcast.appex"
+            exit 1
+          fi
+
+          rm -rf Payload dist
+          mkdir -p Payload dist
+          cp -R "${APP}" Payload/
+          zip -qry "dist/${IPA_NAME}" Payload
+          shasum -a 256 "dist/${IPA_NAME}" > "dist/${IPA_NAME}.sha256"
+          cp "dist/${IPA_NAME}" dist/NinebotMirror-unsigned.ipa
+          ls -lh dist/
+          cat "dist/${IPA_NAME}.sha256"
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NinebotMirror-unsigned-ipa
+          if-no-files-found: error
+          path: |
+            dist/NinebotMirror-*-unsigned.ipa
+            dist/NinebotMirror-*-unsigned.ipa.sha256

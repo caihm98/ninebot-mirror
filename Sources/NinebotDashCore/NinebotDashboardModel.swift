@@ -18,7 +18,7 @@ public enum NinebotTransportCodec: String, Codable, Sendable {
 
 /// Supported dashboard screen profiles (aligned with `xmz28/CarWithin`).
 /// Defaults to `.fiveInch` (848x480) to keep zero overhead and full backward compatibility.
-public enum NinebotDashboardModel: String, CaseIterable, Codable, Identifiable, Sendable {
+public enum NinebotDashboardModel: String, CaseIterable, Codable, Identifiable, Hashable, Sendable {
     case fiveInch = "5inch"
     case fourThreeInch = "4.3inch"
     case sevenInch = "7inch"

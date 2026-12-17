@@ -23,6 +23,7 @@ jobs:
       version: ${{ steps.package.outputs.version }}
       build: ${{ steps.package.outputs.build }}
       ipa_name: ${{ steps.package.outputs.ipa_name }}
+      mirror_ipa_name: ${{ steps.package.outputs.mirror_ipa_name }}
       release_tag: ${{ steps.package.outputs.release_tag }}
     steps:
       - name: Checkout repository
@@ -35,34 +36,45 @@ jobs:
           swift run NinebotDashPreview --self-test
           swift test
 
-      - name: Build Unsigned iOS App (Release / arm64)
+      - name: Build Unsigned iOS Apps (Release / arm64)
         run: |
           set -o pipefail
-          if ! xcodebuild \
-            -project NinebotDash.xcodeproj \
-            -scheme NinebotDash \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee xcodebuild.log; then
-            grep -E "error:|BUILD FAILED" xcodebuild.log | head -n 30 | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-            exit 1
-          fi
+          for scheme in NinebotDash NinebotMirror; do
+            echo "Building ${scheme}..."
+            if ! xcodebuild \
+              -project NinebotDash.xcodeproj \
+              -scheme "${scheme}" \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination "generic/platform=iOS" \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build 2>&1 | tee "xcodebuild-${scheme}.log"; then
+              grep -E "error:|BUILD FAILED" "xcodebuild-${scheme}.log" | head -n 30 | while IFS= read -r line; do
+                echo "::error::${line}"
+              done
+              exit 1
+            fi
+          done
 
-      - name: Package Unsigned IPA & SHA-256
+      - name: Package Unsigned IPAs & SHA-256
         id: package
         run: |
+          set -euo pipefail
+          PRODUCTS="build/Build/Products/Release-iphoneos"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" iOSApp/Info.plist)
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" iOSApp/Info.plist)
           IPA_NAME="NinebotDash-${VERSION}-build${BUILD}-unsigned.ipa"
-          mkdir -p Payload dist
-          cp -R build/Build/Products/Release-iphoneos/NinebotDash.app Payload/
+          MIRROR_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" StandaloneMirrorApp/Info.plist)
+          MIRROR_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" StandaloneMirrorApp/Info.plist)
+          MIRROR_IPA_NAME="NinebotMirror-${MIRROR_VERSION}-build${MIRROR_BUILD}-unsigned.ipa"
+          mkdir -p dist
+
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "${PRODUCTS}/NinebotDash.app" Payload/
           for legal in LICENSE NOTICE; do
             if [[ ! -s "Payload/NinebotDash.app/${legal}" ]]; then
               echo "::error::Missing bundled ${legal} inside NinebotDash.app"
@@ -72,8 +84,26 @@ jobs:
           zip -qry "dist/${IPA_NAME}" Payload
           cp "dist/${IPA_NAME}" dist/NinebotDash-unsigned.ipa
           shasum -a 256 "dist/${IPA_NAME}" > "dist/${IPA_NAME}.sha256"
+
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "${PRODUCTS}/NinebotMirror.app" Payload/
+          for legal in LICENSE NOTICE; do
+            if [[ ! -s "Payload/NinebotMirror.app/${legal}" ]]; then
+              echo "::error::Missing bundled ${legal} inside NinebotMirror.app"
+              exit 1
+            fi
+          done
+          if [[ ! -d "Payload/NinebotMirror.app/PlugIns/NinebotMirrorBroadcast.appex" ]]; then
+            echo "::error::Missing ReplayKit screen-mirror broadcast extension (PlugIns/NinebotMirrorBroadcast.appex)"
+            exit 1
+          fi
+          zip -qry "dist/${MIRROR_IPA_NAME}" Payload
+          cp "dist/${MIRROR_IPA_NAME}" dist/NinebotMirror-unsigned.ipa
+          shasum -a 256 "dist/${MIRROR_IPA_NAME}" > "dist/${MIRROR_IPA_NAME}.sha256"
+
           ls -lh dist/
-          cat "dist/${IPA_NAME}.sha256"
+          cat "dist/${IPA_NAME}.sha256" "dist/${MIRROR_IPA_NAME}.sha256"
 
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             RELEASE_TAG="${GITHUB_REF#refs/tags/}"
@@ -86,15 +116,18 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "build=${BUILD}" >> "$GITHUB_OUTPUT"
           echo "ipa_name=${IPA_NAME}" >> "$GITHUB_OUTPUT"
+          echo "mirror_ipa_name=${MIRROR_IPA_NAME}" >> "$GITHUB_OUTPUT"
           echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
 
-      - name: Upload iOS IPA Artifact
+      - name: Upload iOS IPA Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NinebotDash-unsigned-ipa
+          name: NinebotDash-and-Mirror-unsigned-ipa
           path: |
             dist/NinebotDash-*-unsigned.ipa
             dist/NinebotDash-*-unsigned.ipa.sha256
+            dist/NinebotMirror-*-unsigned.ipa
+            dist/NinebotMirror-*-unsigned.ipa.sha256
 
   build-apk:
     runs-on: ubuntu-latest
@@ -193,6 +226,7 @@ jobs:
           RELEASE_TAG: ${{ needs.build-ipa.outputs.release_tag }}
           BUILD: ${{ needs.build-ipa.outputs.build }}
           IPA_NAME: ${{ needs.build-ipa.outputs.ipa_name }}
+          MIRROR_IPA_NAME: ${{ needs.build-ipa.outputs.mirror_ipa_name }}
           APK_NAME: ${{ needs.build-apk.outputs.apk_name }}
         run: |
           ls -lh release-assets/
@@ -204,6 +238,8 @@ jobs:
           ASSETS=(
             "release-assets/${IPA_NAME}"
             "release-assets/${IPA_NAME}.sha256"
+            "release-assets/${MIRROR_IPA_NAME}"
+            "release-assets/${MIRROR_IPA_NAME}.sha256"
             "release-assets/${APK_NAME}"
             "release-assets/${APK_NAME}.sha256"
           )
