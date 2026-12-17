@@ -1,0 +1,47 @@
+name: Build NinebotMirror Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build NinebotMirror release APK
+        run: |
+          cd AndroidApp
+          chmod +x gradlew
+          ./gradlew :mirror:assembleRelease --no-daemon
+
+      - name: Package APK and SHA-256
+        run: |
+          VERSION=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' AndroidApp/mirror/build.gradle.kts | head -n 1)
+          BUILD=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' AndroidApp/mirror/build.gradle.kts | head -n 1)
+          APK_NAME="NinebotMirror-Android-${VERSION}-build${BUILD}.apk"
+          mkdir -p dist-apk
+          cp AndroidApp/mirror/build/outputs/apk/release/mirror-release.apk "dist-apk/${APK_NAME}"
+          sha256sum "dist-apk/${APK_NAME}" > "dist-apk/${APK_NAME}.sha256"
+          cat "dist-apk/${APK_NAME}.sha256"
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NinebotMirror-android-apk
+          path: |
+            dist-apk/NinebotMirror-Android-*.apk
+            dist-apk/NinebotMirror-Android-*.apk.sha256
+          if-no-files-found: error

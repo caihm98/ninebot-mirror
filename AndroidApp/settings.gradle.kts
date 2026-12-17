@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "NinebotDashAndroid"
 include(":core")
 include(":app")
+include(":mirror")
