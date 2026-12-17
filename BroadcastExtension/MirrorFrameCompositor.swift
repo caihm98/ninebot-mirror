@@ -270,54 +270,71 @@ final class MirrorFrameCompositor {
         let white = UIColor.white
         let cyan = UIColor(red: 0.16, green: 0.90, blue: 1.0, alpha: 1.0)
         let warning = UIColor(red: 1.0, green: 0.32, blue: 0.26, alpha: 1.0)
-        let amber = UIColor(red: 1.0, green: 0.72, blue: 0.26, alpha: 1.0)
 
         switch module {
         case .speed:
             let speed = telemetry.speedKmh
             let over = config.speedWarningKmh > 0 && (speed ?? 0) > config.speedWarningKmh
-            return ("真实车速", speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--", nil,
-                    over ? warning : white)
+            return (title: "真实车速",
+                    value: speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--",
+                    detail: nil,
+                    color: over ? warning : white)
         case .power:
-            guard let watts = telemetry.powerWatts else { return ("功率", "--", nil, white) }
-            return ("功率", powerText(watts), watts < -30 ? cyan : white)
+            guard let watts = telemetry.powerWatts else {
+                return (title: "功率", value: "--", detail: nil, color: white)
+            }
+            return (title: "功率", value: powerText(watts), detail: nil, color: watts < -30 ? cyan : white)
         case .tirePressure:
             let front = telemetry.tireFrontBar
             let rear = telemetry.tireRearBar
-            guard front != nil || rear != nil else { return ("胎压", "--", "前 / 后", white) }
+            guard front != nil || rear != nil else {
+                return (title: "胎压", value: "--", detail: "前 / 后", color: white)
+            }
             let f = front.map { String(format: "%.2f", $0) } ?? "--"
             let r = rear.map { String(format: "%.2f", $0) } ?? "--"
             let low = [front, rear].compactMap { $0 }.contains { $0 > 0 && $0 < 1.80 }
             let high = [front, rear].compactMap { $0 }.contains { $0 > 3.20 }
-            return ("胎压", "\(f) / \(r) bar", "前 / 后", (low || high) ? warning : white)
+            return (title: "胎压", value: "\(f) / \(r) bar", detail: "前 / 后",
+                    color: (low || high) ? warning : white)
         case .battery:
             let pct = telemetry.batteryPercent
             let low = (pct ?? 100) <= 15
-            return ("电量", pct.map { "\($0)%" } ?? "--", nil, low ? warning : white)
+            return (title: "电量", value: pct.map { "\($0)%" } ?? "--", detail: nil,
+                    color: low ? warning : white)
         case .range:
             let range = telemetry.rangeKm
-            return ("剩余续航", range.map { String(format: "%.0f km", max(0, $0)) } ?? "--", nil, white)
+            return (title: "剩余续航",
+                    value: range.map { String(format: "%.0f km", max(0, $0)) } ?? "--",
+                    detail: nil, color: white)
         case .gear:
-            return ("档位", telemetry.gearLabel ?? "--", nil, cyan)
+            return (title: "档位", value: telemetry.gearLabel ?? "--", detail: nil, color: cyan)
         case .tripDistance:
             let trip = telemetry.tripDistanceKm
-            return ("本次里程", trip.map { String(format: "%.1f km", max(0, $0)) } ?? "--", nil, white)
+            return (title: "本次里程",
+                    value: trip.map { String(format: "%.1f km", max(0, $0)) } ?? "--",
+                    detail: nil, color: white)
         case .tripDuration:
-            return ("骑行时长", dockDurationText(telemetry.tripDurationSec), nil, white)
+            return (title: "骑行时长", value: dockDurationText(telemetry.tripDurationSec), detail: nil, color: white)
         case .voltage:
             let volts = telemetry.voltageVolts
-            return ("电池电压", volts.map { String(format: "%.1f V", $0) } ?? "--", nil, white)
+            return (title: "电池电压",
+                    value: volts.map { String(format: "%.1f V", $0) } ?? "--",
+                    detail: nil, color: white)
         case .maxSpeed:
             let speed = telemetry.tripMaxSpeedKmh
-            return ("本程极速", speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--", nil, white)
+            return (title: "本程极速",
+                    value: speed.map { String(format: "%.0f km/h", max(0, $0)) } ?? "--",
+                    detail: nil, color: white)
         case .tireTemperature:
             let front = telemetry.tireFrontTempC
             let rear = telemetry.tireRearTempC
-            guard front != nil || rear != nil else { return ("胎温", "--", "前 / 后", white) }
+            guard front != nil || rear != nil else {
+                return (title: "胎温", value: "--", detail: "前 / 后", color: white)
+            }
             let f = front.map { String(format: "%.0f", $0) } ?? "--"
             let r = rear.map { String(format: "%.0f", $0) } ?? "--"
             let high = [front, rear].compactMap { $0 }.contains { $0 > 65 }
-            return ("胎温", "\(f) / \(r) ℃", "前 / 后", high ? warning : white)
+            return (title: "胎温", value: "\(f) / \(r) ℃", detail: "前 / 后", color: high ? warning : white)
         }
     }
 
