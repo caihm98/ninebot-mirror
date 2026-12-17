@@ -39,6 +39,17 @@
 - 桥接不传输 SN、MAC、蓝牙密钥或原始凭证；只传显示/联动所需的脱敏数值。
 - 凭证由 App 自己保存到 Keychain，实测连接后 `credentialVerified=true` 才会解锁凭证专属功能。
 
+## 独立凭证与附近蓝牙扫描
+
+NinebotDash 的凭证保存在它自己的 iOS Keychain 访问组里；NinebotMirror 使用独立 Bundle ID 和独立 Keychain service，按 iOS 沙盒规则不会读取 NinebotDash 的 SN/密钥。两边凭证需要各自保存；手动把 NinebotDash 里的 SN 抄过来也可以。
+
+为了减少手填 SN 的麻烦，NinebotMirror 启动/回到首页时会自动扫描附近蓝牙广播（也可点「重新扫描」，15 秒后自动停止）：
+
+- 排序：**14 位九号序列号广播名置顶** → 其他 Ninebot 候选（厂商数据 / NUS 服务）→ 普通设备 → 按信号 RSSI 强弱；
+- 每行显示广播名、RSSI、Ninebot/NUS 标记；若广播数据里带可打印 SN 字节也会显示 `SN: ...`；
+- 点「填入」把该设备的 SN 或广播名放入上方输入框（同时停止扫描），之后仍需填写 32/64 位十六进制密钥并保存；
+- 只读取广播名称/厂商数据，不连接设备、不发送配对或控制帧。
+
 ## 数据显示 HUD（默认关闭）
 
 用户明确要求数据显示**默认关闭**：

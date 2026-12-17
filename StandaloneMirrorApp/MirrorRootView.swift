@@ -23,6 +23,7 @@ struct MirrorRootView: View {
                     header
                     mirrorCard
                     credentialCard
+                    nearbyBLECard
                     liveStatusCard
                     credentialFeaturesCard
                     logsCard
@@ -48,6 +49,9 @@ struct MirrorRootView: View {
             Button("知道了", role: .cancel) { controller.notice = nil }
         } message: {
             Text(controller.notice ?? "")
+        }
+        .onAppear {
+            controller.startBLEScanIfNeeded()
         }
     }
 
@@ -305,6 +309,136 @@ struct MirrorRootView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    // MARK: - Nearby BLE
+
+    private var nearbyBLECard: some View {
+        card {
+            HStack(alignment: .top, spacing: 10) {
+                iconTile("dot.radiowaves.left.and.right", tint: MirrorTheme.accent)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("附近蓝牙")
+                        .font(.headline)
+                        .foregroundStyle(MirrorTheme.textPrimary)
+                    Text(controller.bleScanStatusText)
+                        .font(.footnote)
+                        .foregroundStyle(controller.isScanningBLE ? MirrorTheme.accentText : MirrorTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Button(controller.isScanningBLE ? "停止" : "重新扫描") {
+                    if controller.isScanningBLE {
+                        controller.stopBLEScan()
+                    } else {
+                        controller.startBLEScanIfNeeded()
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(controller.isScanningBLE ? MirrorTheme.red : MirrorTheme.accentText)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background((controller.isScanningBLE ? MirrorTheme.red : MirrorTheme.accent).opacity(0.14), in: Capsule())
+                .buttonStyle(.plain)
+                .disabled(controller.isBLEActive)
+            }
+
+            if controller.isScanningBLE {
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .tint(MirrorTheme.accent)
+                        .scaleEffect(0.85)
+                    Text("正在扫描，九号序列号会排在列表最上面")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                }
+            }
+
+            if controller.discoveredBLEDevices.isEmpty {
+                Text(controller.isScanningBLE
+                     ? "等待附近蓝牙广播，请让车辆保持上电并靠近车头…"
+                     : "没有发现附近设备。确认车辆已上电后点「重新扫描」。")
+                    .font(.caption)
+                    .foregroundStyle(MirrorTheme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(Array(controller.discoveredBLEDevices.prefix(20))) { device in
+                        nearbyDeviceRow(device)
+                    }
+                }
+                if controller.discoveredBLEDevices.count > 20 {
+                    Text("仅显示前 20 台；已按九号序列号 > Ninebot 候选 > 信号强度排序。")
+                        .font(.caption2)
+                        .foregroundStyle(MirrorTheme.textTertiary)
+                }
+            }
+
+            Text("只读取蓝牙广播里的名称与数据，不连接设备。点「填入」把该设备的 SN/广播名放到上方输入框，再填写密钥并保存。")
+                .font(.caption2)
+                .foregroundStyle(MirrorTheme.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func nearbyDeviceRow(_ device: BLEDiscoveredDevice) -> some View {
+        let suggested = controller.suggestedSN(for: device)
+        let fallbackName = device.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let canUse = suggested != nil || !fallbackName.isEmpty
+        let savedSN = controller.credential?.sn.uppercased() ?? ""
+        let matchesSaved = !savedSN.isEmpty && (
+            (suggested?.uppercased() ?? "") == savedSN ||
+            fallbackName.uppercased() == savedSN
+        )
+        return HStack(alignment: .center, spacing: 10) {
+            Image(systemName: device.looksLikeNinebotSN ? "checkmark.seal.fill" : (device.isNinebotCandidate ? "bolt.circle.fill" : "circle.dotted"))
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(device.looksLikeNinebotSN ? MirrorTheme.green : (device.isNinebotCandidate ? MirrorTheme.accentText : MirrorTheme.textTertiary))
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 5) {
+                    Text(fallbackName.isEmpty ? "未命名设备" : fallbackName)
+                        .font(.system(.subheadline, design: .monospaced).weight(.bold))
+                        .foregroundStyle(MirrorTheme.textPrimary)
+                        .lineLimit(1)
+                    if device.looksLikeNinebotSN {
+                        badge("序列号", color: MirrorTheme.green)
+                    } else if device.isNinebotCandidate {
+                        badge("Ninebot", color: MirrorTheme.accentText)
+                    }
+                    if matchesSaved {
+                        badge("当前凭证", color: MirrorTheme.amber)
+                    }
+                }
+                if let suggested, suggested != fallbackName {
+                    Text("SN: \(suggested)")
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(MirrorTheme.accentText)
+                        .lineLimit(1)
+                }
+                Text("信号 \(device.rssi) dBm · \(device.id.prefix(8))…\(device.advertisesNUS ? " · NUS" : "")")
+                    .font(.caption2)
+                    .foregroundStyle(MirrorTheme.textTertiary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            Button("填入") {
+                controller.useScannedDevice(device)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(canUse ? MirrorTheme.accentText : MirrorTheme.textTertiary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background((canUse ? MirrorTheme.accent : MirrorTheme.textTertiary).opacity(0.14), in: Capsule())
+            .buttonStyle(.plain)
+            .disabled(!canUse)
+        }
+        .padding(10)
+        .background(MirrorTheme.bg.opacity(0.72), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .stroke(device.looksLikeNinebotSN ? MirrorTheme.green.opacity(0.30) : MirrorTheme.border, lineWidth: 1)
+        )
     }
 
     private var credentialSubtitle: String {

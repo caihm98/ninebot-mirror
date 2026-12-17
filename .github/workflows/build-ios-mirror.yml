@@ -10,13 +10,9 @@ permissions:
 
 jobs:
   build-mirror-ipa:
-    strategy:
-      fail-fast: false
-      matrix:
-        # Try both supported arm64 macOS images: GitHub's hosted-runner capacity can differ
-        # between images, and the first successful job produces the IPA artifact.
-        runner: [macos-26, macos-15, macos-26-intel, macos-15-intel]
-    runs-on: ${{ matrix.runner }}
+    # Intel macOS pools have proven available for this project; arm64 macos-15/26 pools can
+    # queue for a long time due to GitHub-hosted capacity limits.
+    runs-on: macos-26-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,7 +66,7 @@ jobs:
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NinebotMirror-unsigned-ipa-${{ matrix.runner }}
+          name: NinebotMirror-unsigned-ipa
           if-no-files-found: error
           path: |
             dist/NinebotMirror-*-unsigned.ipa

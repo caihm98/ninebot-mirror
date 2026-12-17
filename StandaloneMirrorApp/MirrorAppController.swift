@@ -42,6 +42,9 @@ final class MirrorAppController: ObservableObject {
     @Published var credential: NinebotBLECredentials?
     @Published var credentialFeedback: String = ""
     @Published var credentialFeedbackIsError: Bool = false
+    @Published var discoveredBLEDevices: [BLEDiscoveredDevice] = []
+    @Published var isScanningBLE: Bool = false
+    @Published var bleScanStatusText: String = "尚未扫描附近蓝牙"
 
     // MARK: - Live BLE state
 
@@ -320,6 +323,7 @@ final class MirrorAppController: ObservableObject {
     private var dynamicProfileHigh: Bool = false
 
     private var mirrorStateTimer: Timer?
+    private var scanStopWorkItem: DispatchWorkItem?
     private var mirrorBridgeStopWorkItem: DispatchWorkItem?
     private var mirrorArmedAt: Date?
     private var mirrorStopRequested: Bool = false
@@ -459,6 +463,7 @@ final class MirrorAppController: ObservableObject {
 
     deinit {
         mirrorStateTimer?.invalidate()
+        scanStopWorkItem?.cancel()
         mirrorBridgeStopWorkItem?.cancel()
         for token in lifecycleObservers {
             NotificationCenter.default.removeObserver(token)
@@ -541,6 +546,105 @@ final class MirrorAppController: ObservableObject {
         appendLog("已清除本机蓝牙凭证")
     }
 
+    // MARK: - Nearby BLE scan (Ninebot SNs pinned to the top)
+
+    func startBLEScanIfNeeded() {
+        guard !isScanningBLE, !isBLEActive else { return }
+        startBLEScan()
+    }
+
+    func startBLEScan() {
+        guard !isBLEActive else {
+            notice = "已连接车辆时不需要扫描；断开车辆蓝牙后再扫描其他车辆。"
+            return
+        }
+        scanStopWorkItem?.cancel()
+        discoveredBLEDevices.removeAll()
+        isScanningBLE = true
+        bleScanStatusText = "正在扫描附近蓝牙，九号序列号会置顶…"
+        bleTransport.startScan()
+        appendLog("开始扫描附近蓝牙（九号序列号优先置顶）")
+
+        let item = DispatchWorkItem { [weak self] in
+            Task { @MainActor [weak self] in
+                self?.stopBLEScan(autoStopped: true)
+            }
+        }
+        scanStopWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: item)
+    }
+
+    func stopBLEScan(autoStopped: Bool = false) {
+        scanStopWorkItem?.cancel()
+        scanStopWorkItem = nil
+        bleTransport.stopScan()
+        guard isScanningBLE else { return }
+        isScanningBLE = false
+        if discoveredBLEDevices.isEmpty {
+            bleScanStatusText = "未发现附近蓝牙设备"
+        } else {
+            let snCount = discoveredBLEDevices.filter { $0.looksLikeNinebotSN }.count
+            bleScanStatusText = "发现 \(discoveredBLEDevices.count) 台设备，九号序列号 \(snCount) 个已置顶"
+        }
+        if !autoStopped {
+            appendLog("已停止蓝牙扫描")
+        }
+    }
+
+    private func handleDiscoveredBLEDevice(_ device: BLEDiscoveredDevice) {
+        if let idx = discoveredBLEDevices.firstIndex(where: { $0.id == device.id }) {
+            discoveredBLEDevices[idx] = device
+        } else {
+            discoveredBLEDevices.append(device)
+        }
+        discoveredBLEDevices.sort { lhs, rhs in
+            // 1) 九号 14 位序列号广播名置顶（最容易用来直接填凭证）
+            if lhs.looksLikeNinebotSN != rhs.looksLikeNinebotSN {
+                return lhs.looksLikeNinebotSN
+            }
+            // 2) 其他九号候选（有 Ninebot 厂商数据 / NUS 服务）
+            if lhs.isNinebotCandidate != rhs.isNinebotCandidate {
+                return lhs.isNinebotCandidate
+            }
+            if lhs.advertisesNUS != rhs.advertisesNUS {
+                return lhs.advertisesNUS
+            }
+            return lhs.rssi > rhs.rssi
+        }
+        if isScanningBLE {
+            bleScanStatusText = "发现 \(discoveredBLEDevices.count) 台，九号序列号优先显示…"
+        }
+    }
+
+    /// Best-effort serial number from the advertisement. A 14-character SN name is preferred;
+    /// otherwise use printable serial bytes from Ninebot manufacturer data.
+    func suggestedSN(for device: BLEDiscoveredDevice) -> String? {
+        if device.looksLikeNinebotSN {
+            return device.name.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        }
+        if let data = device.ninebotAdvertisement?.advertisedSNBytes,
+           let text = String(data: data, encoding: .ascii)?.trimmingCharacters(in: .whitespacesAndNewlines),
+           text.count >= 4,
+           text.unicodeScalars.allSatisfy({ $0.value >= 0x20 && $0.value <= 0x7E }) {
+            return text
+        }
+        return nil
+    }
+
+    func useScannedDevice(_ device: BLEDiscoveredDevice) {
+        let sn = suggestedSN(for: device)
+        let fallback = device.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let chosen = sn ?? (fallback.isEmpty ? nil : fallback) else {
+            notice = "该设备没有可用的广播名或序列号。"
+            return
+        }
+        snInput = chosen
+        credentialFeedback = "已从附近蓝牙填入：\(chosen)。请继续填写 32/64 位十六进制密钥并保存。"
+        credentialFeedbackIsError = false
+        stopBLEScan(autoStopped: true)
+        appendLog("已选取附近蓝牙设备名称作为 SN：\(chosen)")
+    }
+
     // MARK: - BLE connection
 
     var credentialConfigured: Bool {
@@ -585,6 +689,9 @@ final class MirrorAppController: ObservableObject {
             notice = "当前凭证已过期，请重新填写有效密钥。"
             return
         }
+        if isScanningBLE {
+            stopBLEScan(autoStopped: true)
+        }
         userRequestedBLEDisconnect = false
         transportSwitch.setActiveMode(.telemetry)
         bleClient.updateProfile(vehicleProfile)
@@ -619,6 +726,11 @@ final class MirrorAppController: ObservableObject {
         mirrorBridge.onLog = { [weak self] msg in
             Task { @MainActor [weak self] in
                 self?.appendLog(msg, prefix: "BRIDGE")
+            }
+        }
+        bleTransport.onDiscoveredDevice = { [weak self] device in
+            Task { @MainActor [weak self] in
+                self?.handleDiscoveredBLEDevice(device)
             }
         }
         bleClient.onStateChanged = { [weak self] newState in
@@ -696,6 +808,9 @@ final class MirrorAppController: ObservableObject {
         bleState = newState
         switch newState {
         case .connected(let sn, _):
+            if isScanningBLE {
+                stopBLEScan(autoStopped: true)
+            }
             connectedSN = sn
             if activeCredentialSource == nil {
                 activeCredentialSource = bleClient.activeCredentialSource ?? .manualOffline
