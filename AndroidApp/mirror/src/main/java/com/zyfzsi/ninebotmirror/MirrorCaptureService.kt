@@ -270,7 +270,9 @@ class MirrorCaptureService : Service() {
         virtualDisplay = null
         try { imageReader?.close() } catch (_: Throwable) {}
         imageReader = null
-        try { mediaProjection?.unregisterCallback(projectionCallback) } catch (_: Throwable) {}
+        projectionCallback?.let { callback ->
+            try { mediaProjection?.unregisterCallback(callback) } catch (_: Throwable) {}
+        }
         try { mediaProjection?.stop() } catch (_: Throwable) {}
         mediaProjection = null
         try { streamer?.stop() } catch (_: Throwable) {}

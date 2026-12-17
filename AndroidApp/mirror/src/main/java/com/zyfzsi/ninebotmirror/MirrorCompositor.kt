@@ -129,7 +129,7 @@ object MirrorCompositor {
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bg }
         val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(80, Color.red(accent), Color.green(accent), Color.blue(accent))
-            style = Paint.Style.STROKE
+            this.style = Paint.Style.STROKE
             strokeWidth = 1.5f
         }
         var y = hud.top + pad
