@@ -12,6 +12,24 @@
   </p>
 </div>
 
+<p align="center">
+  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-1.0.1-build2-unsigned.ipa">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-iOS%20IPA%201.0.1%20%28%E6%9C%AA%E7%AD%BE%E5%90%8D%29-0ea5e9?style=for-the-badge&logo=apple&logoColor=white" alt="下载 iOS IPA 1.0.1（未签名）" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-Android-1.0.1-build2.apk">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Android%20APK%201.0.1-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="下载 Android APK 1.0.1" />
+  </a>
+</p>
+
+## 📥 下载最新版 1.0.1
+
+| 平台 | 安装包 | 说明 |
+| --- | --- | --- |
+| iOS（build 2） | [下载 IPA](https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-1.0.1-build2-unsigned.ipa) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-1.0.1-build2-unsigned.ipa.sha256) | 未签名 IPA，需要用 Sideloadly / AltStore 等自签安装 |
+| Android（build 2） | [下载 APK](https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-Android-1.0.1-build2.apk) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.0.1/NinebotMirror-Android-1.0.1-build2.apk.sha256) | 可直接安装的 APK |
+| 全部版本 | [GitHub Releases](https://github.com/caihm98/ninebot-mirror/releases) | 发布记录与历史版本 |
+
 > **简短声明**
 > NinebotMirror 是非官方开源投屏工具，与九号公司无任何关联。纯整屏镜像不需要蓝牙凭证，不读取车辆数据，也不向车辆发送指令；BLE 凭证功能是可选的附加功能，仅用于读取车辆状态和唤醒仪表投屏页。请勿用于解除限速、改动动力或控制器参数、刷写固件、绕过安全保护、商业分发，或任何违法违规及违反九号用户协议的行为。软件按“原样”提供，不附带担保，使用产生的车辆损坏、人身伤害、法律纠纷等后果由使用者承担；GPL-3.0 许可不包含专利授权。如不同意，请立即停止使用。
 
