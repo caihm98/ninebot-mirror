@@ -16,9 +16,14 @@ data class MirrorSettings(
     val targetFps: Int = 15,
     val orientationMode: String = "auto",
     val rotationDirection: String = "clockwise",
+    val manualRotationDegrees: Int = 0,
+    val contentZoom: Float = 1.0f,
+    val contentOffsetX: Float = 0.0f,
+    val contentOffsetY: Float = 0.0f,
     val fitMode: String = "fit",
     val avoidDashboardKeepouts: Boolean = true,
     val hudEnabled: Boolean = false,
+    val hudDemoMode: Boolean = false,
     val hudStyle: String = "minimal",
     val hudModules: List<String> = listOf("speed", "power", "battery"),
     val hudAutoHideIdle: Boolean = false,
@@ -74,9 +79,14 @@ object MirrorGlobals {
             targetFps = p.getInt("target_fps", 15),
             orientationMode = p.getString("orientation_mode", "auto") ?: "auto",
             rotationDirection = p.getString("rotation_direction", "clockwise") ?: "clockwise",
+            manualRotationDegrees = ((p.getInt("manual_rotation", 0) % 360) + 360) % 360,
+            contentZoom = p.getFloat("content_zoom", 1.0f).coerceIn(0.5f, 2.5f),
+            contentOffsetX = p.getFloat("content_offset_x", 0.0f).coerceIn(-0.35f, 0.35f),
+            contentOffsetY = p.getFloat("content_offset_y", 0.0f).coerceIn(-0.35f, 0.35f),
             fitMode = p.getString("fit_mode", "fit") ?: "fit",
             avoidDashboardKeepouts = p.getBoolean("avoid_keepouts", true),
             hudEnabled = p.getBoolean("hud_enabled", false),
+            hudDemoMode = p.getBoolean("hud_demo", false),
             hudStyle = p.getString("hud_style", "minimal") ?: "minimal",
             hudModules = orderedModules.take(3),
             hudAutoHideIdle = p.getBoolean("hud_auto_hide", false),
@@ -91,9 +101,14 @@ object MirrorGlobals {
             .putInt("target_fps", s.targetFps)
             .putString("orientation_mode", s.orientationMode)
             .putString("rotation_direction", s.rotationDirection)
+            .putInt("manual_rotation", s.manualRotationDegrees)
+            .putFloat("content_zoom", s.contentZoom)
+            .putFloat("content_offset_x", s.contentOffsetX)
+            .putFloat("content_offset_y", s.contentOffsetY)
             .putString("fit_mode", s.fitMode)
             .putBoolean("avoid_keepouts", s.avoidDashboardKeepouts)
             .putBoolean("hud_enabled", s.hudEnabled)
+            .putBoolean("hud_demo", s.hudDemoMode)
             .putString("hud_style", s.hudStyle)
             .putString("hud_modules_ordered", s.hudModules.joinToString(","))
             .putBoolean("hud_auto_hide", s.hudAutoHideIdle)

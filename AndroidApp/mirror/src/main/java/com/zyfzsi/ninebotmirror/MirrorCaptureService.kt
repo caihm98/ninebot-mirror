@@ -226,8 +226,10 @@ class MirrorCaptureService : Service() {
             lastFrameUptimeMs = now
 
             val source = imageToBitmap(image) ?: return
-            val hudAllowed = MirrorGlobals.bleState is NinebotBLEConnectionState.Connected
-            val frame = MirrorCompositor.compose(source, settings, MirrorGlobals.telemetry, hudAllowed)
+            val demo = settings.hudDemoMode
+            val hudAllowed = demo || MirrorGlobals.bleState is NinebotBLEConnectionState.Connected
+            val telemetry = if (demo) MirrorCompositor.demoTelemetry() else MirrorGlobals.telemetry
+            val frame = MirrorCompositor.compose(source, settings, telemetry, hudAllowed)
             streamer?.submitFrame(frame)
             frame.recycle()
         } catch (t: Throwable) {

@@ -9,6 +9,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +22,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,9 +43,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,11 +60,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -116,6 +120,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun MirrorApp() {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
     var settings by remember { mutableStateOf(MirrorGlobals.settings) }
     var bleState by remember { mutableStateOf(MirrorGlobals.bleState) }
     var telemetry by remember { mutableStateOf(MirrorGlobals.telemetry) }
@@ -131,6 +136,13 @@ private fun MirrorApp() {
     var keyInput by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     var moduleMessage by remember { mutableStateOf("") }
+    var profiles by remember { mutableStateOf(MirrorBleManager.profiles()) }
+    var activeProfileId by remember { mutableStateOf(MirrorBleManager.activeProfileId()) }
+    var profileNameInput by remember { mutableStateOf(if (MirrorBleManager.profiles().isNotEmpty()) MirrorBleManager.activeProfileName() else "") }
+    var showDiagnostics by remember { mutableStateOf(false) }
+    var diagnostics by remember { mutableStateOf<List<AndroidDiagnosticItem>>(emptyList()) }
+    var updateMessage by remember { mutableStateOf("") }
+    var checkingUpdate by remember { mutableStateOf(false) }
 
     fun applySettings(newSettings: MirrorSettings) {
         settings = newSettings
@@ -194,12 +206,19 @@ private fun MirrorApp() {
         }
     }
 
+    fun refreshProfiles() {
+        profiles = MirrorBleManager.profiles()
+        activeProfileId = MirrorBleManager.activeProfileId()
+        profileNameInput = if (profiles.isNotEmpty()) MirrorBleManager.activeProfileName() else ""
+    }
+
     fun saveCredential() {
         try {
-            val credentials = MirrorBleManager.saveCredentialsFromInput(snInput, keyInput)
+            val credentials = MirrorBleManager.saveCredentialsFromInput(snInput, keyInput, profileNameInput)
             savedCredentials = credentials
             snInput = credentials.sn
             keyInput = ""
+            refreshProfiles()
             message = "凭证已保存"
         } catch (t: Throwable) {
             message = t.message ?: "凭证格式有误"
@@ -214,9 +233,10 @@ private fun MirrorApp() {
         var credentials = savedCredentials
         if (credentials == null || (keyInput.isNotBlank() && snInput.isNotBlank())) {
             try {
-                credentials = MirrorBleManager.saveCredentialsFromInput(snInput, keyInput)
+                credentials = MirrorBleManager.saveCredentialsFromInput(snInput, keyInput, profileNameInput)
                 savedCredentials = credentials
                 keyInput = ""
+                refreshProfiles()
                 message = "凭证已保存并连接"
             } catch (t: Throwable) {
                 message = t.message ?: "请先保存有效的 SN 和密钥"
@@ -230,6 +250,36 @@ private fun MirrorApp() {
             }
             MirrorBleManager.connectCredentials(credentials)
         }
+    }
+
+    fun selectProfile(id: String) {
+        val credentials = MirrorBleManager.selectProfile(id)
+        if (credentials != null) {
+            savedCredentials = credentials
+            snInput = credentials.sn
+            keyInput = ""
+            refreshProfiles()
+            message = "已切换车辆档案"
+        }
+    }
+
+    fun saveAsNewProfile() {
+        val current = savedCredentials ?: return
+        val saved = MirrorBleManager.saveCurrentProfileAsNew(profileNameInput)
+        if (saved != null) {
+            savedCredentials = saved
+            refreshProfiles()
+            message = "已另存为车辆档案（${current.sn}）"
+        }
+    }
+
+    fun deleteActiveProfile() {
+        val next = MirrorBleManager.deleteActiveProfile()
+        savedCredentials = next
+        snInput = next?.sn ?: ""
+        keyInput = ""
+        refreshProfiles()
+        message = if (next != null) "已删除当前档案并切换到下一辆" else "已删除档案"
     }
 
     fun startOrStopCapture() {
@@ -249,6 +299,29 @@ private fun MirrorApp() {
             logs = logs,
             moduleMessage = moduleMessage,
             previewHUD = settings.previewHUD,
+            profiles = profiles,
+            activeProfileId = activeProfileId,
+            profileNameInput = profileNameInput,
+            onProfileNameChange = { profileNameInput = it },
+            onSelectProfile = { selectProfile(it) },
+            onSaveAsNewProfile = { saveAsNewProfile() },
+            onDeleteProfile = { deleteActiveProfile() },
+            updateMessage = updateMessage,
+            checkingUpdate = checkingUpdate,
+            onCheckUpdate = {
+                if (!checkingUpdate) {
+                    checkingUpdate = true
+                    updateMessage = "正在检查更新…"
+                    checkGitHubUpdate { msg ->
+                        checkingUpdate = false
+                        updateMessage = msg
+                    }
+                }
+            },
+            onOpenDiagnostics = {
+                diagnostics = androidDiagnostics(context, settings)
+                showDiagnostics = true
+            },
             onUpdate = ::applySettings,
             onModuleMessage = { moduleMessage = it },
             onPreview = { showPreview = true },
@@ -259,6 +332,7 @@ private fun MirrorApp() {
                 snInput = ""
                 keyInput = ""
                 message = ""
+                refreshProfiles()
             },
             onBack = { showSettings = false }
         )
@@ -315,6 +389,31 @@ private fun MirrorApp() {
                         applySettings(settings.copy(orientationMode = "portrait"))
                     }
                 }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Chip("↺ 90°", false) { applySettings(settings.copy(manualRotationDegrees = ((settings.manualRotationDegrees - 90 + 360) % 360))) }
+                    Chip("↻ 90°", false) { applySettings(settings.copy(manualRotationDegrees = ((settings.manualRotationDegrees + 90) % 360))) }
+                    Chip("翻转 180°", false) { applySettings(settings.copy(manualRotationDegrees = ((settings.manualRotationDegrees + 180) % 360))) }
+                    Chip("重置", false) {
+                        applySettings(settings.copy(manualRotationDegrees = 0, contentZoom = 1.0f, contentOffsetX = 0f, contentOffsetY = 0f, fitMode = "fit", orientationMode = "auto"))
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("手动旋转：+${settings.manualRotationDegrees}°", color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                    Button(
+                        onClick = {
+                            val mode = if (settings.orientationMode == "auto") {
+                                if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
+                            } else "auto"
+                            applySettings(settings.copy(orientationMode = mode))
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = AccentColor),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Text(if (settings.orientationMode == "auto") "锁定当前方向" else "恢复自动方向", fontSize = 11.sp)
+                    }
+                }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
@@ -343,7 +442,45 @@ private fun MirrorApp() {
                     Text("车辆蓝牙凭证", color = TextPrimaryColor, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     StatusBadge(bleState.statusText, if (bleState is NinebotBLEConnectionState.Connected) GreenColor else TextSecondaryColor)
                 }
+                if (profiles.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        profiles.forEach { profile ->
+                            Chip(
+                                if (profile.id == activeProfileId) "${profile.name} ✓" else profile.name,
+                                profile.id == activeProfileId
+                            ) { selectProfile(profile.id) }
+                        }
+                    }
+                    Text("已保存 ${profiles.size} 辆车；点档案名切换，凭证分别加密保存。", color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.padding(top = 3.dp))
+                }
                 Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = profileNameInput,
+                    onValueChange = { profileNameInput = it },
+                    label = { Text("档案名称（如：通勤车）") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(4.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = { saveAsNewProfile() },
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = TextPrimaryColor)
+                    ) { Text("另存档案", fontSize = 12.sp) }
+                    if (activeProfileId != null) {
+                        Button(
+                            onClick = { deleteActiveProfile() },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = RedColor)
+                        ) { Text("删除档案", fontSize = 12.sp) }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = snInput,
                     onValueChange = { snInput = it },
@@ -451,6 +588,14 @@ private fun MirrorApp() {
     if (showPreview) {
         MirrorPreviewDialog(settings = settings, onDismiss = { showPreview = false })
     }
+
+    if (showDiagnostics) {
+        DiagnosticsDialog(
+            items = diagnostics,
+            onRefresh = { diagnostics = androidDiagnostics(context, settings) },
+            onDismiss = { showDiagnostics = false }
+        )
+    }
 }
 
 @Composable
@@ -510,6 +655,17 @@ private fun SettingsScreen(
     logs: List<String>,
     moduleMessage: String,
     previewHUD: Boolean,
+    profiles: List<AndroidVehicleProfile>,
+    activeProfileId: String?,
+    profileNameInput: String,
+    onProfileNameChange: (String) -> Unit,
+    onSelectProfile: (String) -> Unit,
+    onSaveAsNewProfile: () -> Unit,
+    onDeleteProfile: () -> Unit,
+    updateMessage: String,
+    checkingUpdate: Boolean,
+    onCheckUpdate: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     onUpdate: (MirrorSettings) -> Unit,
     onModuleMessage: (String) -> Unit,
     onPreview: () -> Unit,
@@ -573,6 +729,18 @@ private fun SettingsScreen(
                 )
             }
             Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("HUD 演示模式（模拟数据）", color = TextPrimaryColor, fontSize = 14.sp)
+                    Text("不连接车辆也能显示随时间变化的模拟车速/功率/电量，适合测试和拍视频", color = TextSecondaryColor, fontSize = 11.sp)
+                }
+                Switch(
+                    checked = settings.hudDemoMode,
+                    onCheckedChange = { onUpdate(settings.copy(hudDemoMode = it)) },
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF04121C), checkedTrackColor = AccentColor)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             Text("HUD 风格", color = TextSecondaryColor, fontSize = 12.sp)
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -623,12 +791,37 @@ private fun SettingsScreen(
                 )
             }
             Spacer(Modifier.height(8.dp))
-            Button(
-                onClick = onPreview,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = AccentColor),
-                shape = RoundedCornerShape(12.dp)
-            ) { Text("预览投屏效果") }
+            Text("画面微调 · 缩放 ${(settings.contentZoom * 100).toInt()}%", color = TextSecondaryColor, fontSize = 12.sp)
+            Slider(
+                value = settings.contentZoom,
+                onValueChange = { onUpdate(settings.copy(contentZoom = it)) },
+                valueRange = 0.5f..2.5f
+            )
+            Text("左右偏移 ${(settings.contentOffsetX * 100).toInt()}%", color = TextSecondaryColor, fontSize = 12.sp)
+            Slider(
+                value = settings.contentOffsetX,
+                onValueChange = { onUpdate(settings.copy(contentOffsetX = it)) },
+                valueRange = -0.35f..0.35f
+            )
+            Text("上下偏移 ${(settings.contentOffsetY * 100).toInt()}%", color = TextSecondaryColor, fontSize = 12.sp)
+            Slider(
+                value = settings.contentOffsetY,
+                onValueChange = { onUpdate(settings.copy(contentOffsetY = it)) },
+                valueRange = -0.35f..0.35f
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onPreview,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = AccentColor),
+                    shape = RoundedCornerShape(12.dp)
+                ) { Text("预览投屏效果") }
+                Button(
+                    onClick = { onUpdate(settings.copy(contentZoom = 1.0f, contentOffsetX = 0f, contentOffsetY = 0f)) },
+                    colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = TextSecondaryColor),
+                    shape = RoundedCornerShape(12.dp)
+                ) { Text("重置微调") }
+            }
         }
 
         SectionCard {
@@ -646,6 +839,7 @@ private fun SettingsScreen(
             Text("蓝牙凭证功能", color = TextPrimaryColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
             Text(bleState.statusText, color = TextSecondaryColor, fontSize = 12.sp)
+            Text("当前车辆档案：${profiles.firstOrNull { it.id == activeProfileId }?.name ?: "未选择档案"}（共 ${profiles.size} 个）", color = TextSecondaryColor, fontSize = 12.sp)
             Text("投屏状态：$captureStatus", color = TextSecondaryColor, fontSize = 12.sp)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -656,7 +850,32 @@ private fun SettingsScreen(
                     Text("清除凭证")
                 }
             }
-            Text("凭证专属自动化：自动开屏、上电自动准备等在当前 Android 1.0.1 中为基础支持版本，核心镜像与 HUD 已可用。", color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+            Text("凭证专属自动化：自动开屏、上电自动准备等在当前 Android $MIRROR_VERSION_NAME 中为基础支持版本，核心镜像与 HUD 已可用。", color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+        }
+
+        SectionCard {
+            Text("连接检查与更新", color = TextPrimaryColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(6.dp))
+            Text("当前版本 $MIRROR_VERSION_NAME", color = TextSecondaryColor, fontSize = 12.sp)
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onOpenDiagnostics,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = GreenColor)
+                ) { Text("连接检查") }
+                Button(
+                    onClick = onCheckUpdate,
+                    enabled = !checkingUpdate,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = AccentColor)
+                ) { Text(if (checkingUpdate) "检查中…" else "检查更新") }
+            }
+            if (updateMessage.isNotBlank()) {
+                Text(updateMessage, color = TextSecondaryColor, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+            } else {
+                Text("检查 GitHub 是否有新版本，只提示，不在 App 内下载。", color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+            }
         }
 
         SectionCard {
@@ -713,6 +932,44 @@ private fun SettingsScreen(
                 logs.takeLast(12).forEach { line ->
                     Text(line, color = TextSecondaryColor, fontSize = 10.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(top = 3.dp))
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiagnosticsDialog(
+    items: List<AndroidDiagnosticItem>,
+    onRefresh: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(SurfaceColor)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp)
+        ) {
+            Text("连接检查", color = TextPrimaryColor, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            items.forEach { item ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(SurfaceColor2)
+                        .padding(10.dp)
+                ) {
+                    Text((if (item.ok) "✓ " else "! ") + item.title, color = if (item.ok) GreenColor else AmberColor, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(item.detail, color = TextSecondaryColor, fontSize = 11.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
+            Text("排查顺序：车辆上电靠近车头 → 手机连接仪表 Wi-Fi → 保存凭证并连接车辆 → 开始屏幕镜像。", color = TextSecondaryColor, fontSize = 11.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onRefresh, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = SurfaceColor2, contentColor = AccentColor), shape = RoundedCornerShape(12.dp)) { Text("重新检查") }
+                Button(onClick = onDismiss, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color(0xFF04121C)), shape = RoundedCornerShape(12.dp)) { Text("关闭") }
             }
         }
     }
@@ -822,4 +1079,27 @@ private fun MirrorPreviewDialog(settings: MirrorSettings, onDismiss: () -> Unit)
             ) { Text("关闭") }
         }
     }
+}
+
+@Composable
+private fun Text(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
+    fontFamily: FontFamily? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip
+) {
+    androidx.compose.material3.Text(
+        text = MirrorText.translate(text),
+        modifier = modifier,
+        color = color,
+        fontSize = fontSize,
+        fontWeight = fontWeight,
+        fontFamily = fontFamily,
+        maxLines = maxLines,
+        overflow = overflow
+    )
 }

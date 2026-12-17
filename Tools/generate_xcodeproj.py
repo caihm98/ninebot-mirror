@@ -61,6 +61,10 @@ core_resources = collect_resource_files("Sources/NinebotDashCore/Resources")
 legal_files = collect_legal_files()
 ios_files = collect_swift_sources("iOSApp")
 standalone_files = collect_swift_sources("StandaloneMirrorApp")
+mirror_localized_resources = [
+    p for p in ["StandaloneMirrorApp/en.lproj/Localizable.strings"]
+    if os.path.isfile(os.path.join(ROOT, p))
+]
 broadcast_files = collect_swift_sources("BroadcastExtension")
 
 ios_set = set(ios_files)
@@ -208,6 +212,16 @@ dash_resource_ids = [
 mirror_resource_ids = [
     f"\t\t\t\t{mirror_assets_build_id} /* Assets.xcassets in Resources */,"
 ]
+for path in mirror_localized_resources:
+    name = os.path.basename(path)
+    fref = uid(f"fileref:{path}")
+    bfile = uid(f"buildfile:mirrorapp:res:{path}")
+    file_refs.append(
+        f'\t\t{fref} /* {name} */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "{name}"; path = "{path}"; sourceTree = "<group>"; }};'
+    )
+    build_files.append(f"\t\t{bfile} /* {name} in Resources */ = {{isa = PBXBuildFile; fileRef = {fref} /* {name} */; }};")
+    mirror_resource_ids.append(f"\t\t\t\t{bfile} /* {name} in Resources */,")
+    standalone_children.append(f"\t\t\t\t{fref} /* {name} */,")
 for path in core_resources:
     name = os.path.basename(path)
     fref = uid(f"fileref:{path}")

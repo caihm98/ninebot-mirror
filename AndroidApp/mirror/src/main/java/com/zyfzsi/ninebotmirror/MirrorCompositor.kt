@@ -14,6 +14,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import com.zyfzsi.ninebotdash.core.ble.VehicleBLETelemetry
 import com.zyfzsi.ninebotdash.core.stream.NinebotDashboardModel
+import com.zyfzsi.ninebotdash.core.telemetry.TirePressureReading
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -52,14 +53,30 @@ object MirrorCompositor {
         hudAllowed: Boolean
     ): Bitmap {
         val model = settings.targetModel
-        val oriented = orient(source, settings)
+        var working = orient(source, settings)
+        val manualDegrees = ((settings.manualRotationDegrees % 360) + 360) % 360
+        if (manualDegrees != 0) {
+            val rotated = rotateBitmap(working, manualDegrees.toFloat())
+            if (rotated !== working) {
+                working.recycle()
+                working = rotated
+            }
+        }
         val target = Bitmap.createBitmap(model.width, model.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(target)
         canvas.drawColor(Color.BLACK)
         val layout = layoutFor(model, settings.avoidDashboardKeepouts)
 
-        drawSource(canvas, oriented, layout.safe, settings.fitMode == "fill")
-        if (oriented !== target) oriented.recycle()
+        drawSource(
+            canvas,
+            working,
+            layout.safe,
+            settings.fitMode == "fill",
+            settings.contentZoom,
+            settings.contentOffsetX,
+            settings.contentOffsetY
+        )
+        if (working !== target) working.recycle()
 
         val idle = settings.hudAutoHideIdle && (telemetry.speedKmh ?: 0.0) < 2.0
         val modules = settings.hudModules.take(3)
@@ -78,24 +95,40 @@ object MirrorCompositor {
         val needsPortrait = wantsPortrait && currentlyLandscape
         if (!needsLandscape && !needsPortrait) return source
         val degrees = if (settings.rotationDirection == "counterClockwise") -90f else 90f
-        val matrix = Matrix().apply { postRotate(degrees) }
-        val rotated = Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
+        val rotated = rotateBitmap(source, degrees)
         if (rotated !== source) source.recycle()
         return rotated
     }
 
-    private fun drawSource(canvas: Canvas, source: Bitmap, safe: RectF, fill: Boolean) {
+    private fun rotateBitmap(source: Bitmap, degrees: Float): Bitmap {
+        if (degrees % 360f == 0f) return source
+        val matrix = Matrix().apply { postRotate(degrees) }
+        return Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
+    }
+
+    private fun drawSource(
+        canvas: Canvas,
+        source: Bitmap,
+        safe: RectF,
+        fill: Boolean,
+        zoom: Float,
+        offsetX: Float,
+        offsetY: Float
+    ) {
         if (source.width <= 0 || source.height <= 0) return
         val scaleX = safe.width() / source.width
         val scaleY = safe.height() / source.height
-        val scale = if (fill) max(scaleX, scaleY) else min(scaleX, scaleY)
+        val base = if (fill) max(scaleX, scaleY) else min(scaleX, scaleY)
+        val scale = base * zoom.coerceIn(0.5f, 2.5f)
         val destW = source.width * scale
         val destH = source.height * scale
+        val centerX = safe.centerX() + offsetX.coerceIn(-0.35f, 0.35f) * safe.width()
+        val centerY = safe.centerY() + offsetY.coerceIn(-0.35f, 0.35f) * safe.height()
         val dest = RectF(
-            safe.centerX() - destW / 2f,
-            safe.centerY() - destH / 2f,
-            safe.centerX() + destW / 2f,
-            safe.centerY() + destH / 2f
+            centerX - destW / 2f,
+            centerY - destH / 2f,
+            centerX + destW / 2f,
+            centerY + destH / 2f
         )
         val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         canvas.save()
@@ -204,6 +237,34 @@ object MirrorCompositor {
             }
             else -> HudContent(module, "--")
         }
+    }
+
+    fun demoTelemetry(nowSec: Double = System.currentTimeMillis() / 1000.0): VehicleBLETelemetry {
+        val t = nowSec
+        val speed = max(8.0, 26.0 + 9.0 * kotlin.math.sin(t * 0.55))
+        val power = 520.0 + 360.0 * kotlin.math.sin(t * 0.75 + 0.6)
+        val cycle = ((t / 8.0).toInt()) % 12
+        val pct = 88 - cycle * 2
+        val range = max(8.0, 58.0 - cycle * 4.2)
+        val elapsed = t % 3600.0
+        return VehicleBLETelemetry(
+            speedKmh = speed,
+            powerWatts = power,
+            peakPowerWatts = 780.0,
+            batteryPercent = pct,
+            packVoltageVolts = 52.4 + 0.4 * kotlin.math.sin(t * 0.3),
+            estimatedRangeKm = range,
+            remainingRangeKm = range,
+            tripMaxSpeedKmh = 58.0,
+            tripDistanceKm = 12.6 + elapsed / 600.0,
+            tripDurationSec = 1260.0 + elapsed,
+            tirePressure = TirePressureReading(
+                frontPressureBar = 2.20,
+                frontTemperatureC = 28.0 + 2.0 * kotlin.math.sin(t * 0.2),
+                rearPressureBar = 2.40,
+                rearTemperatureC = 31.0 + 2.0 * kotlin.math.sin(t * 0.22 + 0.4)
+            )
+        )
     }
 
     private fun powerText(watts: Double?): String {

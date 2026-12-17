@@ -407,6 +407,7 @@
 		C7441443747F15F1DDA48A5D /* UpdateNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */; };
 		7E950DFF70A6D80951DBB96D /* VoiceNavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */; };
 		93DA970B8EDD453989F028BA /* WhatsNewOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */; };
+		1B8E2B679B6BF0FF8C2DB44B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B0A5FF11FC65831636AF6384 /* Localizable.strings */; };
 		C2D19F13EED2D7A3447651AD /* bf2_ahoge.png in Resources */ = {isa = PBXBuildFile; fileRef = CE16B218303562246D0AB9AF /* bf2_ahoge.png */; };
 		23AAB7FBA9113C9F7C141BA4 /* bf2_body.png in Resources */ = {isa = PBXBuildFile; fileRef = 43B4C43C43E501430ED65FF4 /* bf2_body.png */; };
 		447626E4575C98E96E1CF3CF /* bf2_fin_l.png in Resources */ = {isa = PBXBuildFile; fileRef = F428EDE9F6C8A3A405FD5A04 /* bf2_fin_l.png */; };
@@ -709,6 +710,7 @@
 		905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UpdateNotificationManager.swift"; path = "iOSApp/UpdateNotificationManager.swift"; sourceTree = "<group>"; };
 		5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceNavigationManager.swift"; path = "iOSApp/VoiceNavigationManager.swift"; sourceTree = "<group>"; };
 		A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WhatsNewOverlayView.swift"; path = "iOSApp/WhatsNewOverlayView.swift"; sourceTree = "<group>"; };
+		B0A5FF11FC65831636AF6384 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "Localizable.strings"; path = "StandaloneMirrorApp/en.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		CE16B218303562246D0AB9AF /* bf2_ahoge.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_ahoge.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_ahoge.png"; sourceTree = "<group>"; };
 		43B4C43C43E501430ED65FF4 /* bf2_body.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_body.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_body.png"; sourceTree = "<group>"; };
 		F428EDE9F6C8A3A405FD5A04 /* bf2_fin_l.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_fin_l.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_fin_l.png"; sourceTree = "<group>"; };
@@ -1144,6 +1146,7 @@
 				D25C6298CF8DCDA3AF4D8907 /* MirrorVehicleProfiles.swift */,
 				CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */,
 				4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */,
+				B0A5FF11FC65831636AF6384 /* Localizable.strings */,
 			);
 			name = StandaloneMirrorApp;
 			sourceTree = "<group>";
@@ -1393,6 +1396,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				28AE347CF6DBFC1E8E85F048 /* Assets.xcassets in Resources */,
+				1B8E2B679B6BF0FF8C2DB44B /* Localizable.strings in Resources */,
 				B0B0CE24DD6200AB74DC5967 /* LICENSE in Resources */,
 				0AB538FE959BA9F346996B4E /* NOTICE in Resources */,
 			);
