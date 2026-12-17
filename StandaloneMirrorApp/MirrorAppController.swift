@@ -118,6 +118,55 @@ final class MirrorAppController: ObservableObject {
         }
     }
 
+    @Published var manualRotationDegrees: Int = 0 {
+        didSet {
+            let normalized = ((manualRotationDegrees % 360) + 360) % 360
+            if normalized != manualRotationDegrees {
+                manualRotationDegrees = normalized
+                return
+            }
+            guard oldValue != manualRotationDegrees else { return }
+            UserDefaults.standard.set(manualRotationDegrees, forKey: "nm_manual_rotation")
+            mirrorSettingsDidChange()
+        }
+    }
+
+    @Published var contentZoom: Double = 1.0 {
+        didSet {
+            let clamped = max(0.5, min(2.5, contentZoom))
+            if clamped != contentZoom { contentZoom = clamped; return }
+            guard oldValue != contentZoom else { return }
+            UserDefaults.standard.set(contentZoom, forKey: "nm_content_zoom")
+            mirrorSettingsDidChange()
+        }
+    }
+
+    @Published var contentOffsetX: Double = 0.0 {
+        didSet {
+            let clamped = max(-0.35, min(0.35, contentOffsetX))
+            if clamped != contentOffsetX { contentOffsetX = clamped; return }
+            guard oldValue != contentOffsetX else { return }
+            UserDefaults.standard.set(contentOffsetX, forKey: "nm_content_offset_x")
+            mirrorSettingsDidChange()
+        }
+    }
+
+    @Published var contentOffsetY: Double = 0.0 {
+        didSet {
+            let clamped = max(-0.35, min(0.35, contentOffsetY))
+            if clamped != contentOffsetY { contentOffsetY = clamped; return }
+            guard oldValue != contentOffsetY else { return }
+            UserDefaults.standard.set(contentOffsetY, forKey: "nm_content_offset_y")
+            mirrorSettingsDidChange()
+        }
+    }
+
+    @Published var vehicleProfiles: [MirrorVehicleProfile] = []
+    @Published var activeProfileID: UUID?
+    @Published var profileNameInput: String = ""
+    @Published var isCheckingUpdate: Bool = false
+    @Published var updateCheckMessage: String = ""
+
     @Published var targetFps: Int = 15 {
         didSet {
             guard oldValue != targetFps else { return }
@@ -136,6 +185,15 @@ final class MirrorAppController: ObservableObject {
         didSet {
             guard oldValue != hudEnabled else { return }
             UserDefaults.standard.set(hudEnabled, forKey: "nm_hud_enabled")
+            mirrorSettingsDidChange()
+        }
+    }
+
+    /// HUD demo mode: animated synthetic values for preview/testing/promo, no BLE data involved.
+    @Published var hudDemoMode: Bool = false {
+        didSet {
+            guard oldValue != hudDemoMode else { return }
+            UserDefaults.standard.set(hudDemoMode, forKey: "nm_hud_demo")
             mirrorSettingsDidChange()
         }
     }
@@ -389,8 +447,23 @@ final class MirrorAppController: ObservableObject {
         if d.object(forKey: "nm_avoid_keepouts") != nil {
             avoidDashboardKeepouts = d.bool(forKey: "nm_avoid_keepouts")
         }
+        if d.object(forKey: "nm_manual_rotation") != nil {
+            manualRotationDegrees = d.integer(forKey: "nm_manual_rotation")
+        }
+        if d.object(forKey: "nm_content_zoom") != nil {
+            contentZoom = max(0.5, min(2.5, d.double(forKey: "nm_content_zoom")))
+        }
+        if d.object(forKey: "nm_content_offset_x") != nil {
+            contentOffsetX = max(-0.35, min(0.35, d.double(forKey: "nm_content_offset_x")))
+        }
+        if d.object(forKey: "nm_content_offset_y") != nil {
+            contentOffsetY = max(-0.35, min(0.35, d.double(forKey: "nm_content_offset_y")))
+        }
         if d.object(forKey: "nm_hud_enabled") != nil {
             hudEnabled = d.bool(forKey: "nm_hud_enabled")
+        }
+        if d.object(forKey: "nm_hud_demo") != nil {
+            hudDemoMode = d.bool(forKey: "nm_hud_demo")
         }
         if d.object(forKey: "nm_hud_modules") != nil {
             let rawModules = d.stringArray(forKey: "nm_hud_modules") ?? []
@@ -449,11 +522,33 @@ final class MirrorAppController: ObservableObject {
         }
         vehicleProfile = vehiclePreset.profile
 
-        if let loaded = (try? vault.loadCredentials()) ?? nil, loaded.isConfigured {
+        let loadedCredential = (try? vault.loadCredentials()) ?? nil
+        if let loaded = loadedCredential, loaded.isConfigured {
             credential = loaded
             snInput = loaded.sn
         } else if let savedSN = d.string(forKey: "nm_saved_sn") {
             snInput = savedSN
+        }
+
+        // Multi-vehicle credential profiles (encrypted in the same independent Keychain service).
+        vehicleProfiles = vault.loadProfiles()
+        if vehicleProfiles.isEmpty, let existing = loadedCredential, existing.isConfigured {
+            let migrated = MirrorVehicleProfile(id: UUID(), name: "我的九号", credentials: existing)
+            vehicleProfiles = [migrated]
+            try? vault.saveProfiles(vehicleProfiles)
+            activeProfileID = migrated.id
+            profileNameInput = migrated.name
+            UserDefaults.standard.set(migrated.id.uuidString, forKey: "nm_active_profile_id")
+        } else if !vehicleProfiles.isEmpty {
+            let savedID = d.string(forKey: "nm_active_profile_id").flatMap { UUID(uuidString: $0) }
+            let active = vehicleProfiles.first(where: { $0.id == savedID }) ?? vehicleProfiles[0]
+            activeProfileID = active.id
+            credential = active.credentials
+            snInput = active.credentials.sn
+            profileNameInput = active.name
+            try? vault.saveCredentials(active.credentials)
+            UserDefaults.standard.set(active.id.uuidString, forKey: "nm_active_profile_id")
+            UserDefaults.standard.set(active.credentials.sn, forKey: "nm_saved_sn")
         }
         if credential?.isConfigured != true {
             // Never leave credential-exclusive behavior armed without a saved credential.
@@ -533,6 +628,20 @@ final class MirrorAppController: ObservableObject {
             credential = saved
             snInput = saved.sn
             keyInput = ""
+            let requestedName = profileNameInput.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let idx = vehicleProfiles.firstIndex(where: { $0.id == activeProfileID }) {
+                vehicleProfiles[idx].credentials = saved
+                if !requestedName.isEmpty { vehicleProfiles[idx].name = requestedName }
+                profileNameInput = vehicleProfiles[idx].name
+            } else {
+                let name = requestedName.isEmpty ? "我的九号" : requestedName
+                let profile = MirrorVehicleProfile(id: UUID(), name: name, credentials: saved)
+                vehicleProfiles.append(profile)
+                activeProfileID = profile.id
+                profileNameInput = name
+            }
+            try? vault.saveProfiles(vehicleProfiles)
+            if let activeProfileID { UserDefaults.standard.set(activeProfileID.uuidString, forKey: "nm_active_profile_id") }
             UserDefaults.standard.set(saved.sn, forKey: "nm_saved_sn")
             if !strictSNBinding { strictSNBinding = true }
             credentialFeedback = "已保存到本机 Keychain：\(saved.sn) · \(saved.maskedBLEKey) · \(saved.authorizationStatusSummary())"
@@ -560,6 +669,11 @@ final class MirrorAppController: ObservableObject {
         credential = nil
         keyInput = ""
         snInput = ""
+        vehicleProfiles = []
+        activeProfileID = nil
+        profileNameInput = ""
+        try? vault.deleteProfiles()
+        UserDefaults.standard.removeObject(forKey: "nm_active_profile_id")
         hasEverConnectedBLE = false
         UserDefaults.standard.removeObject(forKey: "nm_saved_sn")
         UserDefaults.standard.set(false, forKey: "nm_has_ever_connected_ble")
@@ -573,6 +687,114 @@ final class MirrorAppController: ObservableObject {
         credentialFeedback = "已清除本机保存的蓝牙凭证。"
         credentialFeedbackIsError = false
         appendLog("已清除本机蓝牙凭证")
+    }
+
+    // MARK: - Multi-vehicle profiles
+
+    var activeProfileName: String {
+        vehicleProfiles.first(where: { $0.id == activeProfileID })?.name ?? "未选择档案"
+    }
+
+    func selectVehicleProfile(_ id: UUID) {
+        guard let profile = vehicleProfiles.first(where: { $0.id == id }) else { return }
+        if isMirrorPrepared || mirrorBridgeActive {
+            cancelMirrorPreparation(reason: "已切换车辆档案，请重新准备屏幕镜像")
+        }
+        bleClient.disconnect()
+        userRequestedBLEDisconnect = true
+        activeCredentialSource = nil
+        connectedSN = ""
+        hasEverConnectedBLE = false
+        activeProfileID = profile.id
+        credential = profile.credentials
+        snInput = profile.credentials.sn
+        keyInput = ""
+        profileNameInput = profile.name
+        try? vault.saveCredentials(profile.credentials)
+        try? vault.saveProfiles(vehicleProfiles)
+        UserDefaults.standard.set(profile.id.uuidString, forKey: "nm_active_profile_id")
+        UserDefaults.standard.set(profile.credentials.sn, forKey: "nm_saved_sn")
+        credentialFeedback = "已切换到车辆档案：\(profile.name)（\(profile.credentials.sn)）"
+        credentialFeedbackIsError = false
+        appendLog("切换车辆档案：\(profile.name)")
+    }
+
+    func saveCurrentProfileAsNew() {
+        guard let credential, credential.isConfigured else {
+            credentialFeedback = "请先填写并保存一组有效的车辆凭证。"
+            credentialFeedbackIsError = true
+            return
+        }
+        let requestedName = profileNameInput.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = requestedName.isEmpty ? "车辆 \(vehicleProfiles.count + 1)" : requestedName
+        let profile = MirrorVehicleProfile(id: UUID(), name: name, credentials: credential)
+        vehicleProfiles.append(profile)
+        activeProfileID = profile.id
+        profileNameInput = name
+        try? vault.saveProfiles(vehicleProfiles)
+        UserDefaults.standard.set(profile.id.uuidString, forKey: "nm_active_profile_id")
+        credentialFeedback = "已另存为车辆档案：\(name)"
+        credentialFeedbackIsError = false
+        appendLog("另存车辆档案：\(name)")
+    }
+
+    func deleteActiveVehicleProfile() {
+        guard let activeProfileID else {
+            clearCredential()
+            return
+        }
+        vehicleProfiles.removeAll(where: { $0.id == activeProfileID })
+        try? vault.saveProfiles(vehicleProfiles)
+        if let next = vehicleProfiles.first {
+            selectVehicleProfile(next.id)
+        } else {
+            clearCredential()
+        }
+    }
+
+    // MARK: - Manual rotation / content framing
+
+    func rotateManual(by degrees: Int) {
+        manualRotationDegrees = ((manualRotationDegrees + degrees) % 360 + 360) % 360
+        appendLog("手动旋转画面：\(manualRotationDegrees)°")
+    }
+
+    func resetMirrorGeometry() {
+        manualRotationDegrees = 0
+        contentZoom = 1.0
+        contentOffsetX = 0.0
+        contentOffsetY = 0.0
+        mirrorFitMode = .fit
+        orientationMode = .auto
+        appendLog("已重置画面方向与位置")
+    }
+
+    func resetContentFraming() {
+        contentZoom = 1.0
+        contentOffsetX = 0.0
+        contentOffsetY = 0.0
+    }
+
+    private var deviceIsLandscape: Bool {
+        if let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first {
+            return scene.interfaceOrientation.isLandscape
+        }
+        let orientation = UIDevice.current.orientation
+        if orientation.isLandscape { return true }
+        if orientation.isPortrait { return false }
+        return UIScreen.main.bounds.width > UIScreen.main.bounds.height
+    }
+
+    /// Remember the current physical orientation as a locked landscape/portrait mode.
+    func lockCurrentOrientation() {
+        orientationMode = deviceIsLandscape ? .landscape : .portrait
+        notice = "已锁定当前方向：\(orientationMode.displayName)"
+        appendLog("锁定当前方向：\(orientationMode.displayName)")
+    }
+
+    func unlockOrientation() {
+        orientationMode = .auto
+        notice = "已恢复自动方向"
     }
 
     // MARK: - Nearby BLE scan (Ninebot SNs pinned to the top)
@@ -918,7 +1140,8 @@ final class MirrorAppController: ObservableObject {
             showTirePressure: hudShowTirePressure,
             showTrip: hudShowTrip,
             speedWarningKmh: hudSpeedWarningKmh,
-            modules: hudModules
+            modules: hudModules,
+            demoMode: hudDemoMode
         )
     }
 
@@ -978,6 +1201,10 @@ final class MirrorAppController: ObservableObject {
             fitMode: mirrorFitMode,
             orientationMode: orientationMode,
             rotationDirection: rotationDirection,
+            manualRotationDegrees: manualRotationDegrees,
+            contentZoom: contentZoom,
+            contentOffsetX: contentOffsetX,
+            contentOffsetY: contentOffsetY,
             avoidDashboardKeepouts: avoidDashboardKeepouts,
             hud: mirrorHUDConfig,
             autoWakeDashboard: autoWakeDashboard,

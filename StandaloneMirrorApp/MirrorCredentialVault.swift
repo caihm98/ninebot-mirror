@@ -15,6 +15,24 @@ import NinebotDashCore
 final class MirrorCredentialVault {
     private let service = "com.zyfzsi.ninebotmirror.ble"
     private let manualAccount = "manual_ble_credentials"
+    private let profilesAccount = "vehicle_profiles_v1"
+
+    func loadProfiles() -> [MirrorVehicleProfile] {
+        guard let data = try? readItem(account: profilesAccount),
+              let profiles = try? JSONDecoder().decode([MirrorVehicleProfile].self, from: data) else {
+            return []
+        }
+        return profiles
+    }
+
+    func saveProfiles(_ profiles: [MirrorVehicleProfile]) throws {
+        let data = try JSONEncoder().encode(profiles)
+        try writeItem(data: data, account: profilesAccount)
+    }
+
+    func deleteProfiles() throws {
+        try deleteItem(account: profilesAccount)
+    }
 
     func loadCredentials() throws -> NinebotBLECredentials? {
         guard let data = try readItem(account: manualAccount) else { return nil }

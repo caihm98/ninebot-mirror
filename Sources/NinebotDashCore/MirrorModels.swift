@@ -141,6 +141,9 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
     public var showTrip: Bool
     public var speedWarningKmh: Double
     public var modules: [MirrorHUDModule]
+    /// Demo mode replaces real BLE telemetry with animated synthetic values (no vehicle data or
+    /// credential required) so the HUD can be tested or used in promo recordings.
+    public var demoMode: Bool
 
     public init(
         showHUD: Bool = false,
@@ -150,7 +153,8 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
         showTirePressure: Bool = true,
         showTrip: Bool = false,
         speedWarningKmh: Double = 0,
-        modules: [MirrorHUDModule] = [.speed, .power, .battery]
+        modules: [MirrorHUDModule] = [.speed, .power, .battery],
+        demoMode: Bool = false
     ) {
         self.showHUD = showHUD
         self.style = style
@@ -160,6 +164,7 @@ public struct MirrorHUDConfig: Codable, Equatable, Sendable {
         self.showTrip = showTrip
         self.speedWarningKmh = speedWarningKmh
         self.modules = Self.normalizedModules(modules)
+        self.demoMode = demoMode
     }
 
     /// De-duplicates while preserving selection order and enforces the 1–3 module visibility limit
@@ -187,6 +192,12 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
     public var fitMode: MirrorFitMode
     public var orientationMode: MirrorOrientationMode
     public var rotationDirection: MirrorRotationDirection
+    /// Extra manual rotation applied after auto/forced orientation: 0, 90, 180 or 270 degrees.
+    public var manualRotationDegrees: Int
+    /// User zoom multiplier (1.0 = default fit/fill) and normalized offset within the safe area.
+    public var contentZoom: Double
+    public var contentOffsetX: Double
+    public var contentOffsetY: Double
     /// Keep mirrored content + HUD inside the dashboard's native safe rectangle (below the top
     /// status bar and left of / below the upper-right firmware widget such as speed/power/battery).
     public var avoidDashboardKeepouts: Bool
@@ -206,6 +217,10 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         fitMode: MirrorFitMode = .fit,
         orientationMode: MirrorOrientationMode = .auto,
         rotationDirection: MirrorRotationDirection = .clockwise,
+        manualRotationDegrees: Int = 0,
+        contentZoom: Double = 1.0,
+        contentOffsetX: Double = 0.0,
+        contentOffsetY: Double = 0.0,
         avoidDashboardKeepouts: Bool = true,
         hud: MirrorHUDConfig = MirrorHUDConfig(),
         autoWakeDashboard: Bool = true,
@@ -220,6 +235,10 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         self.fitMode = fitMode
         self.orientationMode = orientationMode
         self.rotationDirection = rotationDirection
+        self.manualRotationDegrees = ((manualRotationDegrees % 360) + 360) % 360
+        self.contentZoom = contentZoom
+        self.contentOffsetX = contentOffsetX
+        self.contentOffsetY = contentOffsetY
         self.avoidDashboardKeepouts = avoidDashboardKeepouts
         self.hud = hud
         self.autoWakeDashboard = autoWakeDashboard

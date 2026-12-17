@@ -381,6 +381,8 @@
 		514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */; };
 		092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */; };
 		B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F282197E94538603C64BA3 /* MirrorTheme.swift */; };
+		FD52081CA47B6E5B859BAFB6 /* MirrorTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8575EBA7AE9368F2FFEAA808 /* MirrorTools.swift */; };
+		67D97EE55C261FABB2C51ACB /* MirrorVehicleProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25C6298CF8DCDA3AF4D8907 /* MirrorVehicleProfiles.swift */; };
 		7583D08822172FFF2BA05494 /* NinebotMirrorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */; };
 		0DEBDDE52802CE013EA1BAD9 /* SystemBroadcastPickerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */; };
 		134270D61F73D55892F3F69B /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */; };
@@ -684,6 +686,8 @@
 		FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorRootView.swift"; path = "StandaloneMirrorApp/MirrorRootView.swift"; sourceTree = "<group>"; };
 		C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorSettingsView.swift"; path = "StandaloneMirrorApp/MirrorSettingsView.swift"; sourceTree = "<group>"; };
 		F4F282197E94538603C64BA3 /* MirrorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorTheme.swift"; path = "StandaloneMirrorApp/MirrorTheme.swift"; sourceTree = "<group>"; };
+		8575EBA7AE9368F2FFEAA808 /* MirrorTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorTools.swift"; path = "StandaloneMirrorApp/MirrorTools.swift"; sourceTree = "<group>"; };
+		D25C6298CF8DCDA3AF4D8907 /* MirrorVehicleProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MirrorVehicleProfiles.swift"; path = "StandaloneMirrorApp/MirrorVehicleProfiles.swift"; sourceTree = "<group>"; };
 		CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotMirrorApp.swift"; path = "StandaloneMirrorApp/NinebotMirrorApp.swift"; sourceTree = "<group>"; };
 		4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemBroadcastPickerButton.swift"; path = "StandaloneMirrorApp/SystemBroadcastPickerButton.swift"; sourceTree = "<group>"; };
 		A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioSessionCoordinator.swift"; path = "iOSApp/AudioSessionCoordinator.swift"; sourceTree = "<group>"; };
@@ -1136,6 +1140,8 @@
 				FBB046A2B0B50F214BE24BDE /* MirrorRootView.swift */,
 				C153F5D89519C327A1CE288C /* MirrorSettingsView.swift */,
 				F4F282197E94538603C64BA3 /* MirrorTheme.swift */,
+				8575EBA7AE9368F2FFEAA808 /* MirrorTools.swift */,
+				D25C6298CF8DCDA3AF4D8907 /* MirrorVehicleProfiles.swift */,
 				CEFD43964818F03BAFE8CA24 /* NinebotMirrorApp.swift */,
 				4013F1DDE9ACB1F0C7605849 /* SystemBroadcastPickerButton.swift */,
 			);
@@ -1680,6 +1686,8 @@
 				514EF27A0B0E2816598C4A47 /* MirrorRootView.swift in Sources */,
 				092DD134DF62E5923FC8CBBC /* MirrorSettingsView.swift in Sources */,
 				B5398DAD7CE3609B2F14CBAF /* MirrorTheme.swift in Sources */,
+				FD52081CA47B6E5B859BAFB6 /* MirrorTools.swift in Sources */,
+				67D97EE55C261FABB2C51ACB /* MirrorVehicleProfiles.swift in Sources */,
 				7583D08822172FFF2BA05494 /* NinebotMirrorApp.swift in Sources */,
 				0DEBDDE52802CE013EA1BAD9 /* SystemBroadcastPickerButton.swift in Sources */,
 				7BAD66CC8F1ED515BD312175 /* AudioSessionCoordinator.swift in Sources */,
@@ -1916,7 +1924,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = StandaloneMirrorApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -1924,7 +1932,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1938,7 +1946,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = StandaloneMirrorApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -1946,7 +1954,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1960,7 +1968,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = BroadcastExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -1969,7 +1977,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror.broadcast;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1983,7 +1991,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = BroadcastExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -1992,7 +2000,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotmirror.broadcast;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

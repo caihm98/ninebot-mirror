@@ -22,15 +22,18 @@ struct MirrorPreviewView: View {
     }
 
     private var previewLandscape: Bool {
+        let base: Bool
         switch controller.orientationMode {
-        case .landscape: return true
-        case .portrait: return false
+        case .landscape: base = true
+        case .portrait: base = false
         case .auto:
             let orientation = UIDevice.current.orientation
-            if orientation.isLandscape { return true }
-            if orientation.isPortrait { return false }
-            return UIScreen.main.bounds.width > UIScreen.main.bounds.height
+            if orientation.isLandscape { base = true }
+            else if orientation.isPortrait { base = false }
+            else { base = UIScreen.main.bounds.width > UIScreen.main.bounds.height }
         }
+        let rotated90 = controller.manualRotationDegrees % 180 == 90
+        return rotated90 ? !base : base
     }
 
     var body: some View {
@@ -149,16 +152,19 @@ struct MirrorPreviewView: View {
         let fit = controller.mirrorFitMode == .fit
         let scaleX = safe.width / mockW
         let scaleY = safe.height / mockH
-        let scale = fit ? min(scaleX, scaleY) : max(scaleX, scaleY)
+        let zoom = max(0.5, min(2.5, controller.contentZoom))
+        let scale = (fit ? min(scaleX, scaleY) : max(scaleX, scaleY)) * zoom
         let drawW = mockW * scale
         let drawH = mockH * scale
+        let centerX = safe.midX + max(-0.35, min(0.35, controller.contentOffsetX)) * safe.width
+        let centerY = safe.midY + max(-0.35, min(0.35, controller.contentOffsetY)) * safe.height
         return ZStack {
             MockPhoneScreen(landscape: landscape)
                 .frame(width: drawW, height: drawH)
         }
         .frame(width: max(0, safe.width), height: max(0, safe.height))
         .clipped()
-        .position(x: safe.midX, y: safe.midY)
+        .position(x: centerX, y: centerY)
     }
 
     private func hudDockPreview(in rect: CGRect) -> some View {
@@ -310,6 +316,8 @@ struct MirrorPreviewView: View {
         return VStack(alignment: .leading, spacing: 7) {
             previewRow("仪表", "\(controller.targetModel.displayName) · \(controller.targetModel.width)×\(controller.targetModel.height)")
             previewRow("方向", controller.orientationMode.displayName)
+            previewRow("手动旋转", "+\(controller.manualRotationDegrees)°")
+            previewRow("微调", "缩放 \(Int((controller.contentZoom * 100).rounded()))% · 偏移 (\(Int((controller.contentOffsetX * 100).rounded()))%, \(Int((controller.contentOffsetY * 100).rounded()))%)")
             previewRow("适配", controller.mirrorFitMode.displayName)
             previewRow("HUD", hudSummary)
             previewRow("避让", keepoutText)

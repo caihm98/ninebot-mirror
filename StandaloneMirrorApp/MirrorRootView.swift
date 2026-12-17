@@ -149,6 +149,32 @@ struct MirrorRootView: View {
                 .foregroundStyle(MirrorTheme.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            HStack(spacing: 6) {
+                quickMirrorButton("↺ 90°") { controller.rotateManual(by: -90) }
+                quickMirrorButton("↻ 90°") { controller.rotateManual(by: 90) }
+                quickMirrorButton("翻转 180°") { controller.rotateManual(by: 180) }
+                quickMirrorButton("重置画面") { controller.resetMirrorGeometry() }
+            }
+            HStack(spacing: 8) {
+                Text(controller.manualRotationDegrees == 0 ? "手动微调旋转：0°" : "手动微调旋转：+\(controller.manualRotationDegrees)°")
+                    .font(.caption2)
+                    .foregroundStyle(MirrorTheme.textSecondary)
+                Spacer(minLength: 0)
+                Button {
+                    if controller.orientationMode == .auto {
+                        controller.lockCurrentOrientation()
+                    } else {
+                        controller.unlockOrientation()
+                    }
+                } label: {
+                    Label(controller.orientationMode == .auto ? "锁定当前方向" : "恢复自动方向",
+                          systemImage: controller.orientationMode == .auto ? "lock.fill" : "lock.open.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(MirrorTheme.accentText)
+                }
+                .buttonStyle(.plain)
+            }
+
             if active, let report = controller.mirrorLastBroadcast {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
@@ -249,6 +275,59 @@ struct MirrorRootView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
+            }
+
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(spacing: 8) {
+                    Text("车辆档案")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                    Spacer(minLength: 0)
+                    Menu {
+                        if controller.vehicleProfiles.isEmpty {
+                            Text("暂无档案")
+                        } else {
+                            ForEach(controller.vehicleProfiles) { profile in
+                                Button {
+                                    controller.selectVehicleProfile(profile.id)
+                                } label: {
+                                    Text((controller.activeProfileID == profile.id ? "✓ " : "") + "\(profile.name) · \(profile.credentials.sn)")
+                                }
+                            }
+                        }
+                    } label: {
+                        Label(controller.activeProfileName, systemImage: "car.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(MirrorTheme.accentText)
+                    }
+                }
+                HStack(spacing: 8) {
+                    TextField("档案名称（如：通勤车）", text: $controller.profileNameInput)
+                        .autocorrectionDisabled()
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textPrimary)
+                        .padding(.horizontal, 10)
+                        .frame(minHeight: 36)
+                        .background(MirrorTheme.bg, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(MirrorTheme.border, lineWidth: 1))
+                    Button("另存档案") {
+                        controller.saveCurrentProfileAsNew()
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(MirrorTheme.accentText)
+                    if controller.activeProfileID != nil {
+                        Button("删除") {
+                            controller.deleteActiveVehicleProfile()
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(MirrorTheme.red)
+                    }
+                }
+                if controller.vehicleProfiles.count > 1 {
+                    Text("已保存 \(controller.vehicleProfiles.count) 辆车；点上方档案名可切换车辆，凭证分别加密保存。")
+                        .font(.caption2)
+                        .foregroundStyle(MirrorTheme.textTertiary)
+                }
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -631,6 +710,21 @@ struct MirrorRootView: View {
                 .background(MirrorTheme.bg.opacity(0.75), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
         }
+    }
+
+    private func quickMirrorButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(MirrorTheme.accentText)
+                .frame(maxWidth: .infinity, minHeight: 32)
+                .background(MirrorTheme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .stroke(MirrorTheme.accent.opacity(0.28), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
     }
 
     private var footer: some View {

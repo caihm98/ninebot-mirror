@@ -45,18 +45,22 @@ final class MirrorFrameCompositor {
         var image = CIImage(cvPixelBuffer: sourcePixelBuffer)
         image = applyOrientation(from: sampleBuffer, to: image)
         image = applyForcedOrientation(to: image, config: config)
+        image = applyManualRotation(to: image, degrees: config.manualRotationDegrees)
         guard image.extent.width > 0, image.extent.height > 0 else { return nil }
 
         let targetRect = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
         let safeRect = safeContentRect(in: targetRect, config: config)
         let extent = image.extent
+        let zoom = max(0.5, min(2.5, CGFloat(config.contentZoom)))
         let scaleX = safeRect.width / extent.width
         let scaleY = safeRect.height / extent.height
-        let scale = config.fitMode == .fit ? min(scaleX, scaleY) : max(scaleX, scaleY)
+        let scale = (config.fitMode == .fit ? min(scaleX, scaleY) : max(scaleX, scaleY)) * zoom
         let scaledWidth = extent.width * scale
         let scaledHeight = extent.height * scale
-        let offsetX = safeRect.midX - scaledWidth * 0.5 - extent.minX * scale
-        let offsetY = safeRect.midY - scaledHeight * 0.5 - extent.minY * scale
+        let centerX = safeRect.midX + max(-0.35, min(0.35, CGFloat(config.contentOffsetX))) * safeRect.width
+        let centerY = safeRect.midY + max(-0.35, min(0.35, CGFloat(config.contentOffsetY))) * safeRect.height
+        let offsetX = centerX - scaledWidth * 0.5 - extent.minX * scale
+        let offsetY = centerY - scaledHeight * 0.5 - extent.minY * scale
         let placement = CGAffineTransform(
             a: scale, b: 0, c: 0, d: scale,
             tx: offsetX, ty: offsetY
@@ -118,6 +122,19 @@ final class MirrorFrameCompositor {
         let needsRotation = wantsLandscape ? isPortrait : isLandscape
         guard needsRotation else { return image }
         let orientation: CGImagePropertyOrientation = config.rotationDirection == .clockwise ? .right : .left
+        return image.oriented(orientation)
+    }
+
+    /// Manual user correction (90° steps) applied after auto/forced orientation.
+    private func applyManualRotation(to image: CIImage, degrees: Int) -> CIImage {
+        let normalized = ((degrees % 360) + 360) % 360
+        let orientation: CGImagePropertyOrientation
+        switch normalized {
+        case 90: orientation = .right
+        case 180: orientation = .down
+        case 270: orientation = .left
+        default: return image
+        }
         return image.oriented(orientation)
     }
 
@@ -205,12 +222,14 @@ final class MirrorFrameCompositor {
         now: TimeInterval
     ) -> CGImage? {
         let modules = MirrorHUDConfig.normalizedModules(config.modules)
-        guard config.showHUD, !modules.isEmpty, telemetry.shouldShowHUD(config: config, at: now) else {
+        let effectiveTelemetry = config.demoMode ? Self.demoTelemetry(at: now) : telemetry
+        let visible = config.demoMode || telemetry.shouldShowHUD(config: config, at: now)
+        guard config.showHUD, !modules.isEmpty, visible else {
             cachedDockKey = "off"
             cachedDockImage = nil
             return nil
         }
-        let key = dockCacheKey(config: config, modules: modules, telemetry: telemetry)
+        let key = dockCacheKey(config: config, modules: modules, telemetry: effectiveTelemetry)
         if key == cachedDockKey, let cachedDockImage {
             return cachedDockImage
         }
@@ -230,7 +249,7 @@ final class MirrorFrameCompositor {
             let stackHeight = cardHeight * CGFloat(count) + gap * CGFloat(max(0, count - 1))
             var y = padding + (usableHeight - stackHeight) * 0.5
             for module in modules {
-                let content = self.dockModuleContent(module, telemetry: telemetry, config: config)
+                let content = self.dockModuleContent(module, telemetry: effectiveTelemetry, config: config)
                 let cardRect = CGRect(
                     x: padding,
                     y: y,
@@ -244,6 +263,40 @@ final class MirrorFrameCompositor {
         cachedDockKey = key
         cachedDockImage = image.cgImage
         return cachedDockImage
+    }
+
+    /// Animated synthetic telemetry used only when the user explicitly enables HUD demo mode.
+    /// It never reads or mixes real vehicle data.
+    private static func demoTelemetry(at now: TimeInterval) -> MirrorTelemetryPayload {
+        let t = now
+        let speed = max(8.0, 26.0 + 9.0 * sin(t * 0.55))
+        let power = 520.0 + 360.0 * sin(t * 0.75 + 0.6)
+        let cycle = Int(t / 8.0) % 12
+        let pct = 88 - cycle * 2
+        let range = 58.0 - Double(cycle) * 4.2
+        let trip = 12.6 + (t.truncatingRemainder(dividingBy: 3600)) / 600.0
+        let duration = 1260.0 + t.truncatingRemainder(dividingBy: 3600)
+        return MirrorTelemetryPayload(
+            updatedAt: t,
+            credentialSaved: true,
+            credentialVerified: true,
+            bleConnected: true,
+            vehiclePoweredOn: true,
+            speedKmh: speed,
+            powerWatts: power,
+            peakPowerWatts: 780,
+            batteryPercent: pct,
+            rangeKm: max(range, 8),
+            voltageVolts: 52.4 + 0.4 * sin(t * 0.3),
+            gearLabel: "D",
+            tireFrontBar: 2.20,
+            tireFrontTempC: 28 + 2 * sin(t * 0.2),
+            tireRearBar: 2.40,
+            tireRearTempC: 31 + 2 * sin(t * 0.22 + 0.4),
+            tripDistanceKm: trip,
+            tripDurationSec: duration,
+            tripMaxSpeedKmh: 58
+        )
     }
 
     private func dockCacheKey(

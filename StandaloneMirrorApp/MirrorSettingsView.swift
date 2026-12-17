@@ -70,7 +70,49 @@ struct MirrorSettingsView: View {
                         )
                     }
                     .listRowBackground(MirrorTheme.surface)
+
+                    NavigationLink {
+                        MirrorDiagnosticsView(controller: controller)
+                    } label: {
+                        SettingsLinkRow(
+                            icon: "waveform.path.ecg",
+                            tint: MirrorTheme.green,
+                            title: "连接检查",
+                            subtitle: "检查蓝牙、凭证、手机与仪表网络、投屏和 HUD 状态"
+                        )
+                    }
+                    .listRowBackground(MirrorTheme.surface)
                 }
+
+                Section {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("NinebotMirror \(MirrorAppController.currentMarketingVersion)")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(MirrorTheme.textPrimary)
+                            Text("检查 GitHub 上是否有新版本（只提示，不在 App 内下载）")
+                                .font(.caption2)
+                                .foregroundStyle(MirrorTheme.textTertiary)
+                        }
+                        Spacer(minLength: 0)
+                        Button(controller.isCheckingUpdate ? "检查中…" : "检查更新") {
+                            controller.checkForUpdates()
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(MirrorTheme.accentText)
+                        .disabled(controller.isCheckingUpdate)
+                    }
+                    if !controller.updateCheckMessage.isEmpty {
+                        Text(controller.updateCheckMessage)
+                            .font(.caption)
+                            .foregroundStyle(MirrorTheme.textSecondary)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } header: {
+                    Text("关于与更新")
+                }
+                .listRowBackground(MirrorTheme.surface)
 
                 Section("说明") {
                     Text("HUD 不再放在投屏画面上方，而是利用右上角原车小组件正下方的空区；最多放 3 个信息小组件，也可以只选 1 个。")
@@ -263,12 +305,49 @@ private struct FunctionSettingsView: View {
             .listRowBackground(MirrorTheme.surface)
 
             Section {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("画面缩放：\(Int((controller.contentZoom * 100).rounded()))%")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                    Slider(value: $controller.contentZoom, in: 0.5...2.5, step: 0.01)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("左右偏移：\(Int((controller.contentOffsetX * 100).rounded()))%")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                    Slider(value: $controller.contentOffsetX, in: -0.35...0.35, step: 0.01)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("上下偏移：\(Int((controller.contentOffsetY * 100).rounded()))%")
+                        .font(.caption)
+                        .foregroundStyle(MirrorTheme.textSecondary)
+                    Slider(value: $controller.contentOffsetY, in: -0.35...0.35, step: 0.01)
+                }
+                Button("重置缩放与偏移") {
+                    controller.resetContentFraming()
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(MirrorTheme.accentText)
+            } header: {
+                Text("画面微调")
+            } footer: {
+                Text("用于适配不同手机屏幕比例和导航界面。数值会随配置保存，也参与一键重置。")
+            }
+            .listRowBackground(MirrorTheme.surface)
+
+            Section {
                 Toggle("显示 HUD 状态栏（默认关闭）", isOn: $controller.hudEnabled)
-                    .disabled(!controller.credentialConfigured)
-                if controller.hudEnabled && !controller.credentialConfigured {
-                    Text("HUD 需要车辆蓝牙凭证在线验证后才会显示数值。")
+                    .disabled(!controller.credentialConfigured && !controller.hudDemoMode)
+                Toggle("HUD 演示模式（模拟数据，不连接车辆）", isOn: $controller.hudDemoMode)
+                if controller.hudEnabled && !controller.credentialConfigured && !controller.hudDemoMode {
+                    Text("HUD 需要车辆蓝牙凭证在线验证后才会显示数值；也可开启上面的演示模式用模拟数据测试。")
                         .font(.caption)
                         .foregroundStyle(MirrorTheme.amber)
+                }
+                if controller.hudDemoMode {
+                    Text("演示模式使用随时间变化的模拟车速、功率、电量等数据，不读取车辆信息，适合测试布局和录制宣传视频。")
+                        .font(.caption2)
+                        .foregroundStyle(MirrorTheme.textTertiary)
                 }
                 Picker("HUD 风格", selection: $controller.hudStyle) {
                     ForEach(MirrorHUDStyle.allCases, id: \.self) { style in
@@ -319,7 +398,7 @@ private struct FunctionSettingsView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .disabled(!controller.credentialConfigured)
+                    .disabled(!controller.credentialConfigured && !controller.hudDemoMode)
                 }
                 if controller.hudModuleCount == 0 {
                     Text("当前没有选中的信息小组件，HUD 区不会显示卡片；选 1–3 个即可。")
