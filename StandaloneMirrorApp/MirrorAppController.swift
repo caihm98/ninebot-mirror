@@ -97,6 +97,11 @@ final class MirrorAppController: ObservableObject {
     @Published var orientationMode: MirrorOrientationMode = .auto {
         didSet {
             guard oldValue != orientationMode else { return }
+            // Auto mode must start from a clean upright frame; stale manual 90°/180° corrections
+            // left over from the old auto-orientation bug would otherwise keep the picture inverted.
+            if orientationMode == .auto, oldValue != .auto, manualRotationDegrees != 0 {
+                manualRotationDegrees = 0
+            }
             UserDefaults.standard.set(orientationMode.rawValue, forKey: "nm_orientation_mode")
             mirrorSettingsDidChange()
         }
@@ -450,6 +455,12 @@ final class MirrorAppController: ObservableObject {
         }
         if d.object(forKey: "nm_manual_rotation") != nil {
             manualRotationDegrees = d.integer(forKey: "nm_manual_rotation")
+        }
+        // Upgrade safety: an old manual flip used to counter the auto-orientation bug must not
+        // keep flipping an already-correct auto frame after updating to 1.1.1.
+        if orientationMode == .auto, manualRotationDegrees != 0 {
+            manualRotationDegrees = 0
+            UserDefaults.standard.set(0, forKey: "nm_manual_rotation")
         }
         if d.object(forKey: "nm_content_zoom") != nil {
             contentZoom = max(0.5, min(2.5, d.double(forKey: "nm_content_zoom")))

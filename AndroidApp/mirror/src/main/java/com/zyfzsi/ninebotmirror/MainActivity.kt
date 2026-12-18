@@ -380,7 +380,7 @@ private fun MirrorApp() {
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Chip("自动方向", settings.orientationMode == "auto") {
-                        applySettings(settings.copy(orientationMode = "auto"))
+                        applySettings(settings.copy(orientationMode = "auto", manualRotationDegrees = 0))
                     }
                     Chip("横屏", settings.orientationMode == "landscape") {
                         applySettings(settings.copy(orientationMode = "landscape"))
@@ -766,7 +766,7 @@ private fun SettingsScreen(
             Text("屏幕方向", color = TextSecondaryColor, fontSize = 12.sp)
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("自动", settings.orientationMode == "auto") { onUpdate(settings.copy(orientationMode = "auto")) }
+                Chip("自动", settings.orientationMode == "auto") { onUpdate(settings.copy(orientationMode = "auto", manualRotationDegrees = 0)) }
                 Chip("横屏", settings.orientationMode == "landscape") { onUpdate(settings.copy(orientationMode = "landscape")) }
                 Chip("竖屏", settings.orientationMode == "portrait") { onUpdate(settings.copy(orientationMode = "portrait")) }
             }

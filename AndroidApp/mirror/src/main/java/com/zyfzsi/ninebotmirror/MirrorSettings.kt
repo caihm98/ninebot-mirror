@@ -73,13 +73,16 @@ object MirrorGlobals {
         val orderedModules = p.getString("hud_modules_ordered", null)
             ?.split(",")?.filter { it.isNotBlank() }
             ?: modules
+        val orientationMode = p.getString("orientation_mode", "auto") ?: "auto"
+        val manualRotation = ((p.getInt("manual_rotation", 0) % 360) + 360) % 360
         return MirrorSettings(
             targetModelRaw = model,
             targetIP = p.getString("target_ip", "192.168.1.1") ?: "192.168.1.1",
             targetFps = p.getInt("target_fps", 15),
-            orientationMode = p.getString("orientation_mode", "auto") ?: "auto",
+            orientationMode = orientationMode,
             rotationDirection = p.getString("rotation_direction", "clockwise") ?: "clockwise",
-            manualRotationDegrees = ((p.getInt("manual_rotation", 0) % 360) + 360) % 360,
+            // Auto mode must start upright; ignore a stale manual 90°/180° fix from old versions.
+            manualRotationDegrees = if (orientationMode == "auto") 0 else manualRotation,
             contentZoom = p.getFloat("content_zoom", 1.0f).coerceIn(0.5f, 2.5f),
             contentOffsetX = p.getFloat("content_offset_x", 0.0f).coerceIn(-0.35f, 0.35f),
             contentOffsetY = p.getFloat("content_offset_y", 0.0f).coerceIn(-0.35f, 0.35f),
