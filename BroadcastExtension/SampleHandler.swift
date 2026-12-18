@@ -239,6 +239,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
         updated.fitMode = state.config.fitMode
         updated.orientationMode = state.config.orientationMode
         updated.rotationDirection = state.config.rotationDirection
+        updated.hostDeviceOrientationRaw = state.config.hostDeviceOrientationRaw
         updated.manualRotationDegrees = state.config.manualRotationDegrees
         updated.contentZoom = state.config.contentZoom
         updated.contentOffsetX = state.config.contentOffsetX

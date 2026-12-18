@@ -192,6 +192,9 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
     public var fitMode: MirrorFitMode
     public var orientationMode: MirrorOrientationMode
     public var rotationDirection: MirrorRotationDirection
+    /// Physical device orientation supplied by the host app (UIDeviceOrientation rawValue).
+    /// Used to disambiguate ReplayKit frames that are already rotated with the interface.
+    public var hostDeviceOrientationRaw: Int
     /// Extra manual rotation applied after auto/forced orientation: 0, 90, 180 or 270 degrees.
     public var manualRotationDegrees: Int
     /// User zoom multiplier (1.0 = default fit/fill) and normalized offset within the safe area.
@@ -217,6 +220,7 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         fitMode: MirrorFitMode = .fit,
         orientationMode: MirrorOrientationMode = .auto,
         rotationDirection: MirrorRotationDirection = .clockwise,
+        hostDeviceOrientationRaw: Int = 0,
         manualRotationDegrees: Int = 0,
         contentZoom: Double = 1.0,
         contentOffsetX: Double = 0.0,
@@ -235,6 +239,7 @@ public struct MirrorStreamConfig: Codable, Equatable, Sendable {
         self.fitMode = fitMode
         self.orientationMode = orientationMode
         self.rotationDirection = rotationDirection
+        self.hostDeviceOrientationRaw = hostDeviceOrientationRaw
         self.manualRotationDegrees = ((manualRotationDegrees % 360) + 360) % 360
         self.contentZoom = contentZoom
         self.contentOffsetX = contentOffsetX

@@ -15,7 +15,7 @@ import java.net.HttpURLConnection
 import java.net.Inet4Address
 import java.net.URL
 
-const val MIRROR_VERSION_NAME = "1.1.0"
+const val MIRROR_VERSION_NAME = "1.1.1"
 
 data class AndroidDiagnosticItem(val title: String, val ok: Boolean, val detail: String)
 

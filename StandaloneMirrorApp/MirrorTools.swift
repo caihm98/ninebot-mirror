@@ -21,7 +21,7 @@ private struct MirrorGitHubRelease: Decodable {
 }
 
 extension MirrorAppController {
-    static let currentMarketingVersion = "1.1.0"
+    static let currentMarketingVersion = "1.1.1"
 
     private func normalizedVersion(_ raw: String) -> [Int] {
         raw.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))

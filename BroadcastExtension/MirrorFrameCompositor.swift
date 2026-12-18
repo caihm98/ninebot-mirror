@@ -43,7 +43,7 @@ final class MirrorFrameCompositor {
         guard width > 0, height > 0 else { return nil }
 
         var image = CIImage(cvPixelBuffer: sourcePixelBuffer)
-        image = applyOrientation(from: sampleBuffer, to: image)
+        image = applyOrientation(from: sampleBuffer, to: image, config: config)
         image = applyForcedOrientation(to: image, config: config)
         image = applyManualRotation(to: image, degrees: config.manualRotationDegrees)
         guard image.extent.width > 0, image.extent.height > 0 else { return nil }
@@ -91,22 +91,63 @@ final class MirrorFrameCompositor {
 
     // MARK: - Orientation
 
-    private func applyOrientation(from sampleBuffer: CMSampleBuffer, to image: CIImage) -> CIImage {
-        // ReplayKit attaches the live capture orientation to every video sample buffer. The old
-        // dictionary-cast path could silently fail (the attachment key type bridges differently),
-        // leaving auto mode stuck and manual landscape unable to distinguish 0° from 180°.
-        // CMGetAttachment is the supported lookup and correctly follows portrait / landscape changes.
-        guard
-            let raw = CMGetAttachment(
-                sampleBuffer,
-                key: RPVideoSampleOrientationKey as CFString,
-                attachmentModeOut: nil
-            ) as? NSNumber,
-            let orientation = CGImagePropertyOrientation(rawValue: raw.uint32Value)
-        else {
+    private func applyOrientation(
+        from sampleBuffer: CMSampleBuffer,
+        to image: CIImage,
+        config: MirrorStreamConfig
+    ) -> CIImage {
+        let extent = image.extent
+        let rawIsLandscape = extent.width > extent.height
+        let hostRaw = config.hostDeviceOrientationRaw
+        let hostKnown = (1...4).contains(hostRaw)
+        let hostIsLandscape = hostRaw == 3 || hostRaw == 4
+        let fallbackRotation: CGImagePropertyOrientation = config.rotationDirection == .clockwise ? .right : .left
+
+        // ReplayKit attaches the live capture orientation to every video sample buffer. On newer
+        // iOS versions the pixel buffer can already be rotated with the interface while the
+        // attachment still reports a 90°/180° orientation. Applying it again double-rotates and
+        // makes a correctly landscape picture upside down. The host-published physical device
+        // orientation tells us whether the raw buffer already matches the desired orientation.
+        let rawOrientation: CGImagePropertyOrientation? = {
+            guard
+                let raw = CMGetAttachment(
+                    sampleBuffer,
+                    key: RPVideoSampleOrientationKey as CFString,
+                    attachmentModeOut: nil
+                ) as? NSNumber,
+                let orientation = CGImagePropertyOrientation(rawValue: raw.uint32Value)
+            else { return nil }
+            return orientation
+        }()
+
+        // A landscape raw buffer is already rotated by ReplayKit on current iOS; applying the
+        // sensor-relative attachment again is what turned a correct landscape picture upside down.
+        // Never rotate an already-landscape buffer in auto orientation — regardless of a possibly
+        // stale host hint.
+        if rawIsLandscape {
             return image
         }
-        return image.oriented(orientation)
+
+        // Raw buffer is portrait. A quarter-turn attachment is needed to turn it into landscape.
+        if let rawOrientation, isQuarterTurn(rawOrientation) {
+            return image.oriented(rawOrientation)
+        }
+        // Attachment is missing/identity/down while the physical device is landscape: use the
+        // host hint to make sure the portrait raw buffer still becomes landscape.
+        if hostKnown, hostIsLandscape {
+            return image.oriented(fallbackRotation)
+        }
+        // Portrait buffer + portrait device: keep upright as delivered (ignore a spurious 180°).
+        return image
+    }
+
+    private func isQuarterTurn(_ orientation: CGImagePropertyOrientation) -> Bool {
+        switch orientation {
+        case .left, .right, .leftMirrored, .rightMirrored:
+            return true
+        default:
+            return false
+        }
     }
 
     /// Applies the user's explicit landscape / portrait override after ReplayKit orientation.

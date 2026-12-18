@@ -401,6 +401,7 @@ final class MirrorAppController: ObservableObject {
     private var lastAutoWakeAttempt: Date = .distantPast
     private var lastVehiclePoweredOn: Bool?
     private var dynamicProfileHigh: Bool = false
+    private var hostDeviceOrientationRaw: Int = 0
 
     private var mirrorStateTimer: Timer?
     private var scanStopWorkItem: DispatchWorkItem?
@@ -566,6 +567,7 @@ final class MirrorAppController: ObservableObject {
         }
 
         appInBackground = UIApplication.shared.applicationState == .background
+        hostDeviceOrientationRaw = UIDevice.current.orientation.rawValue
         setupCallbacks()
         setupLifecycleObservers()
         bleClient.updateProfile(vehicleProfile)
@@ -592,6 +594,7 @@ final class MirrorAppController: ObservableObject {
         for token in lifecycleObservers {
             NotificationCenter.default.removeObserver(token)
         }
+        UIDevice.current.endGeneratingDeviceOrientationNotifications()
     }
 
     // MARK: - Credential management
@@ -1042,7 +1045,20 @@ final class MirrorAppController: ObservableObject {
                 }
             }
         }
-        lifecycleObservers = [bg, fg]
+        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+        let orientation = nc.addObserver(forName: UIDevice.orientationDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let raw = UIDevice.current.orientation.rawValue
+                guard raw != self.hostDeviceOrientationRaw else { return }
+                self.hostDeviceOrientationRaw = raw
+                // Publish the new physical orientation to the broadcast extension immediately.
+                if self.isMirrorPrepared || self.mirrorBridgeActive {
+                    self.publishMirrorState()
+                }
+            }
+        }
+        lifecycleObservers = [bg, fg, orientation]
     }
 
     private func syncBackgroundState() {
@@ -1201,6 +1217,7 @@ final class MirrorAppController: ObservableObject {
             fitMode: mirrorFitMode,
             orientationMode: orientationMode,
             rotationDirection: rotationDirection,
+            hostDeviceOrientationRaw: hostDeviceOrientationRaw,
             manualRotationDegrees: manualRotationDegrees,
             contentZoom: contentZoom,
             contentOffsetX: contentOffsetX,
