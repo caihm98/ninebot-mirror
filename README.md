@@ -4,7 +4,7 @@
   <p><strong>把手机屏幕投到九号仪表的独立 App（iOS / Android）</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.1.0-0ea5e9?style=flat-square" alt="Version 1.1.0" />
+    <img src="https://img.shields.io/badge/Version-1.1.1-0ea5e9?style=flat-square" alt="Version 1.1.1" />
     <img src="https://img.shields.io/badge/Platform-iOS%20%7C%20Android-10b981?style=flat-square" alt="iOS and Android" />
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square" alt="License: GPL-3.0" />
@@ -13,21 +13,21 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-1.1.0-build3-unsigned.ipa">
-    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-iOS%20IPA%201.1.0%20%28%E6%9C%AA%E7%AD%BE%E5%90%8D%29-0ea5e9?style=for-the-badge&logo=apple&logoColor=white" alt="下载 iOS IPA 1.1.0（未签名）" />
+  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-1.1.1-build4-unsigned.ipa">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-iOS%20IPA%201.1.1%20%28%E6%9C%AA%E7%AD%BE%E5%90%8D%29-0ea5e9?style=for-the-badge&logo=apple&logoColor=white" alt="下载 iOS IPA 1.1.1（未签名）" />
   </a>
   &nbsp;
-  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-Android-1.1.0-build3.apk">
-    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Android%20APK%201.1.0-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="下载 Android APK 1.1.0" />
+  <a href="https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-Android-1.1.1-build4.apk">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Android%20APK%201.1.1-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="下载 Android APK 1.1.1" />
   </a>
 </p>
 
-## 📥 下载最新版 1.1.0
+## 📥 下载最新版 1.1.1
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| iOS（build 2） | [下载 IPA](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-1.1.0-build3-unsigned.ipa) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-1.1.0-build3-unsigned.ipa.sha256) | 未签名 IPA，需要用 Sideloadly / AltStore 等自签安装 |
-| Android（build 2） | [下载 APK](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-Android-1.1.0-build3.apk) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.0/NinebotMirror-Android-1.1.0-build3.apk.sha256) | 可直接安装的 APK |
+| iOS（build 4） | [下载 IPA](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-1.1.1-build4-unsigned.ipa) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-1.1.1-build4-unsigned.ipa.sha256) | 未签名 IPA，需要用 Sideloadly / AltStore 等自签安装 |
+| Android（build 4） | [下载 APK](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-Android-1.1.1-build4.apk) · [SHA-256](https://github.com/caihm98/ninebot-mirror/releases/download/v1.1.1/NinebotMirror-Android-1.1.1-build4.apk.sha256) | 可直接安装的 APK |
 | 全部版本 | [GitHub Releases](https://github.com/caihm98/ninebot-mirror/releases) | 发布记录与历史版本 |
 
 > **简短声明**
@@ -35,10 +35,13 @@
 
 ## 这是什么
 
-NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面投到九号或极核仪表的屏幕上。它和 NinebotDash 是两个独立软件，凭证各自保存。当前版本为 **1.1.0**，提供 iOS 和 Android 版。
+NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面投到九号或极核仪表的屏幕上。它和 NinebotDash 是两个独立软件，凭证各自保存。当前版本为 **1.1.1**，提供 iOS 和 Android 版。
 
 > **测试阶段说明**
 > 当前版本还在测试阶段，可能会遇到一些 BUG。收到反馈后我会及时修复，感谢理解与支持。
+
+> **1.1.1 修复**
+> 修复竖屏转横屏时画面已经横过来、却又被自动方向再次旋转导致倒着显示的问题。横屏原始帧不再重复旋转；竖屏帧仍按方向信息正常转为横屏。
 
 ## 主要功能
 
@@ -58,9 +61,9 @@ NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面�
 
 - 九号 5 寸、4.3 寸、7 寸仪表，以及极核车型
 - iOS 16 及以上；Android 8 及以上
-- 安装包见 [GitHub Releases v1.1.0](https://github.com/caihm98/ninebot-mirror/releases/tag/v1.1.0)：iOS 为未签名 IPA，Android 为可直接安装的 APK
+- 安装包见 [GitHub Releases v1.1.1](https://github.com/caihm98/ninebot-mirror/releases/tag/v1.1.1)：iOS 为未签名 IPA，Android 为可直接安装的 APK
 
-> iOS 与 Android 1.1.0 都提供整屏投屏、蓝牙凭证、HUD、方向切换、手动旋转与微调、HUD 演示模式、多车辆档案、连接检查、检查更新及中文/英文界面。Android 的自动开屏、上电自动准备等 BLE 自动化功能会在后续版本补齐。
+> iOS 与 Android 1.1.1 都提供整屏投屏、蓝牙凭证、HUD、方向切换、手动旋转与微调、HUD 演示模式、多车辆档案、连接检查、检查更新及中文/英文界面。Android 的自动开屏、上电自动准备等 BLE 自动化功能会在后续版本补齐。
 
 ## 使用流程
 
@@ -76,7 +79,7 @@ NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面�
 
 ### Android 使用
 
-1. 安装 `NinebotMirror-Android-1.1.0-build3.apk`。
+1. 安装 `NinebotMirror-Android-1.1.1-build4.apk`。
 2. 授予附近设备/蓝牙、通知权限；首页会自动扫描附近 BLE，点设备的「填入」可把九号序列号放到 SN 输入框。
 3. 保存 SN + 32/64 位密钥，点「连接车辆」验证。
 4. 手机先连上仪表热点（5 寸默认 `192.168.1.1`），点「开始屏幕镜像」并允许系统屏幕录制。
@@ -97,9 +100,9 @@ NinebotMirror 是一个独立的手机投屏 App，可以把手机当前画面�
 仓库自带两个独立工作流：
 
 - [`.github/workflows/build-ios-mirror.yml`](.github/workflows/build-ios-mirror.yml)
-  - 产物：`NinebotMirror-unsigned-ipa` artifact，解压后为 `NinebotMirror-1.1.0-build3-unsigned.ipa`
+  - 产物：`NinebotMirror-unsigned-ipa` artifact，解压后为 `NinebotMirror-1.1.1-build4-unsigned.ipa`
 - [`.github/workflows/build-android-mirror.yml`](.github/workflows/build-android-mirror.yml)
-  - 产物：`NinebotMirror-android-apk` artifact，解压后为 `NinebotMirror-Android-1.1.0-build3.apk`
+  - 产物：`NinebotMirror-android-apk` artifact，解压后为 `NinebotMirror-Android-1.1.1-build4.apk`
 - 触发方式：推送到 `main`，或在 GitHub Actions 手动 `workflow_dispatch`
 
 本地 macOS 也可以运行原有构建脚本（会同时构建 NinebotDash 与 NinebotMirror）：
