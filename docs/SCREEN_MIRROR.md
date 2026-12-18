@@ -117,6 +117,12 @@ NinebotDash 原生仪表投屏页面在九号车型上带有固件叠层：顶�
 
 自动化/门锁类开关默认值：自动开屏 ON、断连自动重连 ON；上电自动准备、下电自动结束、动态帧率、凭证门锁默认 OFF；HUD 默认 OFF。
 
+## 1.1.1 修复
+
+- 修复竖屏转横屏时画面被自动方向重复旋转、显示倒置的问题：ReplayKit 在界面旋转后可能已把像素缓冲旋转为横向，此时不再重复应用方向附件；横向原始帧直接使用，纵向原始帧仍按四分之一转附件/宿主方向转为横向。
+- 宿主 App 会监听并发布 UIDevice.orientation 原始值给广播扩展，用于纵向帧的兜底旋转判断。
+- iOS 版本 1.1.1（build 4），Android 版本 1.1.1（build 4）。
+
 ## 1.1.0 新增
 
 - **方向校正**：在自动/横屏/竖屏之外，新增手动旋转：`↺ 90°`、`↻ 90°`、`翻转 180°`、`重置画面`；支持「锁定当前方向 / 恢复自动方向」。手动旋转是叠加在自动/强制方向之后的 0/90/180/270° 修正。
@@ -145,7 +151,7 @@ bash Tools/build_unsigned_ipa.sh
 
 会构建原 NinebotDash 和新的 NinebotMirror；脚本打包独立版并输出：
 
-- `dist/NinebotMirror-1.1.0-build3-unsigned.ipa`
+- `dist/NinebotMirror-1.1.1-build4-unsigned.ipa`
 
 GitHub Actions 工作流会同时打包并上传 NinebotDash 与 NinebotMirror 两个 IPA。
 
